@@ -1,0 +1,236 @@
+[
+  {
+    "id": 1,
+    "title": "Possessive Form & Demonstratives",
+    "description": "Possessive adjectives (my, your, his, her, its, our, their) and demonstratives (this, that, these, those)",
+    "category": "Grammar Foundation",
+    "vocabCount": 50,
+    "sentenceCount": 192,
+    "worksheetCount": 75
+  },
+  {
+    "id": 2,
+    "title": "Alphabet & Phonetic Symbols",
+    "description": "English alphabet sounds, vowels, consonants, and phonetic transcription practice",
+    "category": "Phonetics",
+    "vocabCount": 50,
+    "sentenceCount": 20,
+    "worksheetCount": 12
+  },
+  {
+    "id": 3,
+    "title": "Possessive Form of Nouns",
+    "description": "Apostrophe 's ('s, s') for singular and plural nouns possession",
+    "category": "Grammar Foundation",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 4,
+    "title": "To Be + Adjective & Wh- Questions",
+    "description": "Using verb 'To Be' with adjectives and constructing Wh- questions (Who, What, Where, Why)",
+    "category": "Grammar Foundation",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 5,
+    "title": "Indefinite Article (A / An)",
+    "description": "Rules for using indefinite articles 'a' and 'an' with singular countable nouns",
+    "category": "Articles",
+    "vocabCount": 50,
+    "sentenceCount": 22,
+    "worksheetCount": 15
+  },
+  {
+    "id": 6,
+    "title": "Definite Article (The)",
+    "description": "Specific nouns, geographical names, and rules for the definite article 'The'",
+    "category": "Articles",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 7,
+    "title": "Weekly Discussion: Effective Time Management",
+    "description": "Vocabulary and conversational sentences on daily routines and spending time effectively",
+    "category": "Speaking & Discussion",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 14
+  },
+  {
+    "id": 8,
+    "title": "Prepositions of Place",
+    "description": "In, on, at, under, next to, behind, in front of, between, opposite",
+    "category": "Prepositions",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 9,
+    "title": "Present Continuous Tense",
+    "description": "Actions happening right now (am/is/are + verb-ing), positive, negative, and questions",
+    "category": "Tenses",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 10,
+    "title": "There is / There are",
+    "description": "Expressing existence of singular and plural nouns in places",
+    "category": "Grammar Foundation",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 11,
+    "title": "Present Continuous: State Verbs & Spelling",
+    "description": "Stative verbs (like, know, want) vs action verbs in continuous forms",
+    "category": "Tenses",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 12,
+    "title": "Present Simple Tense & Weekly Discussion",
+    "description": "Daily habits, general truths, 3rd person singular '-s/-es' endings",
+    "category": "Tenses",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 13,
+    "title": "Mid-Term Revision & Weekly Discussion",
+    "description": "Comprehensive review of Present Simple, Present Continuous, articles, and pronouns",
+    "category": "Revision",
+    "vocabCount": 50,
+    "sentenceCount": 30,
+    "worksheetCount": 20
+  },
+  {
+    "id": 14,
+    "title": "Quantifiers: Much / Many",
+    "description": "Countable vs uncountable nouns, using much, many, and how much / how many",
+    "category": "Quantifiers",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 15,
+    "title": "Present Simple + Adverbs of Frequency",
+    "description": "Always, usually, often, sometimes, rarely, never in sentence structures",
+    "category": "Adverbs & Tenses",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 16,
+    "title": "Quantifiers: Little / Few / A Little / A Few",
+    "description": "Distinguishing small quantities with countable and uncountable nouns",
+    "category": "Quantifiers",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 17,
+    "title": "Present Simple + Time Expressions",
+    "description": "In the morning, at night, on Mondays, every day, twice a week",
+    "category": "Tenses",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 18,
+    "title": "Imperative, Let's & Bare Infinitive",
+    "description": "Giving orders, instructions, suggestions, and polite commands",
+    "category": "Imperatives",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 19,
+    "title": "Quantifiers: Some / Any / No",
+    "description": "Affirmative, negative, and interrogative rules for some, any, and no",
+    "category": "Quantifiers",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 20,
+    "title": "Past Simple of To Be: Was / Were",
+    "description": "Past state of being with was and were, positive, negative, and questions",
+    "category": "Past Tenses",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 21,
+    "title": "Past Continuous Tense",
+    "description": "Actions in progress at a specific time in the past (was/were + verb-ing)",
+    "category": "Past Tenses",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 22,
+    "title": "Past Continuous vs Past Simple",
+    "description": "Interrupted past actions using 'when' and 'while'",
+    "category": "Past Tenses",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 23,
+    "title": "Would you like...? vs Do you like...?",
+    "description": "Offers, invitations, polite requests vs general preferences",
+    "category": "Modal Phrases",
+    "vocabCount": 50,
+    "sentenceCount": 25,
+    "worksheetCount": 15
+  },
+  {
+    "id": 24,
+    "title": "Comprehensive Revision: Past & Present",
+    "description": "Integrated practice of all tenses, quantifiers, and sentence structures",
+    "category": "Revision",
+    "vocabCount": 50,
+    "sentenceCount": 30,
+    "worksheetCount": 20
+  },
+  {
+    "id": 25,
+    "title": "Weekly Discussion & General Review",
+    "description": "Advanced conversational topics, essays, and sentence translation drills",
+    "category": "Discussion & Review",
+    "vocabCount": 50,
+    "sentenceCount": 30,
+    "worksheetCount": 20
+  },
+  {
+    "id": 26,
+    "title": "Pre-Final Written Exam Preparation",
+    "description": "Full-length exam simulation covering all textbook units and exam questions",
+    "category": "Final Exam Prep",
+    "vocabCount": 50,
+    "sentenceCount": 35,
+    "worksheetCount": 25
+  }
+]

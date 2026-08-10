@@ -1,0 +1,2557 @@
+{
+  "id": 1,
+  "title": "Possessive Form & Demonstratives",
+  "description": "Possessive adjectives (my, your, his, her, its, our, their) and demonstratives (this, that, these, those)",
+  "category": "Grammar Foundation",
+  "grammarNotes": [
+    "📍 Yaqin & Birlik: This — bu (Masalan: This book -> Bu kitob)",
+    "📍 Yaqin & Ko'plik: These — bular / bu (Masalan: These books -> Bu kitoblar)",
+    "📍 Uzoq & Birlik: That — ana u / ana bu (Masalan: That book -> Ana u kitob)",
+    "📍 Uzoq & Ko'plik: Those — ana u / anavilar (Masalan: Those books -> Ana u kitoblar)",
+    "Possessive adjectives (My, Your, His, Her, Its, Our, Their) + Ot (Noun)",
+    "Shaxsiy egalik: My own car -> Mening o'zimning mashinam"
+  ],
+  "vocabulary": [
+    {
+      "id": 1,
+      "english": "Document",
+      "uzbek": "Hujjat",
+      "pronunciation": ""
+    },
+    {
+      "id": 2,
+      "english": "Tail",
+      "uzbek": "Dum, quyruq",
+      "pronunciation": ""
+    },
+    {
+      "id": 3,
+      "english": "Bone",
+      "uzbek": "Suyak",
+      "pronunciation": ""
+    },
+    {
+      "id": 4,
+      "english": "Father",
+      "uzbek": "Dada, ota",
+      "pronunciation": ""
+    },
+    {
+      "id": 5,
+      "english": "Job",
+      "uzbek": "Ish, kasb",
+      "pronunciation": ""
+    },
+    {
+      "id": 6,
+      "english": "Tree",
+      "uzbek": "Daraxt",
+      "pronunciation": "/triː/"
+    },
+    {
+      "id": 7,
+      "english": "Eye",
+      "uzbek": "Ko‘z",
+      "pronunciation": "/aɪ/"
+    },
+    {
+      "id": 8,
+      "english": "Color",
+      "uzbek": "Rang",
+      "pronunciation": "/ˈkʌlər/"
+    },
+    {
+      "id": 9,
+      "english": "Fruit",
+      "uzbek": "Meva",
+      "pronunciation": ""
+    },
+    {
+      "id": 10,
+      "english": "Key",
+      "uzbek": "Kalit",
+      "pronunciation": "/kiː/"
+    },
+    {
+      "id": 11,
+      "english": "Foot",
+      "uzbek": "Oyoq (topiqdan pastki qism)",
+      "pronunciation": ""
+    },
+    {
+      "id": 12,
+      "english": "Door",
+      "uzbek": "Eshik",
+      "pronunciation": "/dɔːr/"
+    },
+    {
+      "id": 13,
+      "english": "School",
+      "uzbek": "Maktab",
+      "pronunciation": "/skuːl/"
+    },
+    {
+      "id": 14,
+      "english": "House",
+      "uzbek": "Uy, xonadon",
+      "pronunciation": "/haʊs/"
+    },
+    {
+      "id": 15,
+      "english": "Teacher",
+      "uzbek": "O‘qituvchi, muallim",
+      "pronunciation": "/ˈtiːtʃər/"
+    },
+    {
+      "id": 16,
+      "english": "Own",
+      "uzbek": "O‘zining, shaxsiy",
+      "pronunciation": "/əʊn/"
+    },
+    {
+      "id": 17,
+      "english": "Baby",
+      "uzbek": "Chaqaloq, go‘dak",
+      "pronunciation": "/ˈbeɪbi/"
+    },
+    {
+      "id": 18,
+      "english": "Garden",
+      "uzbek": "Bog‘",
+      "pronunciation": "/ˈɡɑːrdən/"
+    },
+    {
+      "id": 19,
+      "english": "Eagle",
+      "uzbek": "Burgut",
+      "pronunciation": "/ˈiːɡəl/"
+    },
+    {
+      "id": 20,
+      "english": "Lady",
+      "uzbek": "Xonim",
+      "pronunciation": "/ˈleɪdi/"
+    },
+    {
+      "id": 21,
+      "english": "Girl",
+      "uzbek": "Qiz, qizbola",
+      "pronunciation": "/ɡɜːrl/"
+    },
+    {
+      "id": 22,
+      "english": "Flat",
+      "uzbek": "Kvartira, xonadon",
+      "pronunciation": "/flæt/"
+    },
+    {
+      "id": 23,
+      "english": "Boy",
+      "uzbek": "O‘g‘il, o‘g‘il bola",
+      "pronunciation": "/bɔɪ/"
+    },
+    {
+      "id": 24,
+      "english": "Banana",
+      "uzbek": "Banan",
+      "pronunciation": "/bəˈnænə/"
+    },
+    {
+      "id": 25,
+      "english": "Woman",
+      "uzbek": "Ayol, ayol kishi",
+      "pronunciation": "/ˈwʊmən/"
+    },
+    {
+      "id": 26,
+      "english": "Daughter",
+      "uzbek": "Qiz (farzand)",
+      "pronunciation": "/ˈdɔːtər/"
+    },
+    {
+      "id": 27,
+      "english": "Friend",
+      "uzbek": "Do‘st, oshna",
+      "pronunciation": "/frend/"
+    },
+    {
+      "id": 28,
+      "english": "Aunt",
+      "uzbek": "Amma, xola",
+      "pronunciation": "/ɑːnt/"
+    },
+    {
+      "id": 29,
+      "english": "Son",
+      "uzbek": "O‘g‘il (farzand)",
+      "pronunciation": "/sʌn/"
+    },
+    {
+      "id": 30,
+      "english": "Husband",
+      "uzbek": "Er, qalliq",
+      "pronunciation": "/ˈhʌzbənd/"
+    },
+    {
+      "id": 31,
+      "english": "Pen",
+      "uzbek": "Ruchka",
+      "pronunciation": "/pen/"
+    },
+    {
+      "id": 32,
+      "english": "Hoof",
+      "uzbek": "Tuyoq",
+      "pronunciation": "/huːf/"
+    },
+    {
+      "id": 33,
+      "english": "Nest",
+      "uzbek": "In, uya",
+      "pronunciation": "/nest/"
+    },
+    {
+      "id": 34,
+      "english": "Forest",
+      "uzbek": "O‘rmon",
+      "pronunciation": "/ˈfɒrɪst/"
+    },
+    {
+      "id": 35,
+      "english": "River",
+      "uzbek": "Daryo",
+      "pronunciation": "/ˈrɪvər/"
+    },
+    {
+      "id": 36,
+      "english": "Year",
+      "uzbek": "Yil",
+      "pronunciation": "/jɪr/"
+    },
+    {
+      "id": 37,
+      "english": "Day",
+      "uzbek": "Kun",
+      "pronunciation": "/deɪ/"
+    },
+    {
+      "id": 38,
+      "english": "Company",
+      "uzbek": "Kompaniya",
+      "pronunciation": "/ˈkʌmpəni/"
+    },
+    {
+      "id": 39,
+      "english": "Hand",
+      "uzbek": "Qo‘l",
+      "pronunciation": "/hænd/"
+    },
+    {
+      "id": 40,
+      "english": "Place",
+      "uzbek": "Joy",
+      "pronunciation": "/pleɪs/"
+    },
+    {
+      "id": 41,
+      "english": "Problem",
+      "uzbek": "Muammo",
+      "pronunciation": "/ˈprɒbləm/"
+    },
+    {
+      "id": 42,
+      "english": "Eye",
+      "uzbek": "Ko‘z",
+      "pronunciation": "/aɪ/"
+    },
+    {
+      "id": 43,
+      "english": "Child",
+      "uzbek": "Bola",
+      "pronunciation": "/tʃaɪld/"
+    },
+    {
+      "id": 44,
+      "english": "Number",
+      "uzbek": "Son",
+      "pronunciation": "/ˈnʌmbər/"
+    },
+    {
+      "id": 45,
+      "english": "Week",
+      "uzbek": "Hafta",
+      "pronunciation": "/wiːk/"
+    },
+    {
+      "id": 46,
+      "english": "Fact",
+      "uzbek": "Dalil, asos",
+      "pronunciation": "/fækt/"
+    },
+    {
+      "id": 47,
+      "english": "Family",
+      "uzbek": "Oila",
+      "pronunciation": "/ˈfæməli/"
+    },
+    {
+      "id": 48,
+      "english": "Home",
+      "uzbek": "Uy",
+      "pronunciation": "/hoʊm/"
+    },
+    {
+      "id": 49,
+      "english": "Business",
+      "uzbek": "Biznes",
+      "pronunciation": "/ˈbɪznəs/"
+    },
+    {
+      "id": 50,
+      "english": "Country",
+      "uzbek": "Mamlakat",
+      "pronunciation": "/ˈkʌntri/"
+    }
+  ],
+  "sentences": [
+    {
+      "id": 1,
+      "uzbek": "Mening ismim",
+      "answers": [
+        "My name",
+        "My name."
+      ]
+    },
+    {
+      "id": 2,
+      "uzbek": "Mening familiyam",
+      "answers": [
+        "My surname",
+        "My surname."
+      ]
+    },
+    {
+      "id": 3,
+      "uzbek": "Mening onam",
+      "answers": [
+        "My mother",
+        "My mother."
+      ]
+    },
+    {
+      "id": 4,
+      "uzbek": "Mening otam",
+      "answers": [
+        "My father",
+        "My father."
+      ]
+    },
+    {
+      "id": 5,
+      "uzbek": "Mening muammolarim",
+      "answers": [
+        "My problems",
+        "My problems."
+      ]
+    },
+    {
+      "id": 6,
+      "uzbek": "Mening bankim",
+      "answers": [
+        "My bank",
+        "My bank."
+      ]
+    },
+    {
+      "id": 7,
+      "uzbek": "Mening pulim",
+      "answers": [
+        "My money",
+        "My money."
+      ]
+    },
+    {
+      "id": 8,
+      "uzbek": "Mening mushuklarim",
+      "answers": [
+        "My cats",
+        "My cats."
+      ]
+    },
+    {
+      "id": 9,
+      "uzbek": "Mening kitobim",
+      "answers": [
+        "My book",
+        "My book."
+      ]
+    },
+    {
+      "id": 10,
+      "uzbek": "Sening / Sizning muammoing",
+      "answers": [
+        "Your problem",
+        "Your problem."
+      ]
+    },
+    {
+      "id": 11,
+      "uzbek": "Sening / Sizning banking",
+      "answers": [
+        "Your bank",
+        "Your bank."
+      ]
+    },
+    {
+      "id": 12,
+      "uzbek": "Sening / Sizning hujjatlaring",
+      "answers": [
+        "Your documents",
+        "Your documents."
+      ]
+    },
+    {
+      "id": 13,
+      "uzbek": "Sening / Sizning biznesing",
+      "answers": [
+        "Your business",
+        "Your business."
+      ]
+    },
+    {
+      "id": 14,
+      "uzbek": "Sening / Sizning isming",
+      "answers": [
+        "Your name",
+        "Your name."
+      ]
+    },
+    {
+      "id": 15,
+      "uzbek": "Sening / Sizning familiyang",
+      "answers": [
+        "Your surname",
+        "Your surname."
+      ]
+    },
+    {
+      "id": 16,
+      "uzbek": "Sening / Sizning puling",
+      "answers": [
+        "Your money",
+        "Your money."
+      ]
+    },
+    {
+      "id": 17,
+      "uzbek": "Sening / Sizning mushuging",
+      "answers": [
+        "Your cat",
+        "Your cat."
+      ]
+    },
+    {
+      "id": 18,
+      "uzbek": "Sening / Sizning oilang",
+      "answers": [
+        "Your family",
+        "Your family."
+      ]
+    },
+    {
+      "id": 19,
+      "uzbek": "Uning ismi",
+      "answers": [
+        "His name",
+        "His name."
+      ]
+    },
+    {
+      "id": 20,
+      "uzbek": "Uning onasi",
+      "answers": [
+        "His mother",
+        "His mother."
+      ]
+    },
+    {
+      "id": 21,
+      "uzbek": "Uning banki",
+      "answers": [
+        "His bank",
+        "His bank."
+      ]
+    },
+    {
+      "id": 22,
+      "uzbek": "Uning ofislari",
+      "answers": [
+        "His offices",
+        "His offices."
+      ]
+    },
+    {
+      "id": 23,
+      "uzbek": "Uning dumi",
+      "answers": [
+        "His tail",
+        "His tail."
+      ]
+    },
+    {
+      "id": 24,
+      "uzbek": "Uning suyagi",
+      "answers": [
+        "His bone",
+        "His bone."
+      ]
+    },
+    {
+      "id": 25,
+      "uzbek": "Uning ishi",
+      "answers": [
+        "His job",
+        "His job."
+      ]
+    },
+    {
+      "id": 26,
+      "uzbek": "Uning mushugi",
+      "answers": [
+        "His cat",
+        "His cat."
+      ]
+    },
+    {
+      "id": 27,
+      "uzbek": "Uning mushukchalari",
+      "answers": [
+        "His kittens",
+        "His kittens."
+      ]
+    },
+    {
+      "id": 28,
+      "uzbek": "Uning onasi",
+      "answers": [
+        "Her mother",
+        "Her mother."
+      ]
+    },
+    {
+      "id": 29,
+      "uzbek": "Uning muammolari",
+      "answers": [
+        "Her problems",
+        "Her problems."
+      ]
+    },
+    {
+      "id": 30,
+      "uzbek": "Uning banki",
+      "answers": [
+        "Her bank",
+        "Her bank."
+      ]
+    },
+    {
+      "id": 31,
+      "uzbek": "Uning hujjati",
+      "answers": [
+        "Her document",
+        "Her document."
+      ]
+    },
+    {
+      "id": 32,
+      "uzbek": "Uning dumi",
+      "answers": [
+        "Her tail",
+        "Her tail."
+      ]
+    },
+    {
+      "id": 33,
+      "uzbek": "Uning suyagi",
+      "answers": [
+        "Her bone",
+        "Her bone."
+      ]
+    },
+    {
+      "id": 34,
+      "uzbek": "Uning daraxtlari",
+      "answers": [
+        "Her trees",
+        "Her trees."
+      ]
+    },
+    {
+      "id": 35,
+      "uzbek": "Uning ishi",
+      "answers": [
+        "Her job",
+        "Her job."
+      ]
+    },
+    {
+      "id": 36,
+      "uzbek": "Uning oilasi",
+      "answers": [
+        "Her family",
+        "Her family."
+      ]
+    },
+    {
+      "id": 37,
+      "uzbek": "Uning dumi",
+      "answers": [
+        "Its tail",
+        "Its tail."
+      ]
+    },
+    {
+      "id": 38,
+      "uzbek": "Uning ranglari",
+      "answers": [
+        "Its colors",
+        "Its colors."
+      ]
+    },
+    {
+      "id": 39,
+      "uzbek": "Uning kaliti",
+      "answers": [
+        "Its key",
+        "Its key."
+      ]
+    },
+    {
+      "id": 40,
+      "uzbek": "Uning eshigi",
+      "answers": [
+        "Its door",
+        "Its door."
+      ]
+    },
+    {
+      "id": 41,
+      "uzbek": "Uning ismi",
+      "answers": [
+        "Its name",
+        "Its name."
+      ]
+    },
+    {
+      "id": 42,
+      "uzbek": "Uning ko‘zlari",
+      "answers": [
+        "Its eyes",
+        "Its eyes."
+      ]
+    },
+    {
+      "id": 43,
+      "uzbek": "Uning mevasi",
+      "answers": [
+        "Its fruit",
+        "Its fruit."
+      ]
+    },
+    {
+      "id": 44,
+      "uzbek": "Uning oyoqlari",
+      "answers": [
+        "Its feet",
+        "Its feet."
+      ]
+    },
+    {
+      "id": 45,
+      "uzbek": "Uning suyagi",
+      "answers": [
+        "Its bone",
+        "Its bone."
+      ]
+    },
+    {
+      "id": 46,
+      "uzbek": "Bizning onamiz",
+      "answers": [
+        "Our mother",
+        "Our mother."
+      ]
+    },
+    {
+      "id": 47,
+      "uzbek": "Bizning ofisimiz",
+      "answers": [
+        "Our office",
+        "Our office."
+      ]
+    },
+    {
+      "id": 48,
+      "uzbek": "Bizning hujjatlarimiz",
+      "answers": [
+        "Our documents",
+        "Our documents."
+      ]
+    },
+    {
+      "id": 49,
+      "uzbek": "Bizning biznesimiz",
+      "answers": [
+        "Our business",
+        "Our business."
+      ]
+    },
+    {
+      "id": 50,
+      "uzbek": "Bizning dadamiz",
+      "answers": [
+        "Our father",
+        "Our father."
+      ]
+    },
+    {
+      "id": 51,
+      "uzbek": "Bizning maktabimiz",
+      "answers": [
+        "Our school",
+        "Our school."
+      ]
+    },
+    {
+      "id": 52,
+      "uzbek": "Bizning ishimiz",
+      "answers": [
+        "Our job",
+        "Our job."
+      ]
+    },
+    {
+      "id": 53,
+      "uzbek": "Bizning mevalarimiz",
+      "answers": [
+        "Our fruits",
+        "Our fruits."
+      ]
+    },
+    {
+      "id": 54,
+      "uzbek": "Bizning kollejimiz",
+      "answers": [
+        "Our college",
+        "Our college."
+      ]
+    },
+    {
+      "id": 55,
+      "uzbek": "Ularning muammosi",
+      "answers": [
+        "Their problem",
+        "Their problem."
+      ]
+    },
+    {
+      "id": 56,
+      "uzbek": "Ularning banklari",
+      "answers": [
+        "Their banks",
+        "Their banks."
+      ]
+    },
+    {
+      "id": 57,
+      "uzbek": "Ularning idorasi",
+      "answers": [
+        "Their office",
+        "Their office."
+      ]
+    },
+    {
+      "id": 58,
+      "uzbek": "Ularning hujjati",
+      "answers": [
+        "Their document",
+        "Their document."
+      ]
+    },
+    {
+      "id": 59,
+      "uzbek": "Ularning xonasi",
+      "answers": [
+        "Their room",
+        "Their room."
+      ]
+    },
+    {
+      "id": 60,
+      "uzbek": "Ularning eshiklari",
+      "answers": [
+        "Their doors",
+        "Their doors."
+      ]
+    },
+    {
+      "id": 61,
+      "uzbek": "Ularning puli",
+      "answers": [
+        "Their money",
+        "Their money."
+      ]
+    },
+    {
+      "id": 62,
+      "uzbek": "Ularning maktabi",
+      "answers": [
+        "Their school",
+        "Their school."
+      ]
+    },
+    {
+      "id": 63,
+      "uzbek": "Ularning tovug‘i",
+      "answers": [
+        "Their hen",
+        "Their hen."
+      ]
+    },
+    {
+      "id": 64,
+      "uzbek": "Ularning ismlari",
+      "answers": [
+        "Their names",
+        "Their names."
+      ]
+    },
+    {
+      "id": 65,
+      "uzbek": "Sizlarning maktabingiz",
+      "answers": [
+        "Your school",
+        "Your school."
+      ]
+    },
+    {
+      "id": 66,
+      "uzbek": "Sizlarning o‘qituvchilaringiz",
+      "answers": [
+        "Your teachers",
+        "Your teachers."
+      ]
+    },
+    {
+      "id": 67,
+      "uzbek": "Sizlarning bankingiz",
+      "answers": [
+        "Your bank",
+        "Your bank."
+      ]
+    },
+    {
+      "id": 68,
+      "uzbek": "Sizlarning shahringiz",
+      "answers": [
+        "Your city",
+        "Your city."
+      ]
+    },
+    {
+      "id": 69,
+      "uzbek": "Sizlarning xonalaringiz",
+      "answers": [
+        "Your rooms",
+        "Your rooms."
+      ]
+    },
+    {
+      "id": 70,
+      "uzbek": "Sizlarning uyingiz",
+      "answers": [
+        "Your house",
+        "Your house."
+      ]
+    },
+    {
+      "id": 71,
+      "uzbek": "Sizlarning daraxtingiz",
+      "answers": [
+        "Your tree",
+        "Your tree."
+      ]
+    },
+    {
+      "id": 72,
+      "uzbek": "Sizlarning pulingiz",
+      "answers": [
+        "Your money",
+        "Your money."
+      ]
+    },
+    {
+      "id": 73,
+      "uzbek": "Sizlarning tovuqlaringiz",
+      "answers": [
+        "Your hens",
+        "Your hens."
+      ]
+    },
+    {
+      "id": 74,
+      "uzbek": "Sizlarning balig‘ingiz",
+      "answers": [
+        "Your fish",
+        "Your fish."
+      ]
+    },
+    {
+      "id": 75,
+      "uzbek": "Mening o‘zimning mashinam",
+      "answers": [
+        "My own car",
+        "My own car."
+      ]
+    },
+    {
+      "id": 76,
+      "uzbek": "Sizning o‘zingizning xonangiz",
+      "answers": [
+        "Your own room",
+        "Your own room."
+      ]
+    },
+    {
+      "id": 77,
+      "uzbek": "Uning o‘zining uylari",
+      "answers": [
+        "His own houses",
+        "His own houses."
+      ]
+    },
+    {
+      "id": 78,
+      "uzbek": "Uning o‘zining o‘qituvchisi",
+      "answers": [
+        "Her own teacher",
+        "Her own teacher."
+      ]
+    },
+    {
+      "id": 79,
+      "uzbek": "Uning o‘zining banki",
+      "answers": [
+        "Her own bank",
+        "Her own bank."
+      ]
+    },
+    {
+      "id": 80,
+      "uzbek": "Uning o‘zining mushuklari",
+      "answers": [
+        "Her own cats",
+        "Her own cats."
+      ]
+    },
+    {
+      "id": 81,
+      "uzbek": "Sizning o‘zingizning bog‘ingiz",
+      "answers": [
+        "Your own garden",
+        "Your own garden."
+      ]
+    },
+    {
+      "id": 82,
+      "uzbek": "Ularning o‘zining chaqalog‘i",
+      "answers": [
+        "Their own baby",
+        "Their own baby."
+      ]
+    },
+    {
+      "id": 83,
+      "uzbek": "Uning o‘zining oyog‘i",
+      "answers": [
+        "Its own foot",
+        "Its own foot."
+      ]
+    },
+    {
+      "id": 84,
+      "uzbek": "Bizning o‘zimizning ishimiz",
+      "answers": [
+        "Our own job",
+        "Our own job."
+      ]
+    },
+    {
+      "id": 85,
+      "uzbek": "Mening o‘zimning tovug‘im",
+      "answers": [
+        "My own hen",
+        "My own hen."
+      ]
+    },
+    {
+      "id": 86,
+      "uzbek": "Sizning o‘zingizning maktabingiz",
+      "answers": [
+        "Your own school",
+        "Your own school."
+      ]
+    },
+    {
+      "id": 87,
+      "uzbek": "Uning o‘zining qizi",
+      "answers": [
+        "His own daughter",
+        "His own daughter."
+      ]
+    },
+    {
+      "id": 88,
+      "uzbek": "Uning o‘zining o‘g‘li",
+      "answers": [
+        "Her own son",
+        "Her own son."
+      ]
+    },
+    {
+      "id": 89,
+      "uzbek": "Uning o‘zining suyagi",
+      "answers": [
+        "Its own bone",
+        "Its own bone."
+      ]
+    },
+    {
+      "id": 90,
+      "uzbek": "Bizning o‘zimizning kollejimiz",
+      "answers": [
+        "Our own college",
+        "Our own college."
+      ]
+    },
+    {
+      "id": 91,
+      "uzbek": "Ularning o‘zlarining baliqlari",
+      "answers": [
+        "Their own fish",
+        "Their own fish."
+      ]
+    },
+    {
+      "id": 92,
+      "uzbek": "Uning o‘zining onasi",
+      "answers": [
+        "Her own mother",
+        "Her own mother."
+      ]
+    },
+    {
+      "id": 93,
+      "uzbek": "Bizning o‘zimizning itlarimiz",
+      "answers": [
+        "Our own dogs",
+        "Our own dogs."
+      ]
+    },
+    {
+      "id": 94,
+      "uzbek": "Ularning o‘zlarining idorasi",
+      "answers": [
+        "Their own office",
+        "Their own office."
+      ]
+    },
+    {
+      "id": 95,
+      "uzbek": "Mening o‘zimning mevalarim",
+      "answers": [
+        "My own fruits",
+        "My own fruits."
+      ]
+    },
+    {
+      "id": 96,
+      "uzbek": "Bu odam",
+      "answers": [
+        "This man",
+        "This man."
+      ]
+    },
+    {
+      "id": 97,
+      "uzbek": "Bu ayol",
+      "answers": [
+        "This woman",
+        "This woman."
+      ]
+    },
+    {
+      "id": 98,
+      "uzbek": "Bu qiz",
+      "answers": [
+        "This girl",
+        "This girl."
+      ]
+    },
+    {
+      "id": 99,
+      "uzbek": "Bu bola (o‘g‘il)",
+      "answers": [
+        "This boy",
+        "This boy."
+      ]
+    },
+    {
+      "id": 100,
+      "uzbek": "Bu xonim",
+      "answers": [
+        "This lady",
+        "This lady."
+      ]
+    },
+    {
+      "id": 101,
+      "uzbek": "Bu xonadon",
+      "answers": [
+        "This flat",
+        "This flat."
+      ]
+    },
+    {
+      "id": 102,
+      "uzbek": "Bu chaqaloq",
+      "answers": [
+        "This baby",
+        "This baby."
+      ]
+    },
+    {
+      "id": 103,
+      "uzbek": "Bu banan",
+      "answers": [
+        "This banana",
+        "This banana."
+      ]
+    },
+    {
+      "id": 104,
+      "uzbek": "Bu burgut",
+      "answers": [
+        "This eagle",
+        "This eagle."
+      ]
+    },
+    {
+      "id": 105,
+      "uzbek": "Bu meva",
+      "answers": [
+        "This fruit",
+        "This fruit."
+      ]
+    },
+    {
+      "id": 106,
+      "uzbek": "Bu hujjat",
+      "answers": [
+        "This document",
+        "This document."
+      ]
+    },
+    {
+      "id": 107,
+      "uzbek": "Bu oyoq",
+      "answers": [
+        "This foot",
+        "This foot."
+      ]
+    },
+    {
+      "id": 108,
+      "uzbek": "Bu eshik",
+      "answers": [
+        "This door",
+        "This door."
+      ]
+    },
+    {
+      "id": 109,
+      "uzbek": "Bu maktab",
+      "answers": [
+        "This school",
+        "This school."
+      ]
+    },
+    {
+      "id": 110,
+      "uzbek": "Bu tovuq",
+      "answers": [
+        "This hen",
+        "This hen."
+      ]
+    },
+    {
+      "id": 111,
+      "uzbek": "Bu joy",
+      "answers": [
+        "This place",
+        "This place."
+      ]
+    },
+    {
+      "id": 112,
+      "uzbek": "Bu muammo",
+      "answers": [
+        "This problem",
+        "This problem."
+      ]
+    },
+    {
+      "id": 113,
+      "uzbek": "Bu ko‘z",
+      "answers": [
+        "This eye",
+        "This eye."
+      ]
+    },
+    {
+      "id": 114,
+      "uzbek": "Bu bola",
+      "answers": [
+        "This child",
+        "This child."
+      ]
+    },
+    {
+      "id": 115,
+      "uzbek": "Bu daraxt",
+      "answers": [
+        "This tree",
+        "This tree."
+      ]
+    },
+    {
+      "id": 116,
+      "uzbek": "Bu shahar",
+      "answers": [
+        "This city",
+        "This city."
+      ]
+    },
+    {
+      "id": 117,
+      "uzbek": "Bu rang",
+      "answers": [
+        "This color",
+        "This color."
+      ]
+    },
+    {
+      "id": 118,
+      "uzbek": "Bu kalit",
+      "answers": [
+        "This key",
+        "This key."
+      ]
+    },
+    {
+      "id": 119,
+      "uzbek": "Ana bu erkak",
+      "answers": [
+        "That man",
+        "That man."
+      ]
+    },
+    {
+      "id": 120,
+      "uzbek": "Ana bu ayol",
+      "answers": [
+        "That woman",
+        "That woman."
+      ]
+    },
+    {
+      "id": 121,
+      "uzbek": "Ana bu qiz",
+      "answers": [
+        "That girl",
+        "That girl."
+      ]
+    },
+    {
+      "id": 122,
+      "uzbek": "Ana bu yigit",
+      "answers": [
+        "That boy",
+        "That boy."
+      ]
+    },
+    {
+      "id": 123,
+      "uzbek": "Ana bu xonim",
+      "answers": [
+        "That lady",
+        "That lady."
+      ]
+    },
+    {
+      "id": 124,
+      "uzbek": "Ana bu xonadon",
+      "answers": [
+        "That flat",
+        "That flat."
+      ]
+    },
+    {
+      "id": 125,
+      "uzbek": "Ana bu chaqaloq",
+      "answers": [
+        "That baby",
+        "That baby."
+      ]
+    },
+    {
+      "id": 126,
+      "uzbek": "Ana bu banan",
+      "answers": [
+        "That banana",
+        "That banana."
+      ]
+    },
+    {
+      "id": 127,
+      "uzbek": "Ana bu burgut",
+      "answers": [
+        "That eagle",
+        "That eagle."
+      ]
+    },
+    {
+      "id": 128,
+      "uzbek": "Ana bu dum",
+      "answers": [
+        "That tail",
+        "That tail."
+      ]
+    },
+    {
+      "id": 129,
+      "uzbek": "Ana bu daraxt",
+      "answers": [
+        "That tree",
+        "That tree."
+      ]
+    },
+    {
+      "id": 130,
+      "uzbek": "Ana bu qiz",
+      "answers": [
+        "That daughter",
+        "That daughter."
+      ]
+    },
+    {
+      "id": 131,
+      "uzbek": "Ana bu do‘st",
+      "answers": [
+        "That friend",
+        "That friend."
+      ]
+    },
+    {
+      "id": 132,
+      "uzbek": "Ana bu xola",
+      "answers": [
+        "That aunt",
+        "That aunt."
+      ]
+    },
+    {
+      "id": 133,
+      "uzbek": "Ana bu ruchka",
+      "answers": [
+        "That pen",
+        "That pen."
+      ]
+    },
+    {
+      "id": 134,
+      "uzbek": "Ana bu son",
+      "answers": [
+        "That number",
+        "That number."
+      ]
+    },
+    {
+      "id": 135,
+      "uzbek": "Ana bu hafta",
+      "answers": [
+        "That week",
+        "That week."
+      ]
+    },
+    {
+      "id": 136,
+      "uzbek": "Ana bu dalil",
+      "answers": [
+        "That fact",
+        "That fact."
+      ]
+    },
+    {
+      "id": 137,
+      "uzbek": "Ana bu oila",
+      "answers": [
+        "That family",
+        "That family."
+      ]
+    },
+    {
+      "id": 138,
+      "uzbek": "Ana bu oyoq",
+      "answers": [
+        "That foot",
+        "That foot."
+      ]
+    },
+    {
+      "id": 139,
+      "uzbek": "Ana bu eshik",
+      "answers": [
+        "That door",
+        "That door."
+      ]
+    },
+    {
+      "id": 140,
+      "uzbek": "Ana bu maktab",
+      "answers": [
+        "That school",
+        "That school."
+      ]
+    },
+    {
+      "id": 141,
+      "uzbek": "Ana bu tovuq",
+      "answers": [
+        "That hen",
+        "That hen."
+      ]
+    },
+    {
+      "id": 142,
+      "uzbek": "Ana bu o‘qituvchi",
+      "answers": [
+        "That teacher",
+        "That teacher."
+      ]
+    },
+    {
+      "id": 143,
+      "uzbek": "Ana bu bog‘",
+      "answers": [
+        "That garden",
+        "That garden."
+      ]
+    },
+    {
+      "id": 144,
+      "uzbek": "Ana bu o‘g‘il farzand",
+      "answers": [
+        "That son",
+        "That son."
+      ]
+    },
+    {
+      "id": 145,
+      "uzbek": "Bu erkaklar",
+      "answers": [
+        "These men",
+        "These men."
+      ]
+    },
+    {
+      "id": 146,
+      "uzbek": "Bu ayollar",
+      "answers": [
+        "These women",
+        "These women."
+      ]
+    },
+    {
+      "id": 147,
+      "uzbek": "Bu qizlar",
+      "answers": [
+        "These girls",
+        "These girls."
+      ]
+    },
+    {
+      "id": 148,
+      "uzbek": "Bu yigitlar",
+      "answers": [
+        "These boys",
+        "These boys."
+      ]
+    },
+    {
+      "id": 149,
+      "uzbek": "Bu xonimlar",
+      "answers": [
+        "These ladies",
+        "These ladies."
+      ]
+    },
+    {
+      "id": 150,
+      "uzbek": "Bu oyoqlar",
+      "answers": [
+        "These feet",
+        "These feet."
+      ]
+    },
+    {
+      "id": 151,
+      "uzbek": "Bu chaqaloqlar",
+      "answers": [
+        "These babies",
+        "These babies."
+      ]
+    },
+    {
+      "id": 152,
+      "uzbek": "Bu bananlar",
+      "answers": [
+        "These bananas",
+        "These bananas."
+      ]
+    },
+    {
+      "id": 153,
+      "uzbek": "Bu burgutlar",
+      "answers": [
+        "These eagles",
+        "These eagles."
+      ]
+    },
+    {
+      "id": 154,
+      "uzbek": "Bu bolalar",
+      "answers": [
+        "These children",
+        "These children."
+      ]
+    },
+    {
+      "id": 155,
+      "uzbek": "Bu ishlar",
+      "answers": [
+        "These jobs",
+        "These jobs."
+      ]
+    },
+    {
+      "id": 156,
+      "uzbek": "Bu tuyoqlar",
+      "answers": [
+        "These hooves",
+        "These hooves."
+      ]
+    },
+    {
+      "id": 157,
+      "uzbek": "Bu inlar",
+      "answers": [
+        "These nests",
+        "These nests."
+      ]
+    },
+    {
+      "id": 158,
+      "uzbek": "Bu odamlar",
+      "answers": [
+        "These people",
+        "These people."
+      ]
+    },
+    {
+      "id": 159,
+      "uzbek": "Bu daryolar",
+      "answers": [
+        "These rivers",
+        "These rivers."
+      ]
+    },
+    {
+      "id": 160,
+      "uzbek": "Bu uylar",
+      "answers": [
+        "These homes",
+        "These homes."
+      ]
+    },
+    {
+      "id": 161,
+      "uzbek": "Bu bizneslar",
+      "answers": [
+        "These businesses",
+        "These businesses."
+      ]
+    },
+    {
+      "id": 162,
+      "uzbek": "Bu tishlar",
+      "answers": [
+        "These teeth",
+        "These teeth."
+      ]
+    },
+    {
+      "id": 163,
+      "uzbek": "Bu hujjatlar",
+      "answers": [
+        "These documents",
+        "These documents."
+      ]
+    },
+    {
+      "id": 164,
+      "uzbek": "Bu erlar",
+      "answers": [
+        "These husbands",
+        "These husbands."
+      ]
+    },
+    {
+      "id": 165,
+      "uzbek": "Bu ruchkalar",
+      "answers": [
+        "These pens",
+        "These pens."
+      ]
+    },
+    {
+      "id": 166,
+      "uzbek": "Ana bu baliqlar",
+      "answers": [
+        "Those fish",
+        "Those fish."
+      ]
+    },
+    {
+      "id": 167,
+      "uzbek": "Ana bu kunlar",
+      "answers": [
+        "Those days",
+        "Those days."
+      ]
+    },
+    {
+      "id": 168,
+      "uzbek": "Ana bu kompaniyalar",
+      "answers": [
+        "Those companies",
+        "Those companies."
+      ]
+    },
+    {
+      "id": 169,
+      "uzbek": "Ana bu erkaklar",
+      "answers": [
+        "Those men",
+        "Those men."
+      ]
+    },
+    {
+      "id": 170,
+      "uzbek": "Ana bu ayollar",
+      "answers": [
+        "Those women",
+        "Those women."
+      ]
+    },
+    {
+      "id": 171,
+      "uzbek": "Ana bu qizlar",
+      "answers": [
+        "Those girls",
+        "Those girls."
+      ]
+    },
+    {
+      "id": 172,
+      "uzbek": "Ana bu baliqlar",
+      "answers": [
+        "Those fish",
+        "Those fish."
+      ]
+    },
+    {
+      "id": 173,
+      "uzbek": "Ana bu xonimlar",
+      "answers": [
+        "Those ladies",
+        "Those ladies."
+      ]
+    },
+    {
+      "id": 174,
+      "uzbek": "Ana bu xonadonlar",
+      "answers": [
+        "Those flats",
+        "Those flats."
+      ]
+    },
+    {
+      "id": 175,
+      "uzbek": "Ana bu chaqaloqlar",
+      "answers": [
+        "Those babies",
+        "Those babies."
+      ]
+    },
+    {
+      "id": 176,
+      "uzbek": "Ana bu odamlar",
+      "answers": [
+        "Those people",
+        "Those people."
+      ]
+    },
+    {
+      "id": 177,
+      "uzbek": "Ana bu burgutlar",
+      "answers": [
+        "Those eagles",
+        "Those eagles."
+      ]
+    },
+    {
+      "id": 178,
+      "uzbek": "Ana bu ko‘zlar",
+      "answers": [
+        "Those eyes",
+        "Those eyes."
+      ]
+    },
+    {
+      "id": 179,
+      "uzbek": "Ana bu kalitlar",
+      "answers": [
+        "Those keys",
+        "Those keys."
+      ]
+    },
+    {
+      "id": 180,
+      "uzbek": "Ana bu sichqonlar",
+      "answers": [
+        "Those mice",
+        "Those mice."
+      ]
+    },
+    {
+      "id": 181,
+      "uzbek": "O‘sha kunlar",
+      "answers": [
+        "Those days",
+        "Those days."
+      ]
+    },
+    {
+      "id": 182,
+      "uzbek": "Ana bu kompaniyalar",
+      "answers": [
+        "Those companies",
+        "Those companies."
+      ]
+    },
+    {
+      "id": 183,
+      "uzbek": "Ana bu qo‘llar",
+      "answers": [
+        "Those hands",
+        "Those hands."
+      ]
+    },
+    {
+      "id": 184,
+      "uzbek": "Ana bu dumlar",
+      "answers": [
+        "Those tails",
+        "Those tails."
+      ]
+    },
+    {
+      "id": 185,
+      "uzbek": "Ana bu suyaklar",
+      "answers": [
+        "Those bones",
+        "Those bones."
+      ]
+    },
+    {
+      "id": 186,
+      "uzbek": "Ana bu tishlar",
+      "answers": [
+        "Those teeth",
+        "Those teeth."
+      ]
+    },
+    {
+      "id": 187,
+      "uzbek": "Ana bu ishlar",
+      "answers": [
+        "Those jobs",
+        "Those jobs."
+      ]
+    },
+    {
+      "id": 188,
+      "uzbek": "Ana bu joylar",
+      "answers": [
+        "Those places",
+        "Those places."
+      ]
+    },
+    {
+      "id": 189,
+      "uzbek": "Ana bu muammolar",
+      "answers": [
+        "Those problems",
+        "Those problems."
+      ]
+    },
+    {
+      "id": 190,
+      "uzbek": "Ana bu bolalar",
+      "answers": [
+        "Those children",
+        "Those children."
+      ]
+    },
+    {
+      "id": 191,
+      "uzbek": "Ana bu raqamlar",
+      "answers": [
+        "Those numbers",
+        "Those numbers."
+      ]
+    },
+    {
+      "id": 192,
+      "uzbek": "O‘sha haftalar",
+      "answers": [
+        "Those weeks",
+        "Those weeks."
+      ]
+    }
+  ],
+  "worksheet": [
+    {
+      "id": 1,
+      "type": "fill_blank",
+      "question": "Where is (I) _____ book?",
+      "answers": [
+        "my"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "fill_blank",
+      "question": "Here is (we) _____ teacher.",
+      "answers": [
+        "our"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "fill_blank",
+      "question": "She is with (she) _____ brother.",
+      "answers": [
+        "her"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "fill_blank",
+      "question": "(They) _____ father is in a car factory.",
+      "answers": [
+        "Their",
+        "their"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "fill_blank",
+      "question": "(You) _____ laptop is very expensive.",
+      "answers": [
+        "Your",
+        "your"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "fill_blank",
+      "question": "(He) _____ favorite hobby is tennis.",
+      "answers": [
+        "His",
+        "his"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "fill_blank",
+      "question": "(I) _____ husband and I are teachers.",
+      "answers": [
+        "My",
+        "my"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "fill_blank",
+      "question": "Leila is not (she) _____ dog!",
+      "answers": [
+        "her"
+      ]
+    },
+    {
+      "id": 9,
+      "type": "fill_blank",
+      "question": "(It) _____ name is Bobby.",
+      "answers": [
+        "Its",
+        "its"
+      ]
+    },
+    {
+      "id": 10,
+      "type": "fill_blank",
+      "question": "(They) _____ names are Joseph and Jacob.",
+      "answers": [
+        "Their",
+        "their"
+      ]
+    },
+    {
+      "id": 11,
+      "type": "fill_blank",
+      "question": "(I) _____ teacher is ill.",
+      "answers": [
+        "My",
+        "my"
+      ]
+    },
+    {
+      "id": 12,
+      "type": "fill_blank",
+      "question": "(We) _____ school is very nice.",
+      "answers": [
+        "Our",
+        "our"
+      ]
+    },
+    {
+      "id": 13,
+      "type": "fill_blank",
+      "question": "(You) _____ house is near the hospital.",
+      "answers": [
+        "Your",
+        "your"
+      ]
+    },
+    {
+      "id": 14,
+      "type": "fill_blank",
+      "question": "(She) _____ father is a doctor.",
+      "answers": [
+        "Her",
+        "her"
+      ]
+    },
+    {
+      "id": 15,
+      "type": "fill_blank",
+      "question": "(We) _____ bicycles are fast.",
+      "answers": [
+        "Our",
+        "our"
+      ]
+    },
+    {
+      "id": 16,
+      "type": "fill_blank",
+      "question": "(You) _____ lesson is English.",
+      "answers": [
+        "Your",
+        "your"
+      ]
+    },
+    {
+      "id": 17,
+      "type": "fill_blank",
+      "question": "(I) _____ shoes are new.",
+      "answers": [
+        "My",
+        "my"
+      ]
+    },
+    {
+      "id": 18,
+      "type": "fill_blank",
+      "question": "(He) _____ sister is 2 years old.",
+      "answers": [
+        "His",
+        "his"
+      ]
+    },
+    {
+      "id": 19,
+      "type": "fill_blank",
+      "question": "(It) _____ name is Boncuk.",
+      "answers": [
+        "Its",
+        "its"
+      ]
+    },
+    {
+      "id": 20,
+      "type": "fill_blank",
+      "question": "What is _____ name?",
+      "answers": [
+        "your",
+        "his",
+        "her"
+      ]
+    },
+    {
+      "id": 21,
+      "type": "fill_blank",
+      "question": "_____ name is Robert.",
+      "answers": [
+        "My",
+        "His",
+        "my",
+        "his"
+      ]
+    },
+    {
+      "id": 22,
+      "type": "fill_blank",
+      "question": "She is my sister. _____ name is Ann.",
+      "answers": [
+        "Her",
+        "her"
+      ]
+    },
+    {
+      "id": 23,
+      "type": "fill_blank",
+      "question": "Andy and I like blue. It is _____ favorite color.",
+      "answers": [
+        "our"
+      ]
+    },
+    {
+      "id": 24,
+      "type": "fill_blank",
+      "question": "These people are my parents. _____ names are Mr. and Mrs. Smith.",
+      "answers": [
+        "Their",
+        "their"
+      ]
+    },
+    {
+      "id": 25,
+      "type": "fill_blank",
+      "question": "This dog is our dog. _____ name is Fluffy.",
+      "answers": [
+        "Its",
+        "its"
+      ]
+    },
+    {
+      "id": 26,
+      "type": "fill_blank",
+      "question": "These men are Mr. Mark and _____ brother, Mr. Jack.",
+      "answers": [
+        "his"
+      ]
+    },
+    {
+      "id": 27,
+      "type": "fill_blank",
+      "question": "_____ teacher is Mrs. Taylor and we like her because she is nice.",
+      "answers": [
+        "Our",
+        "our"
+      ]
+    },
+    {
+      "id": 28,
+      "type": "fill_blank",
+      "question": "— Are they _____ pens?",
+      "answers": [
+        "your"
+      ]
+    },
+    {
+      "id": 29,
+      "type": "fill_blank",
+      "question": "— Yes, they are _____ pens.",
+      "answers": [
+        "my",
+        "our"
+      ]
+    },
+    {
+      "id": 30,
+      "type": "choose_answer",
+      "question": "I am going to wash _____ hands.",
+      "options": [
+        "MY",
+        "I"
+      ],
+      "answers": [
+        "MY"
+      ]
+    },
+    {
+      "id": 31,
+      "type": "choose_answer",
+      "question": "Are you going to wash _____ hair?",
+      "options": [
+        "YOU",
+        "YOUR"
+      ],
+      "answers": [
+        "YOUR"
+      ]
+    },
+    {
+      "id": 32,
+      "type": "choose_answer",
+      "question": "Is it _____ car?",
+      "options": [
+        "HE",
+        "HER"
+      ],
+      "answers": [
+        "HER"
+      ]
+    },
+    {
+      "id": 33,
+      "type": "choose_answer",
+      "question": "_____ school is new.",
+      "options": [
+        "OUR",
+        "WE"
+      ],
+      "answers": [
+        "OUR"
+      ]
+    },
+    {
+      "id": 34,
+      "type": "choose_answer",
+      "question": "_____ granddad is John.",
+      "options": [
+        "I",
+        "MY"
+      ],
+      "answers": [
+        "MY"
+      ]
+    },
+    {
+      "id": 35,
+      "type": "choose_answer",
+      "question": "Is she _____ friend?",
+      "options": [
+        "YOUR",
+        "YOU"
+      ],
+      "answers": [
+        "YOUR"
+      ]
+    },
+    {
+      "id": 36,
+      "type": "choose_answer",
+      "question": "_____ bikes are old.",
+      "options": [
+        "THEY",
+        "THEIR"
+      ],
+      "answers": [
+        "THEIR"
+      ]
+    },
+    {
+      "id": 37,
+      "type": "choose_answer",
+      "question": "Red is _____ favourite colour.",
+      "options": [
+        "SHE",
+        "HIS"
+      ],
+      "answers": [
+        "HIS"
+      ]
+    },
+    {
+      "id": 38,
+      "type": "choose_answer",
+      "question": "Volleyball is _____ favourite sport.",
+      "options": [
+        "SHE",
+        "HER"
+      ],
+      "answers": [
+        "HER"
+      ]
+    },
+    {
+      "id": 39,
+      "type": "choose_answer",
+      "question": "I like this painting. _____ colours are great.",
+      "options": [
+        "ITS",
+        "IT"
+      ],
+      "answers": [
+        "ITS"
+      ]
+    },
+    {
+      "id": 40,
+      "type": "fill_blank",
+      "question": "_____ chair",
+      "answers": [
+        "This",
+        "this"
+      ]
+    },
+    {
+      "id": 41,
+      "type": "fill_blank",
+      "question": "_____ chairs",
+      "answers": [
+        "These",
+        "these"
+      ]
+    },
+    {
+      "id": 42,
+      "type": "fill_blank",
+      "question": "_____ place",
+      "answers": [
+        "This",
+        "this"
+      ]
+    },
+    {
+      "id": 43,
+      "type": "fill_blank",
+      "question": "_____ things",
+      "answers": [
+        "These",
+        "these"
+      ]
+    },
+    {
+      "id": 44,
+      "type": "fill_blank",
+      "question": "_____ monkey",
+      "answers": [
+        "This",
+        "this"
+      ]
+    },
+    {
+      "id": 45,
+      "type": "fill_blank",
+      "question": "_____ boy",
+      "answers": [
+        "This",
+        "this"
+      ]
+    },
+    {
+      "id": 46,
+      "type": "fill_blank",
+      "question": "_____ window",
+      "answers": [
+        "This",
+        "this"
+      ]
+    },
+    {
+      "id": 47,
+      "type": "fill_blank",
+      "question": "_____ toy",
+      "answers": [
+        "This",
+        "this"
+      ]
+    },
+    {
+      "id": 48,
+      "type": "fill_blank",
+      "question": "_____ hands",
+      "answers": [
+        "These",
+        "these"
+      ]
+    },
+    {
+      "id": 49,
+      "type": "fill_blank",
+      "question": "_____ girl",
+      "answers": [
+        "This",
+        "this"
+      ]
+    },
+    {
+      "id": 50,
+      "type": "fill_blank",
+      "question": "_____ house",
+      "answers": [
+        "This",
+        "this"
+      ]
+    },
+    {
+      "id": 51,
+      "type": "fill_blank",
+      "question": "_____ trousers",
+      "answers": [
+        "These",
+        "these"
+      ]
+    },
+    {
+      "id": 52,
+      "type": "fill_blank",
+      "question": "_____ child",
+      "answers": [
+        "This",
+        "this"
+      ]
+    },
+    {
+      "id": 53,
+      "type": "fill_blank",
+      "question": "_____ children",
+      "answers": [
+        "These",
+        "these"
+      ]
+    },
+    {
+      "id": 54,
+      "type": "fill_blank",
+      "question": "_____ pen",
+      "answers": [
+        "This",
+        "this"
+      ]
+    },
+    {
+      "id": 55,
+      "type": "fill_blank",
+      "question": "_____ pan",
+      "answers": [
+        "This",
+        "this"
+      ]
+    },
+    {
+      "id": 56,
+      "type": "fill_blank",
+      "question": "_____ phones",
+      "answers": [
+        "These",
+        "these"
+      ]
+    },
+    {
+      "id": 57,
+      "type": "fill_blank",
+      "question": "_____ door",
+      "answers": [
+        "This",
+        "this"
+      ]
+    },
+    {
+      "id": 58,
+      "type": "fill_blank",
+      "question": "_____ picture",
+      "answers": [
+        "That",
+        "that"
+      ]
+    },
+    {
+      "id": 59,
+      "type": "fill_blank",
+      "question": "_____ socks",
+      "answers": [
+        "Those",
+        "those"
+      ]
+    },
+    {
+      "id": 60,
+      "type": "fill_blank",
+      "question": "_____ man",
+      "answers": [
+        "That",
+        "that"
+      ]
+    },
+    {
+      "id": 61,
+      "type": "fill_blank",
+      "question": "_____ tree",
+      "answers": [
+        "That",
+        "that"
+      ]
+    },
+    {
+      "id": 62,
+      "type": "fill_blank",
+      "question": "_____ egg",
+      "answers": [
+        "That",
+        "that"
+      ]
+    },
+    {
+      "id": 63,
+      "type": "fill_blank",
+      "question": "_____ women",
+      "answers": [
+        "Those",
+        "those"
+      ]
+    },
+    {
+      "id": 64,
+      "type": "fill_blank",
+      "question": "_____ files",
+      "answers": [
+        "Those",
+        "those"
+      ]
+    },
+    {
+      "id": 65,
+      "type": "fill_blank",
+      "question": "_____ cup",
+      "answers": [
+        "That",
+        "that"
+      ]
+    },
+    {
+      "id": 66,
+      "type": "fill_blank",
+      "question": "_____ cap",
+      "answers": [
+        "That",
+        "that"
+      ]
+    },
+    {
+      "id": 67,
+      "type": "fill_blank",
+      "question": "_____ donkey",
+      "answers": [
+        "That",
+        "that"
+      ]
+    },
+    {
+      "id": 68,
+      "type": "fill_blank",
+      "question": "_____ books",
+      "answers": [
+        "Those",
+        "those"
+      ]
+    },
+    {
+      "id": 69,
+      "type": "fill_blank",
+      "question": "_____ key",
+      "answers": [
+        "That",
+        "that"
+      ]
+    },
+    {
+      "id": 70,
+      "type": "fill_blank",
+      "question": "_____ cake",
+      "answers": [
+        "That",
+        "that"
+      ]
+    },
+    {
+      "id": 71,
+      "type": "fill_blank",
+      "question": "_____ computers",
+      "answers": [
+        "Those",
+        "those"
+      ]
+    },
+    {
+      "id": 72,
+      "type": "fill_blank",
+      "question": "_____ armchairs",
+      "answers": [
+        "Those",
+        "those"
+      ]
+    },
+    {
+      "id": 73,
+      "type": "fill_blank",
+      "question": "_____ wolf",
+      "answers": [
+        "That",
+        "that"
+      ]
+    },
+    {
+      "id": 74,
+      "type": "fill_blank",
+      "question": "_____ teachers",
+      "answers": [
+        "Those",
+        "those"
+      ]
+    },
+    {
+      "id": 75,
+      "type": "fill_blank",
+      "question": "_____ plan",
+      "answers": [
+        "That",
+        "that"
+      ]
+    }
+  ]
+}
