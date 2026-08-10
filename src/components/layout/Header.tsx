@@ -13,13 +13,13 @@ export const Header: React.FC<HeaderProps> = ({
   title,
 }) => {
   return (
-    <header className="sticky top-0 z-30 w-full bg-slate-900/80 backdrop-blur-md border-b border-slate-800 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-30 w-full bg-[#032b35]/90 backdrop-blur-md border-b border-[#d4ff00]/15 px-4 py-3 sm:px-6">
       <div className="max-w-5xl mx-auto flex items-center justify-between">
         <div className="flex items-center gap-3">
           {onBack ? (
             <button
               onClick={onBack}
-              className="p-2 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer focus:outline-none"
+              className="p-2 rounded-xl bg-[#053742] text-slate-200 hover:text-white hover:bg-[#074351] border border-[#d4ff00]/10 transition-colors cursor-pointer focus:outline-none"
               aria-label="Orqaga"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -29,31 +29,29 @@ export const Header: React.FC<HeaderProps> = ({
           ) : null}
 
           <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-400 flex items-center justify-center shadow-lg shadow-indigo-600/30">
-              <span className="font-black text-white text-base tracking-tighter">21</span>
+            <div className="flex items-center font-black tracking-tight text-xl text-white">
+              <span>START</span>
+              <span className="text-[#d4ff00] ml-1 bg-[#d4ff00]/10 px-2 py-0.5 rounded-lg border border-[#d4ff00]/20 text-lg">
+                21
+              </span>
             </div>
-            <div>
-              <h1 className="text-base font-bold text-white tracking-tight leading-tight">
-                {title || 'Start21 English'}
-              </h1>
-              {!title && (
-                <p className="text-xs text-slate-400 hidden sm:block">
-                  Ingliz tili yozuv va imtihon praktikasi
-                </p>
-              )}
-            </div>
+            {title && (
+              <span className="text-sm font-bold text-slate-300 ml-2 hidden sm:inline-block border-l border-slate-700 pl-3">
+                {title}
+              </span>
+            )}
           </div>
         </div>
 
         {/* Streak Counter */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold shadow-inner">
+          <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#d4ff00]/10 border border-[#d4ff00]/25 text-[#d4ff00] text-xs font-extrabold shadow-inner">
             <Flame className="w-4 h-4 text-amber-400 animate-pulse" />
             <span>{streakDays} kunlik streak</span>
           </div>
 
-          <div className="hidden md:flex items-center gap-1 text-xs text-indigo-300 bg-indigo-500/10 px-3 py-1.5 rounded-full border border-indigo-500/20 font-medium">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="hidden md:flex items-center gap-1.5 text-xs text-slate-200 bg-[#053742] px-3.5 py-1.5 rounded-full border border-[#d4ff00]/20 font-bold">
+            <Sparkles className="w-3.5 h-3.5 text-[#d4ff00]" />
             <span>Darslik 2026</span>
           </div>
         </div>
