@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, RotateCw, ChevronLeft, ChevronRight, CheckCircle2, RotateCcw, Sparkles } from 'lucide-react';
+import { Volume2, RotateCw, ChevronLeft, ChevronRight, CheckCircle2, RotateCcw, Sparkles, Eye } from 'lucide-react';
 import type { VocabularyItem } from '../../types/lesson';
 import { speakEnglish } from '../../utils/speech';
 import { Button } from '../ui/Button';
@@ -25,7 +25,6 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({ items, onFinish })
   }, [currentIndex]);
 
   useEffect(() => {
-    // Auto speak when moving to a new flashcard
     if (currentItem && !isCompleted) {
       speakEnglish(currentItem.english);
     }
@@ -35,8 +34,15 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({ items, onFinish })
     return <div className="text-center py-8 text-slate-400">Lug'at so'zlari topilmadi.</div>;
   }
 
+  // Get Uzbek translation safely
+  const uzbekTranslation =
+    currentItem.uzbek ||
+    (currentItem as any).translation ||
+    (currentItem as any).tarjimasi ||
+    'Tarjimasi mavjud emas';
+
   const handleFlip = () => {
-    setIsFlipped(!isFlipped);
+    setIsFlipped(prev => !prev);
   };
 
   const handlePlayAudio = (e: React.MouseEvent) => {
@@ -46,7 +52,8 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({ items, onFinish })
     }
   };
 
-  const handleMarkKnown = () => {
+  const handleMarkKnown = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
     if (!currentItem) return;
     const newKnown = new Set(knownIds);
     newKnown.add(currentItem.id);
@@ -54,7 +61,8 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({ items, onFinish })
     handleNext();
   };
 
-  const handleMarkRetry = () => {
+  const handleMarkRetry = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
     if (!currentItem) return;
     const newRetry = new Set(retryIds);
     newRetry.add(currentItem.id);
@@ -112,7 +120,7 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({ items, onFinish })
           </div>
           <div className="bg-[#053742] p-4 rounded-xl border border-amber-500/30 text-center">
             <span className="text-xs text-slate-400 block font-semibold">Qayta takrorlash ↺</span>
-            <span className="text-xl font-black text-amber-400">{retryCount} so me'yor</span>
+            <span className="text-xl font-black text-amber-400">{retryCount} so'z</span>
           </div>
         </div>
 
@@ -139,88 +147,74 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({ items, onFinish })
         <ProgressBar progress={((currentIndex + 1) / total) * 100} size="sm" color="emerald" />
       </div>
 
-      {/* 3D Flip Card */}
+      {/* Main Flashcard Body */}
       <div
         onClick={handleFlip}
-        className="group relative w-full h-[260px] cursor-pointer perspective-1000 select-none"
+        className={`w-full min-h-[260px] cursor-pointer select-none rounded-3xl p-6 flex flex-col justify-between shadow-2xl border-2 transition-all duration-300 ${
+          isFlipped
+            ? 'bg-gradient-to-br from-[#074351] via-[#053742] to-[#032b35] border-[#d4ff00] shadow-[#d4ff00]/10'
+            : 'bg-gradient-to-br from-[#053742] via-[#032b35] to-[#021e25] border-[#d4ff00]/30 hover:border-[#d4ff00]/60'
+        }`}
       >
-        <div
-          className={`w-full h-full duration-500 transition-all transform-style-3d relative rounded-3xl p-6 flex flex-col justify-between shadow-2xl border-2 ${
-            isFlipped
-              ? 'rotate-y-180 bg-gradient-to-br from-[#074351] via-[#053742] to-[#032b35] border-[#d4ff00]/40'
-              : 'bg-gradient-to-br from-[#053742] via-[#032b35] to-[#021e25] border-[#d4ff00]/30 hover:border-[#d4ff00]/60'
-          }`}
-        >
-          {/* Card Front Side (English) */}
-          <div className={`absolute inset-0 p-6 flex flex-col justify-between backface-hidden ${isFlipped ? 'hidden' : 'flex'}`}>
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-md border border-[#d4ff00]/20 flex items-center gap-1">
-                <Sparkles className="w-3 h-3" /> INGLIZCHA
-              </span>
+        {/* Top Header */}
+        <div className="flex items-center justify-between w-full">
+          {!isFlipped ? (
+            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-md border border-[#d4ff00]/20 flex items-center gap-1">
+              <Sparkles className="w-3 h-3" /> INGLIZCHA
+            </span>
+          ) : (
+            <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 flex items-center gap-1">
+              <Eye className="w-3 h-3" /> O'ZBEKCHA TARJIMASI
+            </span>
+          )}
 
-              <button
-                onClick={handlePlayAudio}
-                className="w-10 h-10 rounded-xl bg-[#d4ff00]/15 hover:bg-[#d4ff00] text-[#d4ff00] hover:text-[#032b35] flex items-center justify-center transition-all cursor-pointer border border-[#d4ff00]/30 shadow-md"
-                title="Talaffuzni eshitish"
-              >
-                <Volume2 className="w-5 h-5" />
-              </button>
-            </div>
+          <button
+            onClick={handlePlayAudio}
+            className="w-10 h-10 rounded-xl bg-[#d4ff00]/15 hover:bg-[#d4ff00] text-[#d4ff00] hover:text-[#032b35] flex items-center justify-center transition-all cursor-pointer border border-[#d4ff00]/30 shadow-md"
+            title="Talaffuzni eshitish"
+          >
+            <Volume2 className="w-5 h-5" />
+          </button>
+        </div>
 
-            <div className="text-center space-y-2 py-4">
-              <h2 className="text-3xl font-black text-white tracking-wide">{currentItem.english}</h2>
+        {/* Card Center Content */}
+        <div className="text-center space-y-3 py-6 my-auto">
+          {!isFlipped ? (
+            <>
+              <h2 className="text-3xl sm:text-4xl font-black text-white tracking-wide">{currentItem.english}</h2>
               {currentItem.pronunciation && (
                 <p className="text-sm font-mono text-[#d4ff00] font-bold tracking-wider">
                   {currentItem.pronunciation}
                 </p>
               )}
-            </div>
+            </>
+          ) : (
+            <>
+              <h2 className="text-3xl sm:text-4xl font-black text-[#d4ff00] tracking-wide animate-in zoom-in-95 duration-200">
+                {uzbekTranslation}
+              </h2>
+              <p className="text-xs text-slate-300 font-medium">"{currentItem.english}" so'zining ma'nosi</p>
+            </>
+          )}
+        </div>
 
-            <div className="text-center">
-              <span className="text-xs font-semibold text-slate-400 inline-flex items-center gap-1 bg-[#032b35]/80 px-3 py-1.5 rounded-full border border-slate-700">
-                <RotateCw className="w-3.5 h-3.5 text-[#d4ff00]" /> Tarjimasini ko'rish uchun bosing
-              </span>
-            </div>
-          </div>
-
-          {/* Card Back Side (Uzbek) */}
-          <div className={`absolute inset-0 p-6 flex flex-col justify-between backface-hidden rotate-y-180 ${!isFlipped ? 'hidden' : 'flex'}`}>
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
-                O'ZBEKCHA TARJIMASI
-              </span>
-
-              <button
-                onClick={handlePlayAudio}
-                className="w-10 h-10 rounded-xl bg-[#d4ff00]/15 hover:bg-[#d4ff00] text-[#d4ff00] hover:text-[#032b35] flex items-center justify-center transition-all cursor-pointer border border-[#d4ff00]/30 shadow-md"
-                title="Talaffuzni eshitish"
-              >
-                <Volume2 className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="text-center space-y-2 py-4">
-              <h2 className="text-3xl font-black text-[#d4ff00] tracking-wide">{currentItem.uzbek}</h2>
-              <p className="text-xs text-slate-300 font-medium">"{currentItem.english}" so'zining o'zbekcha ma'nosi</p>
-            </div>
-
-            <div className="text-center">
-              <span className="text-xs font-semibold text-slate-400 inline-flex items-center gap-1 bg-[#032b35]/80 px-3 py-1.5 rounded-full border border-slate-700">
-                <RotateCw className="w-3.5 h-3.5 text-[#d4ff00]" /> Inglizchasini ko'rish
-              </span>
-            </div>
-          </div>
+        {/* Card Bottom Hint / Toggle Prompt */}
+        <div className="text-center w-full pt-2 border-t border-slate-700/50">
+          <span className="text-xs font-bold text-slate-300 inline-flex items-center gap-1.5 bg-[#032b35]/90 px-3.5 py-1.5 rounded-full border border-[#d4ff00]/30 shadow-sm">
+            <RotateCw className="w-3.5 h-3.5 text-[#d4ff00] animate-spin-slow" />
+            {!isFlipped ? "O'zbekchasini ko'rish uchun bosing 🔄" : "Inglizchasiga qaytish 🔄"}
+          </span>
         </div>
       </div>
 
       {/* Know / Need Practice Action Buttons */}
-      <div className="grid grid-cols-2 gap-3 pt-2">
+      <div className="grid grid-cols-2 gap-3 pt-1">
         <Button
           variant="secondary"
           size="lg"
           onClick={handleMarkRetry}
           leftIcon={<RotateCcw className="w-4 h-4 text-amber-400" />}
-          className="border-amber-500/30 text-amber-300 hover:bg-amber-500/10"
+          className="border-amber-500/30 text-amber-300 hover:bg-amber-500/10 font-bold"
         >
           Takrorlash ↺
         </Button>
@@ -230,7 +224,7 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({ items, onFinish })
           size="lg"
           onClick={handleMarkKnown}
           leftIcon={<CheckCircle2 className="w-4 h-4" />}
-          className="bg-emerald-500 hover:bg-emerald-400 text-[#032b35] border-emerald-400"
+          className="bg-emerald-500 hover:bg-emerald-400 text-[#032b35] border-emerald-400 font-extrabold"
         >
           Bilaman ✓
         </Button>
