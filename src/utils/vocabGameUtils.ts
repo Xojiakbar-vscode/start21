@@ -11,6 +11,24 @@ export const TOTAL_STAGES = 10;
 const LANG_KEY = 'lingo_lang_v1';
 const AUTO_SPEAK_KEY = 'lingo_autospeak_v1';
 const PROGRESS_KEY = 'lingo_unit_stages_v1';
+const LAST_UNIT_KEY = 'lingo_last_unit_v1';
+
+export function loadLastUnitId(): number {
+  try {
+    const num = Number(localStorage.getItem(LAST_UNIT_KEY));
+    return num >= 1 && num <= 10 ? num : 1;
+  } catch {
+    return 1;
+  }
+}
+
+export function saveLastUnitId(unitId: number): void {
+  try {
+    localStorage.setItem(LAST_UNIT_KEY, String(unitId));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export function getStageDirection(stage: number): StudyDirection {
   return stage <= 5 ? 'en-to-tr' : 'tr-to-en';

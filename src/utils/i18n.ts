@@ -3,6 +3,10 @@ import type { VocabLang } from '../types/vocabGame';
 export type AppMessages = {
   docTitle: string;
   backAria: string;
+  navHome: string;
+  continueBtn: string;
+  activeUnitBadge: string;
+  selectUnitLabel: string;
   homeTitle: string;
   homeSubtitle: string;
   totalUnitsDone: (doneStages: number, totalStages: number) => string;
@@ -69,6 +73,10 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
   uz: {
     docTitle: 'Lingo — Ingliz tili Flashcards va Quiz',
     backAria: 'Orqaga',
+    navHome: 'Bosh sahifa',
+    continueBtn: 'Davom ettirish',
+    activeUnitBadge: 'Tanlangan bo‘lim',
+    selectUnitLabel: 'Bo‘lim:',
     homeTitle: 'Navigate A1 · Bo‘limlar',
     homeSubtitle:
       'Har bir bo‘lim 10 marta takrorlanadi: 5 marta Inglizcha → O‘zbekcha, 5 marta O‘zbekcha → Inglizcha.',
@@ -150,6 +158,10 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
   ru: {
     docTitle: 'Lingo — Карточки и тесты по английскому',
     backAria: 'Назад',
+    navHome: 'Главная',
+    continueBtn: 'Продолжить',
+    activeUnitBadge: 'Текущий раздел',
+    selectUnitLabel: 'Раздел:',
     homeTitle: 'Navigate A1 · Разделы',
     homeSubtitle:
       'Каждый раздел повторяется 10 раз: 5 раз Английский → Русский и 5 раз Русский → Английский.',
