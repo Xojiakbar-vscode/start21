@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
-import { Layers, HelpCircle, BookOpen, CheckCircle2, Flame } from 'lucide-react';
+import { BookOpen, CheckCircle2, ChevronRight } from 'lucide-react';
 import navigateUnitsData from './data/navigateA1.json';
 import type {
   QuizFlashMode,
@@ -11,12 +11,10 @@ import { getMessages } from './utils/i18n';
 import {
   createDefaultModeProgress,
   loadAllStageProgress,
-  loadLastUnitId,
   loadSavedLang,
   progressKey,
   saveAllStageProgress,
   saveLang,
-  saveLastUnitId,
   TOTAL_STAGES,
   type AllStageProgress,
 } from './utils/vocabGameUtils';
@@ -24,7 +22,6 @@ import { stopSpeech } from './utils/speech';
 import { Header } from './components/layout/Header';
 import { BottomNavigation, type AppTab } from './components/layout/BottomNavigation';
 import { Card } from './components/ui/Card';
-import { Button } from './components/ui/Button';
 import { ProgressBar } from './components/ui/ProgressBar';
 import { VocabFlashcards } from './components/vocab-games/VocabFlashcards';
 import { VocabQuiz } from './components/vocab-games/VocabQuiz';
@@ -34,7 +31,8 @@ const UNITS = navigateUnitsData as VocabUnit[];
 export function App() {
   const [lang, setLang] = useState<VocabLang>(loadSavedLang);
   const [activeTab, setActiveTab] = useState<AppTab>('home');
-  const [selectedUnitId, setSelectedUnitId] = useState<number>(loadLastUnitId);
+  const [flashUnitId, setFlashUnitId] = useState<number | null>(null);
+  const [quizUnitId, setQuizUnitId] = useState<number | null>(null);
   const [groupFilter, setGroupFilter] = useState<number>(-1);
   const [stageProgress, setStageProgress] =
     useState<AllStageProgress>(loadAllStageProgress);
@@ -46,12 +44,19 @@ export function App() {
     document.documentElement.lang = lang;
   }, [lang, msg.docTitle]);
 
+  const currentModeUnitId =
+    activeTab === 'flash' ? flashUnitId : activeTab === 'quiz' ? quizUnitId : null;
+
   const activeUnit = useMemo(
-    () => UNITS.find(u => u.id === selectedUnitId) || UNITS[0],
-    [selectedUnitId]
+    () =>
+      currentModeUnitId !== null
+        ? UNITS.find(u => u.id === currentModeUnitId) || null
+        : null,
+    [currentModeUnitId]
   );
 
   const activeWords = useMemo(() => {
+    if (!activeUnit) return [];
     if (groupFilter < 0) return activeUnit.words;
     return activeUnit.words.filter(w => w.groupIndex === groupFilter);
   }, [activeUnit, groupFilter]);
@@ -83,16 +88,18 @@ export function App() {
 
   const handleSelectStage = useCallback(
     (m: QuizFlashMode, stage: number) => {
+      if (!activeUnit) return;
       updateModeProg(activeUnit.id, m, prev => ({
         ...prev,
         currentStage: Math.min(TOTAL_STAGES, Math.max(1, stage)),
       }));
     },
-    [activeUnit.id, updateModeProg]
+    [activeUnit, updateModeProg]
   );
 
   const handleCompleteStage = useCallback(
     (m: QuizFlashMode, stage: number) => {
+      if (!activeUnit) return;
       updateModeProg(activeUnit.id, m, prev => {
         if (prev.completedStages.includes(stage)) return prev;
         return {
@@ -101,11 +108,12 @@ export function App() {
         };
       });
     },
-    [activeUnit.id, updateModeProg]
+    [activeUnit, updateModeProg]
   );
 
   const handleMarkFlashKnown = useCallback(
     (stage: number, wordId: number) => {
+      if (!activeUnit) return;
       updateModeProg(activeUnit.id, 'flash', prev => {
         const list = prev.stageKnownIds[stage] || [];
         if (list.includes(wordId)) return prev;
@@ -118,11 +126,12 @@ export function App() {
         };
       });
     },
-    [activeUnit.id, updateModeProg]
+    [activeUnit, updateModeProg]
   );
 
   const handleUnmarkFlashKnown = useCallback(
     (stage: number, wordId: number) => {
+      if (!activeUnit) return;
       updateModeProg(activeUnit.id, 'flash', prev => {
         const list = prev.stageKnownIds[stage] || [];
         if (!list.includes(wordId)) return prev;
@@ -136,11 +145,12 @@ export function App() {
         };
       });
     },
-    [activeUnit.id, updateModeProg]
+    [activeUnit, updateModeProg]
   );
 
   const handleResetFlashStage = useCallback(
     (stage: number, wordIds: number[]) => {
+      if (!activeUnit) return;
       const removeSet = new Set(wordIds);
       updateModeProg(activeUnit.id, 'flash', prev => {
         const list = prev.stageKnownIds[stage] || [];
@@ -154,14 +164,15 @@ export function App() {
         };
       });
     },
-    [activeUnit.id, updateModeProg]
+    [activeUnit, updateModeProg]
   );
 
   const handleResetAllStages = useCallback(
     (m: QuizFlashMode) => {
+      if (!activeUnit) return;
       updateModeProg(activeUnit.id, m, () => createDefaultModeProgress());
     },
-    [activeUnit.id, updateModeProg]
+    [activeUnit, updateModeProg]
   );
 
   const handleLangChange = (nextLang: VocabLang) => {
@@ -169,50 +180,170 @@ export function App() {
     saveLang(nextLang);
   };
 
-  const handleSelectUnit = (unitId: number, targetTab?: AppTab) => {
+  const handleSelectTab = (tab: AppTab) => {
     stopSpeech();
-    setSelectedUnitId(unitId);
-    saveLastUnitId(unitId);
-    setGroupFilter(-1);
-    if (targetTab) {
-      setActiveTab(targetTab);
+    if (tab === 'flash' && activeTab === 'flash') {
+      setFlashUnitId(null);
+    } else if (tab === 'quiz' && activeTab === 'quiz') {
+      setQuizUnitId(null);
     }
+    setActiveTab(tab);
+    setGroupFilter(-1);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSelectTab = (tab: AppTab) => {
+  const handleOpenUnitInTab = (tab: 'flash' | 'quiz', unitId: number) => {
     stopSpeech();
+    setGroupFilter(-1);
+    if (tab === 'flash') {
+      setFlashUnitId(unitId);
+    } else {
+      setQuizUnitId(unitId);
+    }
     setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleBackInTab = () => {
+    stopSpeech();
+    setGroupFilter(-1);
+    if (activeTab === 'flash') {
+      setFlashUnitId(null);
+    } else if (activeTab === 'quiz') {
+      setQuizUnitId(null);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const headerTitle =
     activeTab === 'flash'
-      ? `${msg.unitHeader(activeUnit.id)} · ${msg.flashcardsLabel}`
+      ? activeUnit
+        ? `${msg.unitHeader(activeUnit.id)} · ${msg.flashcardsLabel}`
+        : msg.flashcardsLabel
       : activeTab === 'quiz'
-      ? `${msg.unitHeader(activeUnit.id)} · ${msg.quizLabel}`
+      ? activeUnit
+        ? `${msg.unitHeader(activeUnit.id)} · ${msg.quizLabel}`
+        : msg.quizLabel
       : undefined;
 
-  const totalCompletedStagesAll = UNITS.reduce(
-    (sum, u) =>
-      sum +
-      getModeProg(u.id, 'flash').completedStages.length +
-      getModeProg(u.id, 'quiz').completedStages.length,
+  const totalFlashDone = UNITS.reduce(
+    (sum, u) => sum + getModeProg(u.id, 'flash').completedStages.length,
     0
   );
-  const totalPossibleStagesAll = UNITS.length * TOTAL_STAGES * 2;
+  const totalQuizDone = UNITS.reduce(
+    (sum, u) => sum + getModeProg(u.id, 'quiz').completedStages.length,
+    0
+  );
+  const totalDone = totalFlashDone + totalQuizDone;
+  const totalPossiblePerMode = UNITS.length * TOTAL_STAGES;
+  const totalPossibleAll = totalPossiblePerMode * 2;
+  const overallPercent = Math.round((totalDone / totalPossibleAll) * 100);
 
-  const flashProg = getModeProg(activeUnit.id, 'flash');
-  const quizProg = getModeProg(activeUnit.id, 'quiz');
+  const flashProg = activeUnit
+    ? getModeProg(activeUnit.id, 'flash')
+    : createDefaultModeProgress();
+  const quizProg = activeUnit
+    ? getModeProg(activeUnit.id, 'quiz')
+    : createDefaultModeProgress();
   const activeFlashKnownSet = useMemo(
     () => new Set(flashProg.stageKnownIds[flashProg.currentStage] || []),
     [flashProg.currentStage, flashProg.stageKnownIds]
   );
 
-  const activeUnitDonePercent = Math.round(
-    ((flashProg.completedStages.length + quizProg.completedStages.length) /
-      (TOTAL_STAGES * 2)) *
-      100
+  const renderUnitList = (tab: 'flash' | 'quiz') => (
+    <div className="space-y-4 animate-in fade-in duration-200">
+      <div className="space-y-1">
+        <h1 className="text-xl sm:text-2xl font-black text-white">
+          {tab === 'flash' ? `🃏 ${msg.flashcardsLabel}` : `📝 ${msg.quizLabel}`}
+        </h1>
+        <p className="text-xs text-slate-300">
+          {tab === 'flash' ? msg.flashTabSubtitle : msg.quizTabSubtitle}
+        </p>
+      </div>
+
+      <div className="space-y-3">
+        {UNITS.map(unit => {
+          const doneStages = getModeProg(unit.id, tab).completedStages.length;
+          const pct = Math.round((doneStages / TOTAL_STAGES) * 100);
+          return (
+            <button
+              key={unit.id}
+              type="button"
+              onClick={() => handleOpenUnitInTab(tab, unit.id)}
+              className="w-full text-left p-4 rounded-2xl bg-[#053742]/90 hover:bg-[#074351] border border-[#d4ff00]/20 hover:border-[#d4ff00]/55 transition-all cursor-pointer space-y-2.5 shadow-md"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0 space-y-0.5">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-black text-[#d4ff00] font-mono bg-[#d4ff00]/10 px-2 py-0.5 rounded-md border border-[#d4ff00]/20">
+                      {msg.unitLabel(unit.id)}
+                    </span>
+                    <span className="text-[11px] text-slate-300 flex items-center gap-1">
+                      <BookOpen className="w-3 h-3 text-[#d4ff00]" />
+                      {msg.wordsCount(unit.words.length)}
+                    </span>
+                  </div>
+                  <h2 className="text-base font-extrabold text-white truncate pt-0.5">
+                    {unit.title}
+                  </h2>
+                  <p className="text-xs text-slate-400">
+                    {msg.unitSubtitles[unit.id]}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="text-xs font-extrabold text-[#d4ff00] font-mono">
+                    {doneStages}/{TOTAL_STAGES}
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-slate-400" />
+                </div>
+              </div>
+
+              {doneStages > 0 && (
+                <ProgressBar
+                  progress={pct}
+                  size="sm"
+                  color={pct === 100 ? 'emerald' : 'indigo'}
+                />
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  const renderTopicFilter = (unit: VocabUnit) => (
+    <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+      <button
+        type="button"
+        onClick={() => setGroupFilter(-1)}
+        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap border transition-all cursor-pointer ${
+          groupFilter === -1
+            ? 'bg-[#d4ff00] text-[#032b35] border-[#d4ff00]'
+            : 'bg-[#053742] text-slate-200 border-slate-700 hover:border-[#d4ff00]/40'
+        }`}
+      >
+        {msg.allTopics(unit.words.length)}
+      </button>
+      {unit.groups.map((grp, i) => {
+        const count = unit.words.filter(w => w.groupIndex === i).length;
+        return (
+          <button
+            key={grp}
+            type="button"
+            onClick={() => setGroupFilter(i)}
+            className={`px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap border transition-all cursor-pointer ${
+              groupFilter === i
+                ? 'bg-[#d4ff00] text-[#032b35] border-[#d4ff00]'
+                : 'bg-[#053742] text-slate-200 border-slate-700 hover:border-[#d4ff00]/40'
+            }`}
+          >
+            {grp} ({count})
+          </button>
+        );
+      })}
+    </div>
   );
 
   return (
@@ -220,258 +351,137 @@ export function App() {
       <Header
         lang={lang}
         onChangeLang={handleLangChange}
-        onBack={activeTab !== 'home' ? () => handleSelectTab('home') : undefined}
+        onBack={activeUnit ? handleBackInTab : undefined}
         title={headerTitle}
         msg={msg}
       />
 
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-5 sm:px-6 sm:py-6">
-        {/* TAB 1: HOME */}
+      <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-5 sm:px-6 sm:py-6">
+        {/* TAB 1: HOME (Minimal & Clean) */}
         {activeTab === 'home' && (
-          <div className="space-y-6 animate-in fade-in duration-200">
-            {/* Active Unit App Hero Card */}
-            <Card className="bg-gradient-to-br from-[#074351] via-[#053742] to-[#032b35] border-[#d4ff00]/30 p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-black text-[#d4ff00] bg-[#d4ff00]/10 px-3 py-1 rounded-full border border-[#d4ff00]/25 uppercase tracking-wider">
-                  <Flame className="w-3.5 h-3.5 text-amber-400" />
-                  {msg.activeUnitBadge} · {msg.unitHeader(activeUnit.id)}
-                </span>
-
-                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-300">
-                  <CheckCircle2 className="w-4 h-4" />
-                  {msg.totalUnitsDone(totalCompletedStagesAll, totalPossibleStagesAll)}
-                </span>
-              </div>
-
+          <div className="space-y-5 animate-in fade-in duration-200">
+            <Card className="bg-gradient-to-br from-[#074351] via-[#053742] to-[#032b35] border-[#d4ff00]/25 p-5 sm:p-6 space-y-4">
               <div className="space-y-1">
-                <h1 className="text-xl sm:text-2xl font-black text-white">
-                  {activeUnit.title}
+                <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                  {msg.homeTitle}
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-300">
-                  {msg.unitSubtitles[activeUnit.id]} · {msg.wordsCount(activeUnit.words.length)}
-                </p>
+                <p className="text-xs sm:text-sm text-slate-300">{msg.homeSubtitle}</p>
               </div>
 
-              <ProgressBar
-                progress={activeUnitDonePercent}
-                size="sm"
-                color={activeUnitDonePercent === 100 ? 'emerald' : 'indigo'}
-              />
-
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <Button
-                  variant="secondary"
-                  fullWidth
-                  onClick={() => handleSelectTab('flash')}
-                  leftIcon={<Layers className="w-4 h-4 text-[#d4ff00]" />}
-                >
-                  {msg.flashcardsLabel} ({flashProg.completedStages.length}/{TOTAL_STAGES})
-                </Button>
-                <Button
-                  variant="primary"
-                  fullWidth
-                  onClick={() => handleSelectTab('quiz')}
-                  leftIcon={<HelpCircle className="w-4 h-4" />}
-                >
-                  {msg.quizLabel} ({quizProg.completedStages.length}/{TOTAL_STAGES})
-                </Button>
+              <div className="space-y-2 pt-1">
+                <div className="flex items-center justify-between text-xs font-extrabold">
+                  <span className="inline-flex items-center gap-1.5 text-[#d4ff00]">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    {msg.totalUnitsDone(totalDone, totalPossibleAll)}
+                  </span>
+                  <span className="text-slate-300">{overallPercent}%</span>
+                </div>
+                <ProgressBar
+                  progress={overallPercent}
+                  size="md"
+                  color={overallPercent === 100 ? 'emerald' : 'indigo'}
+                />
               </div>
             </Card>
 
-            {/* Section heading */}
-            <div className="space-y-1">
-              <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
-                {msg.homeTitle}
-              </h2>
-              <p className="text-xs text-slate-300">{msg.homeSubtitle}</p>
+            {/* Two Primary App Mode Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button
+                type="button"
+                onClick={() => handleSelectTab('flash')}
+                className="p-6 rounded-3xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/25 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-3 shadow-xl"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-4xl">🃏</span>
+                  <span className="text-xs font-black text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
+                    {msg.stagesShort(totalFlashDone, totalPossiblePerMode)}
+                  </span>
+                </div>
+                <div>
+                  <h2 className="text-xl font-black text-white">{msg.flashcardsLabel}</h2>
+                  <p className="text-xs text-slate-300 mt-1">{msg.flashcardsDesc}</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleSelectTab('quiz')}
+                className="p-6 rounded-3xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/25 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-3 shadow-xl"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-4xl">📝</span>
+                  <span className="text-xs font-black text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
+                    {msg.stagesShort(totalQuizDone, totalPossiblePerMode)}
+                  </span>
+                </div>
+                <div>
+                  <h2 className="text-xl font-black text-white">{msg.quizLabel}</h2>
+                  <p className="text-xs text-slate-300 mt-1">{msg.quizDesc}</p>
+                </div>
+              </button>
             </div>
 
-            {/* Units 1-10 Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {UNITS.map(unit => {
-                const fDone = getModeProg(unit.id, 'flash').completedStages.length;
-                const qDone = getModeProg(unit.id, 'quiz').completedStages.length;
-                const overallPercent = Math.round(
-                  ((fDone + qDone) / (TOTAL_STAGES * 2)) * 100
-                );
-                const isSelected = unit.id === activeUnit.id;
-
-                return (
-                  <Card
-                    key={unit.id}
-                    className={`transition-all flex flex-col justify-between gap-3.5 ${
-                      isSelected
-                        ? 'bg-[#074351]/90 border-[#d4ff00]/60 ring-1 ring-[#d4ff00]/30'
-                        : 'bg-[#053742]/90 border-[#d4ff00]/15 hover:border-[#d4ff00]/40'
-                    }`}
-                  >
-                    <div
-                      onClick={() => handleSelectUnit(unit.id)}
-                      className="cursor-pointer space-y-2"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-black text-[#d4ff00] font-mono bg-[#d4ff00]/10 px-2.5 py-0.5 rounded-md border border-[#d4ff00]/20">
-                          {msg.unitLabel(unit.id)}
-                        </span>
-                        <span className="text-xs font-bold text-slate-300 flex items-center gap-1">
-                          <BookOpen className="w-3.5 h-3.5 text-[#d4ff00]" />
-                          {msg.wordsCount(unit.words.length)}
-                        </span>
-                      </div>
-
-                      <div>
-                        <h3 className="text-base sm:text-lg font-extrabold text-white">
-                          {unit.title}
-                        </h3>
-                        <p className="text-xs text-slate-400">
-                          {msg.unitSubtitles[unit.id]}
-                        </p>
-                      </div>
-
-                      {overallPercent > 0 && (
-                        <ProgressBar
-                          progress={overallPercent}
-                          size="sm"
-                          color={overallPercent === 100 ? 'emerald' : 'indigo'}
-                        />
-                      )}
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-700/50">
-                      <button
-                        type="button"
-                        onClick={() => handleSelectUnit(unit.id, 'flash')}
-                        className="flex items-center justify-between gap-1.5 py-2 px-3 rounded-xl bg-[#032b35] hover:bg-[#053742] border border-[#d4ff00]/25 text-xs font-extrabold text-white transition-all cursor-pointer"
-                      >
-                        <span className="inline-flex items-center gap-1.5">
-                          <Layers className="w-3.5 h-3.5 text-[#d4ff00]" />
-                          {msg.flashcardsLabel}
-                        </span>
-                        <span className="text-[10px] font-mono text-[#d4ff00]">
-                          {fDone}/{TOTAL_STAGES}
-                        </span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => handleSelectUnit(unit.id, 'quiz')}
-                        className="flex items-center justify-between gap-1.5 py-2 px-3 rounded-xl bg-[#d4ff00] hover:bg-[#c2eb00] text-xs font-black text-[#032b35] transition-all cursor-pointer"
-                      >
-                        <span className="inline-flex items-center gap-1.5">
-                          <HelpCircle className="w-3.5 h-3.5" />
-                          {msg.quizLabel}
-                        </span>
-                        <span className="text-[10px] font-mono opacity-80">
-                          {qDone}/{TOTAL_STAGES}
-                        </span>
-                      </button>
-                    </div>
-                  </Card>
-                );
-              })}
+            {/* Compact 10-Stage Cycle Rule */}
+            <div className="bg-[#053742]/70 border border-slate-700/60 rounded-2xl p-4 space-y-1 text-center">
+              <div className="text-xs font-black text-[#d4ff00]">
+                {msg.stageCycleSummary}
+              </div>
+              <div className="text-xs text-slate-300">
+                {msg.stagesEnToTr} · {msg.stagesTrToEn}
+              </div>
             </div>
           </div>
         )}
 
-        {/* TAB 2 & 3: FLASHCARDS OR QUIZ */}
-        {activeTab !== 'home' && (
-          <div className="max-w-lg mx-auto space-y-4 animate-in fade-in duration-200">
-            {/* Compact App Unit + Topic Switcher */}
-            <div className="bg-[#053742]/80 border border-slate-700/60 rounded-2xl p-3 space-y-2.5">
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-                <span className="text-[11px] font-bold text-slate-400 shrink-0 pr-1">
-                  {msg.selectUnitLabel}
-                </span>
-                {UNITS.map(u => {
-                  const active = u.id === activeUnit.id;
-                  return (
-                    <button
-                      key={u.id}
-                      type="button"
-                      onClick={() => handleSelectUnit(u.id)}
-                      className={`w-8 h-7 rounded-lg text-xs font-black shrink-0 transition-all cursor-pointer border ${
-                        active
-                          ? 'bg-[#d4ff00] text-[#032b35] border-[#d4ff00]'
-                          : 'bg-[#032b35] text-slate-300 border-slate-700 hover:border-[#d4ff00]/40'
-                      }`}
-                    >
-                      {u.id}
-                    </button>
-                  );
-                })}
-              </div>
+        {/* TAB 2: FLASHCARDS -> First show Units 1..10, then words inside selected Unit */}
+        {activeTab === 'flash' && !activeUnit && renderUnitList('flash')}
 
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-                <button
-                  type="button"
-                  onClick={() => setGroupFilter(-1)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap border transition-all cursor-pointer ${
-                    groupFilter === -1
-                      ? 'bg-[#d4ff00]/20 text-[#d4ff00] border-[#d4ff00]/40'
-                      : 'bg-[#032b35] text-slate-300 border-slate-700/80 hover:text-white'
-                  }`}
-                >
-                  {msg.allTopics(activeUnit.words.length)}
-                </button>
-                {activeUnit.groups.map((grp, i) => {
-                  const count = activeUnit.words.filter(w => w.groupIndex === i).length;
-                  return (
-                    <button
-                      key={grp}
-                      type="button"
-                      onClick={() => setGroupFilter(i)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap border transition-all cursor-pointer ${
-                        groupFilter === i
-                          ? 'bg-[#d4ff00]/20 text-[#d4ff00] border-[#d4ff00]/40'
-                          : 'bg-[#032b35] text-slate-300 border-slate-700/80 hover:text-white'
-                      }`}
-                    >
-                      {grp} ({count})
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+        {activeTab === 'flash' && activeUnit && (
+          <div className="space-y-4 animate-in fade-in duration-200">
+            {renderTopicFilter(activeUnit)}
+            <VocabFlashcards
+              key={`flash-${activeUnit.id}-${groupFilter}`}
+              words={activeWords}
+              unitTotalCount={activeUnit.words.length}
+              unitKnownCount={activeFlashKnownSet.size}
+              isFiltered={groupFilter >= 0}
+              lang={lang}
+              msg={msg}
+              currentStage={flashProg.currentStage}
+              completedStages={flashProg.completedStages}
+              knownIds={activeFlashKnownSet}
+              onSelectStage={stage => handleSelectStage('flash', stage)}
+              onMarkKnown={handleMarkFlashKnown}
+              onUnmarkKnown={handleUnmarkFlashKnown}
+              onCompleteStage={stage => handleCompleteStage('flash', stage)}
+              onResetStage={handleResetFlashStage}
+              onResetAllStages={() => handleResetAllStages('flash')}
+              onSwitchToAllWords={() => setGroupFilter(-1)}
+              onSwitchToQuiz={() => handleOpenUnitInTab('quiz', activeUnit.id)}
+              onBack={handleBackInTab}
+            />
+          </div>
+        )}
 
-            {activeTab === 'flash' && (
-              <VocabFlashcards
-                key={`flash-${activeUnit.id}-${groupFilter}`}
-                words={activeWords}
-                unitTotalCount={activeUnit.words.length}
-                unitKnownCount={activeFlashKnownSet.size}
-                isFiltered={groupFilter >= 0}
-                lang={lang}
-                msg={msg}
-                currentStage={flashProg.currentStage}
-                completedStages={flashProg.completedStages}
-                knownIds={activeFlashKnownSet}
-                onSelectStage={stage => handleSelectStage('flash', stage)}
-                onMarkKnown={handleMarkFlashKnown}
-                onUnmarkKnown={handleUnmarkFlashKnown}
-                onCompleteStage={stage => handleCompleteStage('flash', stage)}
-                onResetStage={handleResetFlashStage}
-                onResetAllStages={() => handleResetAllStages('flash')}
-                onSwitchToAllWords={() => setGroupFilter(-1)}
-                onSwitchToQuiz={() => handleSelectTab('quiz')}
-                onBack={() => handleSelectTab('home')}
-              />
-            )}
+        {/* TAB 3: QUIZ -> First show Units 1..10, then quiz inside selected Unit */}
+        {activeTab === 'quiz' && !activeUnit && renderUnitList('quiz')}
 
-            {activeTab === 'quiz' && (
-              <VocabQuiz
-                key={`quiz-${activeUnit.id}-${groupFilter}`}
-                words={activeWords}
-                allUnitWords={activeUnit.words}
-                lang={lang}
-                msg={msg}
-                currentStage={quizProg.currentStage}
-                completedStages={quizProg.completedStages}
-                onSelectStage={stage => handleSelectStage('quiz', stage)}
-                onCompleteStage={stage => handleCompleteStage('quiz', stage)}
-                onResetAllStages={() => handleResetAllStages('quiz')}
-                onBack={() => handleSelectTab('home')}
-              />
-            )}
+        {activeTab === 'quiz' && activeUnit && (
+          <div className="space-y-4 animate-in fade-in duration-200">
+            {renderTopicFilter(activeUnit)}
+            <VocabQuiz
+              key={`quiz-${activeUnit.id}-${groupFilter}`}
+              words={activeWords}
+              allUnitWords={activeUnit.words}
+              lang={lang}
+              msg={msg}
+              currentStage={quizProg.currentStage}
+              completedStages={quizProg.completedStages}
+              onSelectStage={stage => handleSelectStage('quiz', stage)}
+              onCompleteStage={stage => handleCompleteStage('quiz', stage)}
+              onResetAllStages={() => handleResetAllStages('quiz')}
+              onBack={handleBackInTab}
+            />
           </div>
         )}
       </main>

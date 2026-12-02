@@ -4,12 +4,12 @@ export type AppMessages = {
   docTitle: string;
   backAria: string;
   navHome: string;
-  continueBtn: string;
-  activeUnitBadge: string;
-  selectUnitLabel: string;
   homeTitle: string;
   homeSubtitle: string;
   totalUnitsDone: (doneStages: number, totalStages: number) => string;
+  flashTabSubtitle: string;
+  quizTabSubtitle: string;
+  stagesShort: (done: number, total: number) => string;
   unitLabel: (id: number) => string;
   unitHeader: (id: number) => string;
   wordsCount: (count: number) => string;
@@ -74,13 +74,12 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     docTitle: 'Lingo — Ingliz tili Flashcards va Quiz',
     backAria: 'Orqaga',
     navHome: 'Bosh sahifa',
-    continueBtn: 'Davom ettirish',
-    activeUnitBadge: 'Tanlangan bo‘lim',
-    selectUnitLabel: 'Bo‘lim:',
-    homeTitle: 'Navigate A1 · Bo‘limlar',
-    homeSubtitle:
-      'Har bir bo‘lim 10 marta takrorlanadi: 5 marta Inglizcha → O‘zbekcha, 5 marta O‘zbekcha → Inglizcha.',
-    totalUnitsDone: (done, total) => `Bosqichlar: ${done} / ${total}`,
+    homeTitle: 'Lingo · Navigate A1',
+    homeSubtitle: '10 ta bo‘lim · 531 ta so‘z. O‘rganish uchun rejimni tanlang:',
+    totalUnitsDone: (done, total) => `Umumiy progress: ${done} / ${total}`,
+    flashTabSubtitle: 'Flashcards uchun bo‘limni (1–10) tanlang',
+    quizTabSubtitle: 'Quiz uchun bo‘limni (1–10) tanlang',
+    stagesShort: (done, total) => `${done}/${total} bosqich`,
     unitLabel: id => `BO‘LIM ${id}`,
     unitHeader: id => `Bo‘lim ${id}`,
     wordsCount: count => `${count} ta so‘z`,
@@ -159,13 +158,12 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     docTitle: 'Lingo — Карточки и тесты по английскому',
     backAria: 'Назад',
     navHome: 'Главная',
-    continueBtn: 'Продолжить',
-    activeUnitBadge: 'Текущий раздел',
-    selectUnitLabel: 'Раздел:',
-    homeTitle: 'Navigate A1 · Разделы',
-    homeSubtitle:
-      'Каждый раздел повторяется 10 раз: 5 раз Английский → Русский и 5 раз Русский → Английский.',
-    totalUnitsDone: (done, total) => `Этапы: ${done} / ${total}`,
+    homeTitle: 'Lingo · Navigate A1',
+    homeSubtitle: '10 разделов · 531 слово. Выберите режим обучения:',
+    totalUnitsDone: (done, total) => `Общий прогресс: ${done} / ${total}`,
+    flashTabSubtitle: 'Выберите раздел (1–10) для карточек',
+    quizTabSubtitle: 'Выберите раздел (1–10) для теста',
+    stagesShort: (done, total) => `${done}/${total} этапов`,
     unitLabel: id => `РАЗДЕЛ ${id}`,
     unitHeader: id => `Раздел ${id}`,
     wordsCount: count => `${count} слов`,
