@@ -1,17 +1,22 @@
 import React from 'react';
-import { ArrowRight, Play, Award, Flame, Dumbbell, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Play, Award, Flame, Dumbbell, CheckCircle2, Gamepad2 } from 'lucide-react';
+import navigateUnitsData from '../data/navigateA1.json';
 import type { LessonMeta } from '../types/lesson';
 import type { UserProgressState } from '../types/progress';
+import type { VocabUnit } from '../types/vocabGame';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { LessonCard } from '../components/lesson/LessonCard';
 
+const VOCAB_UNITS = navigateUnitsData as VocabUnit[];
+
 interface HomeProps {
   lessonsMeta: LessonMeta[];
   progress: UserProgressState;
   onOpenLesson: (lessonId: number) => void;
-  onNavigateTab: (tab: 'lessons' | 'practice' | 'progress') => void;
+  onOpenVocabUnit: (unitId?: number) => void;
+  onNavigateTab: (tab: 'lessons' | 'vocab_games' | 'practice' | 'progress') => void;
   onStartGlobalExam: () => void;
 }
 
@@ -19,6 +24,7 @@ export const Home: React.FC<HomeProps> = ({
   lessonsMeta,
   progress,
   onOpenLesson,
+  onOpenVocabUnit,
   onNavigateTab,
   onStartGlobalExam,
 }) => {
@@ -37,18 +43,70 @@ export const Home: React.FC<HomeProps> = ({
         <div className="relative z-10 max-w-xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d4ff00]/10 border border-[#d4ff00]/25 text-[#d4ff00] text-xs font-extrabold">
             <Flame className="w-3.5 h-3.5 text-amber-400" />
-            <span>START21 TA'LIM METODIKASI 👋</span>
+            <span>LINGO · INGLIZ TILI PLATFORMASI 👋</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
-            Natija beradigan ingliz tili darslik platformasi
+            Lug‘at o‘yinlari va grammatika mashqlari bir joyda
           </h2>
           <p className="text-sm text-slate-200 leading-relaxed">
-            Darslik materiallari asosida tuzilgan 26 ta dars. O'zbekcha gaplarni ko'rib, Inglizcha to'g'ri shaklini yozing va imtihonga tayyorlaning!
+            Navigate A1 (1–10-bo‘limlar, 531 so‘z) bo‘yicha interaktiv o‘yinlar hamda 26 ta grammatika va gap yozish darslari!
           </p>
         </div>
 
-        {/* Start21 Electric Lime Ambient Glow */}
+        {/* Lingo Electric Lime Ambient Glow */}
         <div className="absolute -right-10 -bottom-10 w-72 h-72 rounded-full bg-[#d4ff00]/10 blur-3xl pointer-events-none" />
+      </div>
+
+      {/* Navigate A1 Vocab Games Highlight */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h3 className="text-base font-extrabold text-white tracking-tight">
+            Navigate A1 Lug‘at O‘yinlari (Units 1–10)
+          </h3>
+          <button
+            onClick={() => onOpenVocabUnit()}
+            className="text-xs font-bold text-[#d4ff00] hover:underline flex items-center gap-1 cursor-pointer"
+          >
+            Barcha 10 bo‘lim <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <Card className="bg-gradient-to-r from-[#074351] via-[#053742] to-[#032b35] border-[#d4ff00]/30 p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#d4ff00]">
+                <Gamepad2 className="w-4 h-4" />
+                <span>6 TA O‘YIN REJIMI · O‘ZBEKCHA / RUSCHA / ENGLISH-ONLY</span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-200">
+                Flashcards, Emoji Match, Spelling, Speed Quiz, Say it! talaffuz mashqi va sinf reytingi.
+              </p>
+            </div>
+            <Button
+              variant="primary"
+              onClick={() => onOpenVocabUnit()}
+              rightIcon={<ArrowRight className="w-4 h-4" />}
+              className="shrink-0"
+            >
+              O‘yinlarni ochish
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            {VOCAB_UNITS.slice(0, 5).map(u => (
+              <button
+                key={u.id}
+                type="button"
+                onClick={() => onOpenVocabUnit(u.id)}
+                className="p-2.5 rounded-xl bg-[#032b35]/80 hover:bg-[#032b35] border border-[#d4ff00]/15 hover:border-[#d4ff00]/50 text-left transition-all cursor-pointer"
+              >
+                <span className="text-[10px] font-black text-[#d4ff00] block">UNIT {u.id}</span>
+                <span className="text-xs font-bold text-white line-clamp-1">{u.title}</span>
+                <span className="text-[10px] text-slate-400">{u.words.length} so‘z</span>
+              </button>
+            ))}
+          </div>
+        </Card>
       </div>
 
       {/* Continue Learning Card */}

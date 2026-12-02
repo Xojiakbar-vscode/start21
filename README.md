@@ -30,5 +30,6 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
-# start21
-# start21
+# Lingo
+
+Ingliz tili lug'at o'yinlari (Navigate A1, 1–10-bo'limlar) hamda 26 ta grammatika va gap yozish darslari platformasi.

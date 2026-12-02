@@ -1,7 +1,7 @@
 import React from 'react';
-import { Home, BookOpen, Dumbbell, BarChart3 } from 'lucide-react';
+import { Home, BookOpen, Gamepad2, Dumbbell, BarChart3 } from 'lucide-react';
 
-export type NavigationTab = 'home' | 'lessons' | 'practice' | 'progress';
+export type NavigationTab = 'home' | 'lessons' | 'vocab_games' | 'practice' | 'progress';
 
 interface BottomNavigationProps {
   currentTab: NavigationTab;
@@ -14,6 +14,7 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
 }) => {
   const tabs = [
     { id: 'home' as NavigationTab, label: 'Bosh sahifa', icon: Home },
+    { id: 'vocab_games' as NavigationTab, label: 'Lug‘at o‘yin', icon: Gamepad2 },
     { id: 'lessons' as NavigationTab, label: 'Darslar', icon: BookOpen },
     { id: 'practice' as NavigationTab, label: 'Praktika', icon: Dumbbell },
     { id: 'progress' as NavigationTab, label: 'Natijalar', icon: BarChart3 },

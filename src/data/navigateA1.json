@@ -1,0 +1,5434 @@
+[
+  {
+    "id": 1,
+    "title": "First meetings",
+    "groups": [
+      "Greetings & people",
+      "Places & things",
+      "Numbers 1–10",
+      "Countries"
+    ],
+    "words": [
+      {
+        "id": 1,
+        "en": "hello",
+        "pos": "exclamation",
+        "emoji": "🙋",
+        "ru": "привет, здравствуйте",
+        "uz": "salom",
+        "ex": "Hello, I'm Alisa.",
+        "groupIndex": 0
+      },
+      {
+        "id": 2,
+        "en": "hi",
+        "pos": "exclamation",
+        "emoji": "👋",
+        "ru": "привет",
+        "uz": "salom (norasmiy)",
+        "ex": "Hi, I'm Paul.",
+        "groupIndex": 0
+      },
+      {
+        "id": 3,
+        "en": "goodbye",
+        "pos": "exclamation",
+        "emoji": "🚶",
+        "ru": "до свидания",
+        "uz": "xayr",
+        "ex": "'See you later.' 'Goodbye.'",
+        "groupIndex": 0
+      },
+      {
+        "id": 4,
+        "en": "good morning",
+        "pos": "phrase",
+        "emoji": "🌅",
+        "ru": "доброе утро",
+        "uz": "xayrli tong",
+        "ex": "Good morning. How are you?",
+        "groupIndex": 0
+      },
+      {
+        "id": 5,
+        "en": "thanks",
+        "pos": "exclamation",
+        "emoji": "🙏",
+        "ru": "спасибо",
+        "uz": "rahmat",
+        "ex": "'Have a nice day.' 'Thanks.'",
+        "groupIndex": 0
+      },
+      {
+        "id": 6,
+        "en": "fine",
+        "pos": "adjective",
+        "emoji": "🙂",
+        "ru": "хорошо, нормально",
+        "uz": "yaxshi",
+        "ex": "I'm fine, thanks.",
+        "groupIndex": 0
+      },
+      {
+        "id": 7,
+        "en": "great",
+        "pos": "adjective",
+        "emoji": "🤩",
+        "ru": "отличный",
+        "uz": "ajoyib",
+        "ex": "New York is a great city!",
+        "groupIndex": 0
+      },
+      {
+        "id": 8,
+        "en": "first name",
+        "pos": "noun",
+        "emoji": "🪪",
+        "ru": "имя",
+        "uz": "ism",
+        "ex": "My first name is Anna.",
+        "groupIndex": 0
+      },
+      {
+        "id": 9,
+        "en": "last name",
+        "pos": "noun",
+        "emoji": "🧾",
+        "ru": "фамилия",
+        "uz": "familiya",
+        "ex": "What's your last name?",
+        "groupIndex": 0
+      },
+      {
+        "id": 10,
+        "en": "introduce",
+        "pos": "verb",
+        "emoji": "🤝",
+        "ru": "представлять, знакомить",
+        "uz": "tanishtirmoq",
+        "ex": "Henry, let me introduce you to Lena.",
+        "groupIndex": 0
+      },
+      {
+        "id": 11,
+        "en": "spell",
+        "pos": "verb",
+        "emoji": "🔡",
+        "ru": "писать / называть по буквам",
+        "uz": "harflab aytmoq",
+        "ex": "How do you spell your name?",
+        "groupIndex": 0
+      },
+      {
+        "id": 12,
+        "en": "study",
+        "pos": "verb",
+        "emoji": "📚",
+        "ru": "учиться",
+        "uz": "o‘qimoq",
+        "ex": "I'm here to study.",
+        "groupIndex": 0
+      },
+      {
+        "id": 13,
+        "en": "letter",
+        "pos": "noun",
+        "emoji": "🅰️",
+        "ru": "буква",
+        "uz": "harf",
+        "ex": "There are five letters in my first name.",
+        "groupIndex": 0
+      },
+      {
+        "id": 14,
+        "en": "alphabet",
+        "pos": "noun",
+        "emoji": "🔤",
+        "ru": "алфавит",
+        "uz": "alifbo",
+        "ex": "The English alphabet has twenty-six letters.",
+        "groupIndex": 0
+      },
+      {
+        "id": 15,
+        "en": "address",
+        "pos": "noun",
+        "emoji": "🏠",
+        "ru": "адрес",
+        "uz": "manzil",
+        "ex": "What is your home address?",
+        "groupIndex": 1
+      },
+      {
+        "id": 16,
+        "en": "business",
+        "pos": "noun",
+        "emoji": "💼",
+        "ru": "бизнес, дела",
+        "uz": "biznes, ish",
+        "ex": "I'm here on business.",
+        "groupIndex": 1
+      },
+      {
+        "id": 17,
+        "en": "holiday",
+        "pos": "noun",
+        "emoji": "🏖️",
+        "ru": "отпуск, каникулы",
+        "uz": "ta’til",
+        "ex": "I'm here on holiday.",
+        "groupIndex": 1
+      },
+      {
+        "id": 18,
+        "en": "hotel",
+        "pos": "noun",
+        "emoji": "🏨",
+        "ru": "гостиница, отель",
+        "uz": "mehmonxona",
+        "ex": "We are in a hotel in Granada.",
+        "groupIndex": 1
+      },
+      {
+        "id": 19,
+        "en": "meeting",
+        "pos": "noun",
+        "emoji": "👥",
+        "ru": "встреча, собрание",
+        "uz": "uchrashuv, yig‘ilish",
+        "ex": "What time's the meeting?",
+        "groupIndex": 1
+      },
+      {
+        "id": 20,
+        "en": "city",
+        "pos": "noun",
+        "emoji": "🏙️",
+        "ru": "город",
+        "uz": "shahar",
+        "ex": "What city are you from?",
+        "groupIndex": 1
+      },
+      {
+        "id": 21,
+        "en": "country",
+        "pos": "noun",
+        "emoji": "🌍",
+        "ru": "страна",
+        "uz": "mamlakat",
+        "ex": "What country are you from?",
+        "groupIndex": 1
+      },
+      {
+        "id": 22,
+        "en": "map",
+        "pos": "noun",
+        "emoji": "🗺️",
+        "ru": "карта",
+        "uz": "xarita",
+        "ex": "This is a map of the world.",
+        "groupIndex": 1
+      },
+      {
+        "id": 23,
+        "en": "day",
+        "pos": "noun",
+        "emoji": "☀️",
+        "ru": "день",
+        "uz": "kun",
+        "ex": "Have a nice day.",
+        "groupIndex": 1
+      },
+      {
+        "id": 24,
+        "en": "phone number",
+        "pos": "noun",
+        "emoji": "📱",
+        "ru": "номер телефона",
+        "uz": "telefon raqami",
+        "ex": "My mobile phone number is 0918-143-4267.",
+        "groupIndex": 1
+      },
+      {
+        "id": 25,
+        "en": "number",
+        "pos": "noun",
+        "emoji": "🔢",
+        "ru": "номер, число",
+        "uz": "raqam, son",
+        "ex": "I think number 1 is China.",
+        "groupIndex": 1
+      },
+      {
+        "id": 26,
+        "en": "one",
+        "pos": "number",
+        "emoji": "1️⃣",
+        "ru": "один",
+        "uz": "bir",
+        "ex": "I've got one sister.",
+        "groupIndex": 2
+      },
+      {
+        "id": 27,
+        "en": "two",
+        "pos": "number",
+        "emoji": "2️⃣",
+        "ru": "два",
+        "uz": "ikki",
+        "ex": "I've got two brothers.",
+        "groupIndex": 2
+      },
+      {
+        "id": 28,
+        "en": "three",
+        "pos": "number",
+        "emoji": "3️⃣",
+        "ru": "три",
+        "uz": "uch",
+        "ex": "Three students are from Brazil.",
+        "groupIndex": 2
+      },
+      {
+        "id": 29,
+        "en": "four",
+        "pos": "number",
+        "emoji": "4️⃣",
+        "ru": "четыре",
+        "uz": "to‘rt",
+        "ex": "My phone number starts with four.",
+        "groupIndex": 2
+      },
+      {
+        "id": 30,
+        "en": "five",
+        "pos": "number",
+        "emoji": "5️⃣",
+        "ru": "пять",
+        "uz": "besh",
+        "ex": "There are five letters in my name.",
+        "groupIndex": 2
+      },
+      {
+        "id": 31,
+        "en": "six",
+        "pos": "number",
+        "emoji": "6️⃣",
+        "ru": "шесть",
+        "uz": "olti",
+        "ex": "Six people are in the class.",
+        "groupIndex": 2
+      },
+      {
+        "id": 32,
+        "en": "seven",
+        "pos": "number",
+        "emoji": "7️⃣",
+        "ru": "семь",
+        "uz": "yetti",
+        "ex": "There are seven days in a week.",
+        "groupIndex": 2
+      },
+      {
+        "id": 33,
+        "en": "eight",
+        "pos": "number",
+        "emoji": "8️⃣",
+        "ru": "восемь",
+        "uz": "sakkiz",
+        "ex": "The meeting is at eight.",
+        "groupIndex": 2
+      },
+      {
+        "id": 34,
+        "en": "nine",
+        "pos": "number",
+        "emoji": "9️⃣",
+        "ru": "девять",
+        "uz": "to‘qqiz",
+        "ex": "My room is number nine.",
+        "groupIndex": 2
+      },
+      {
+        "id": 35,
+        "en": "ten",
+        "pos": "number",
+        "emoji": "🔟",
+        "ru": "десять",
+        "uz": "o‘n",
+        "ex": "I'm here for ten days.",
+        "groupIndex": 2
+      },
+      {
+        "id": 36,
+        "en": "Australia",
+        "pos": "noun",
+        "emoji": "🇦🇺",
+        "ru": "Австралия",
+        "uz": "Avstraliya",
+        "ex": "I'm from Australia.",
+        "groupIndex": 3
+      },
+      {
+        "id": 37,
+        "en": "Brazil",
+        "pos": "noun",
+        "emoji": "🇧🇷",
+        "ru": "Бразилия",
+        "uz": "Braziliya",
+        "ex": "I'm from Brazil.",
+        "groupIndex": 3
+      },
+      {
+        "id": 38,
+        "en": "China",
+        "pos": "noun",
+        "emoji": "🇨🇳",
+        "ru": "Китай",
+        "uz": "Xitoy",
+        "ex": "I think number 1 is China.",
+        "groupIndex": 3
+      },
+      {
+        "id": 39,
+        "en": "Japan",
+        "pos": "noun",
+        "emoji": "🇯🇵",
+        "ru": "Япония",
+        "uz": "Yaponiya",
+        "ex": "Are you from Japan?",
+        "groupIndex": 3
+      },
+      {
+        "id": 40,
+        "en": "Russia",
+        "pos": "noun",
+        "emoji": "🇷🇺",
+        "ru": "Россия",
+        "uz": "Rossiya",
+        "ex": "She's from Russia.",
+        "groupIndex": 3
+      },
+      {
+        "id": 41,
+        "en": "Spain",
+        "pos": "noun",
+        "emoji": "🇪🇸",
+        "ru": "Испания",
+        "uz": "Ispaniya",
+        "ex": "We're from Spain.",
+        "groupIndex": 3
+      },
+      {
+        "id": 42,
+        "en": "Turkey",
+        "pos": "noun",
+        "emoji": "🇹🇷",
+        "ru": "Турция",
+        "uz": "Turkiya",
+        "ex": "Is he from Turkey?",
+        "groupIndex": 3
+      },
+      {
+        "id": 43,
+        "en": "the UK",
+        "pos": "noun",
+        "emoji": "🇬🇧",
+        "ru": "Великобритания",
+        "uz": "Buyuk Britaniya",
+        "ex": "'Are you from the UK?' 'Yes, I am.'",
+        "groupIndex": 3
+      },
+      {
+        "id": 44,
+        "en": "the USA",
+        "pos": "noun",
+        "emoji": "🇺🇸",
+        "ru": "США",
+        "uz": "AQSh",
+        "ex": "New York is in the USA.",
+        "groupIndex": 3
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Questions",
+    "groups": [
+      "Objects",
+      "Jobs",
+      "Places in a city",
+      "Numbers 11–100"
+    ],
+    "words": [
+      {
+        "id": 1,
+        "en": "apple",
+        "pos": "noun",
+        "emoji": "🍎",
+        "ru": "яблоко",
+        "uz": "olma",
+        "ex": "'What are these?' 'They're apples from England.'",
+        "groupIndex": 0
+      },
+      {
+        "id": 2,
+        "en": "bag",
+        "pos": "noun",
+        "emoji": "👜",
+        "ru": "сумка",
+        "uz": "sumka",
+        "ex": "What's in the bag?",
+        "groupIndex": 0
+      },
+      {
+        "id": 3,
+        "en": "book",
+        "pos": "noun",
+        "emoji": "📕",
+        "ru": "книга",
+        "uz": "kitob",
+        "ex": "There are thirty students and fifteen books.",
+        "groupIndex": 0
+      },
+      {
+        "id": 4,
+        "en": "key",
+        "pos": "noun",
+        "emoji": "🔑",
+        "ru": "ключ",
+        "uz": "kalit",
+        "ex": "Are these your keys?",
+        "groupIndex": 0
+      },
+      {
+        "id": 5,
+        "en": "laptop",
+        "pos": "noun",
+        "emoji": "💻",
+        "ru": "ноутбук",
+        "uz": "noutbuk",
+        "ex": "I've got an old laptop.",
+        "groupIndex": 0
+      },
+      {
+        "id": 6,
+        "en": "notepad",
+        "pos": "noun",
+        "emoji": "🗒️",
+        "ru": "блокнот",
+        "uz": "bloknot",
+        "ex": "It's a notepad.",
+        "groupIndex": 0
+      },
+      {
+        "id": 7,
+        "en": "pen",
+        "pos": "noun",
+        "emoji": "🖊️",
+        "ru": "ручка",
+        "uz": "ruchka",
+        "ex": "This is a pen.",
+        "groupIndex": 0
+      },
+      {
+        "id": 8,
+        "en": "phone",
+        "pos": "noun",
+        "emoji": "📱",
+        "ru": "телефон",
+        "uz": "telefon",
+        "ex": "It's a new phone.",
+        "groupIndex": 0
+      },
+      {
+        "id": 9,
+        "en": "photo",
+        "pos": "noun",
+        "emoji": "📷",
+        "ru": "фотография",
+        "uz": "surat",
+        "ex": "In this photo I'm with Nevin.",
+        "groupIndex": 0
+      },
+      {
+        "id": 10,
+        "en": "tablet",
+        "pos": "noun",
+        "emoji": "📲",
+        "ru": "планшет",
+        "uz": "planshet",
+        "ex": "It's a phone, not a tablet.",
+        "groupIndex": 0
+      },
+      {
+        "id": 11,
+        "en": "umbrella",
+        "pos": "noun",
+        "emoji": "☂️",
+        "ru": "зонт",
+        "uz": "soyabon",
+        "ex": "That's an umbrella.",
+        "groupIndex": 0
+      },
+      {
+        "id": 12,
+        "en": "wallet",
+        "pos": "noun",
+        "emoji": "👛",
+        "ru": "кошелёк",
+        "uz": "hamyon",
+        "ex": "This is my wallet.",
+        "groupIndex": 0
+      },
+      {
+        "id": 13,
+        "en": "email",
+        "pos": "noun",
+        "emoji": "📧",
+        "ru": "электронное письмо",
+        "uz": "elektron xat",
+        "ex": "Thanks for your email.",
+        "groupIndex": 0
+      },
+      {
+        "id": 14,
+        "en": "chef",
+        "pos": "noun",
+        "emoji": "👨‍🍳",
+        "ru": "повар",
+        "uz": "oshpaz",
+        "ex": "He's a chef in a restaurant.",
+        "groupIndex": 1
+      },
+      {
+        "id": 15,
+        "en": "doctor",
+        "pos": "noun",
+        "emoji": "🩺",
+        "ru": "врач",
+        "uz": "shifokor",
+        "ex": "He's a doctor at a hospital in Cancún.",
+        "groupIndex": 1
+      },
+      {
+        "id": 16,
+        "en": "engineer",
+        "pos": "noun",
+        "emoji": "👷",
+        "ru": "инженер",
+        "uz": "muhandis",
+        "ex": "I'm an engineer for a telecoms company.",
+        "groupIndex": 1
+      },
+      {
+        "id": 17,
+        "en": "nurse",
+        "pos": "noun",
+        "emoji": "👩‍⚕️",
+        "ru": "медсестра",
+        "uz": "hamshira",
+        "ex": "He's a nurse at Westmore Hospital.",
+        "groupIndex": 1
+      },
+      {
+        "id": 18,
+        "en": "shop assistant",
+        "pos": "noun",
+        "emoji": "🛍️",
+        "ru": "продавец",
+        "uz": "sotuvchi",
+        "ex": "Kumiko's a shop assistant.",
+        "groupIndex": 1
+      },
+      {
+        "id": 19,
+        "en": "student",
+        "pos": "noun",
+        "emoji": "🧑‍🎓",
+        "ru": "студент, ученик",
+        "uz": "talaba",
+        "ex": "I'm a student in Hanoi.",
+        "groupIndex": 1
+      },
+      {
+        "id": 20,
+        "en": "taxi driver",
+        "pos": "noun",
+        "emoji": "🚕",
+        "ru": "таксист",
+        "uz": "taksi haydovchisi",
+        "ex": "Yanni's a taxi driver.",
+        "groupIndex": 1
+      },
+      {
+        "id": 21,
+        "en": "teacher",
+        "pos": "noun",
+        "emoji": "👩‍🏫",
+        "ru": "учитель",
+        "uz": "o‘qituvchi",
+        "ex": "She's a teacher at a language school.",
+        "groupIndex": 1
+      },
+      {
+        "id": 22,
+        "en": "waiter",
+        "pos": "noun",
+        "emoji": "🤵",
+        "ru": "официант",
+        "uz": "ofitsiant",
+        "ex": "Thierry's a waiter.",
+        "groupIndex": 1
+      },
+      {
+        "id": 23,
+        "en": "job",
+        "pos": "noun",
+        "emoji": "💼",
+        "ru": "работа, профессия",
+        "uz": "ish, kasb",
+        "ex": "'What's his job?' 'He's an engineer.'",
+        "groupIndex": 1
+      },
+      {
+        "id": 24,
+        "en": "company",
+        "pos": "noun",
+        "emoji": "🏭",
+        "ru": "компания",
+        "uz": "kompaniya",
+        "ex": "ENI is an electricity company in Rome.",
+        "groupIndex": 1
+      },
+      {
+        "id": 25,
+        "en": "airport",
+        "pos": "noun",
+        "emoji": "✈️",
+        "ru": "аэропорт",
+        "uz": "aeroport",
+        "ex": "The offices are near Ciampino Airport.",
+        "groupIndex": 2
+      },
+      {
+        "id": 26,
+        "en": "building",
+        "pos": "noun",
+        "emoji": "🏢",
+        "ru": "здание",
+        "uz": "bino",
+        "ex": "What's the name of that building over there?",
+        "groupIndex": 2
+      },
+      {
+        "id": 27,
+        "en": "hospital",
+        "pos": "noun",
+        "emoji": "🏥",
+        "ru": "больница",
+        "uz": "kasalxona",
+        "ex": "They're nurses at a hospital in London.",
+        "groupIndex": 2
+      },
+      {
+        "id": 28,
+        "en": "museum",
+        "pos": "noun",
+        "emoji": "🏛️",
+        "ru": "музей",
+        "uz": "muzey",
+        "ex": "The Palace Museum is in Beijing.",
+        "groupIndex": 2
+      },
+      {
+        "id": 29,
+        "en": "office",
+        "pos": "noun",
+        "emoji": "🗂️",
+        "ru": "офис",
+        "uz": "ofis",
+        "ex": "Where are the ENI offices?",
+        "groupIndex": 2
+      },
+      {
+        "id": 30,
+        "en": "restaurant",
+        "pos": "noun",
+        "emoji": "🍽️",
+        "ru": "ресторан",
+        "uz": "restoran",
+        "ex": "He's a chef in a Spanish restaurant.",
+        "groupIndex": 2
+      },
+      {
+        "id": 31,
+        "en": "river",
+        "pos": "noun",
+        "emoji": "🏞️",
+        "ru": "река",
+        "uz": "daryo",
+        "ex": "London is on the River Thames.",
+        "groupIndex": 2
+      },
+      {
+        "id": 32,
+        "en": "road",
+        "pos": "noun",
+        "emoji": "🛣️",
+        "ru": "дорога",
+        "uz": "yo‘l",
+        "ex": "Madame Tussauds is on Marylebone Road.",
+        "groupIndex": 2
+      },
+      {
+        "id": 33,
+        "en": "square",
+        "pos": "noun",
+        "emoji": "⛲",
+        "ru": "площадь",
+        "uz": "maydon",
+        "ex": "The restaurant is on Church Square.",
+        "groupIndex": 2
+      },
+      {
+        "id": 34,
+        "en": "station",
+        "pos": "noun",
+        "emoji": "🚉",
+        "ru": "вокзал, станция",
+        "uz": "bekat, vokzal",
+        "ex": "Madame Tussauds is near Baker Street Station.",
+        "groupIndex": 2
+      },
+      {
+        "id": 35,
+        "en": "street",
+        "pos": "noun",
+        "emoji": "🚦",
+        "ru": "улица",
+        "uz": "ko‘cha",
+        "ex": "The Metropolitan Opera is on 65th Street.",
+        "groupIndex": 2
+      },
+      {
+        "id": 36,
+        "en": "university",
+        "pos": "noun",
+        "emoji": "🎓",
+        "ru": "университет",
+        "uz": "universitet",
+        "ex": "Hannah and David are students at Columbia University.",
+        "groupIndex": 2
+      },
+      {
+        "id": 37,
+        "en": "garden",
+        "pos": "noun",
+        "emoji": "🌷",
+        "ru": "сад",
+        "uz": "bog‘",
+        "ex": "It's a small house, but it's got a garden.",
+        "groupIndex": 2
+      },
+      {
+        "id": 38,
+        "en": "near",
+        "pos": "preposition",
+        "emoji": "📍",
+        "ru": "недалеко от",
+        "uz": "yaqinida",
+        "ex": "It's near the Science Museum.",
+        "groupIndex": 2
+      },
+      {
+        "id": 39,
+        "en": "next to",
+        "pos": "preposition",
+        "emoji": "↔️",
+        "ru": "рядом с",
+        "uz": "yonida",
+        "ex": "It's next to the City Hall.",
+        "groupIndex": 2
+      },
+      {
+        "id": 40,
+        "en": "eleven",
+        "pos": "number",
+        "emoji": "11",
+        "ru": "одиннадцать",
+        "uz": "o‘n bir",
+        "ex": "There are eleven players in a football team.",
+        "groupIndex": 3
+      },
+      {
+        "id": 41,
+        "en": "twelve",
+        "pos": "number",
+        "emoji": "12",
+        "ru": "двенадцать",
+        "uz": "o‘n ikki",
+        "ex": "There are twelve months in a year.",
+        "groupIndex": 3
+      },
+      {
+        "id": 42,
+        "en": "thirteen",
+        "pos": "number",
+        "emoji": "13",
+        "ru": "тринадцать",
+        "uz": "o‘n uch",
+        "ex": "My brother is thirteen.",
+        "groupIndex": 3
+      },
+      {
+        "id": 43,
+        "en": "fifteen",
+        "pos": "number",
+        "emoji": "15",
+        "ru": "пятнадцать",
+        "uz": "o‘n besh",
+        "ex": "There are fifteen books.",
+        "groupIndex": 3
+      },
+      {
+        "id": 44,
+        "en": "twenty",
+        "pos": "number",
+        "emoji": "20",
+        "ru": "двадцать",
+        "uz": "yigirma",
+        "ex": "I'm twenty.",
+        "groupIndex": 3
+      },
+      {
+        "id": 45,
+        "en": "thirty",
+        "pos": "number",
+        "emoji": "30",
+        "ru": "тридцать",
+        "uz": "o‘ttiz",
+        "ex": "There are thirty students.",
+        "groupIndex": 3
+      },
+      {
+        "id": 46,
+        "en": "forty",
+        "pos": "number",
+        "emoji": "40",
+        "ru": "сорок",
+        "uz": "qirq",
+        "ex": "My father is forty.",
+        "groupIndex": 3
+      },
+      {
+        "id": 47,
+        "en": "fifty",
+        "pos": "number",
+        "emoji": "50",
+        "ru": "пятьдесят",
+        "uz": "ellik",
+        "ex": "It's fifty dollars.",
+        "groupIndex": 3
+      },
+      {
+        "id": 48,
+        "en": "eighty",
+        "pos": "number",
+        "emoji": "80",
+        "ru": "восемьдесят",
+        "uz": "sakson",
+        "ex": "My grandmother is eighty.",
+        "groupIndex": 3
+      },
+      {
+        "id": 49,
+        "en": "ninety",
+        "pos": "number",
+        "emoji": "90",
+        "ru": "девяносто",
+        "uz": "to‘qson",
+        "ex": "The bus is number ninety.",
+        "groupIndex": 3
+      },
+      {
+        "id": 50,
+        "en": "a hundred",
+        "pos": "number",
+        "emoji": "100",
+        "ru": "сто",
+        "uz": "yuz",
+        "ex": "There are a hundred people here.",
+        "groupIndex": 3
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "People and possessions",
+    "groups": [
+      "Family & people",
+      "Opposite adjectives",
+      "Possessions & places"
+    ],
+    "words": [
+      {
+        "id": 1,
+        "en": "mother",
+        "pos": "noun",
+        "emoji": "👩",
+        "ru": "мама, мать",
+        "uz": "ona",
+        "ex": "This is my mother.",
+        "groupIndex": 0
+      },
+      {
+        "id": 2,
+        "en": "father",
+        "pos": "noun",
+        "emoji": "👨",
+        "ru": "папа, отец",
+        "uz": "ota",
+        "ex": "His father is very young.",
+        "groupIndex": 0
+      },
+      {
+        "id": 3,
+        "en": "parents",
+        "pos": "noun (plural)",
+        "emoji": "👫",
+        "ru": "родители",
+        "uz": "ota-ona",
+        "ex": "Amy's parents are in Taiwan.",
+        "groupIndex": 0
+      },
+      {
+        "id": 4,
+        "en": "brother",
+        "pos": "noun",
+        "emoji": "👦",
+        "ru": "брат",
+        "uz": "aka-uka",
+        "ex": "Andy and Anna are brother and sister.",
+        "groupIndex": 0
+      },
+      {
+        "id": 5,
+        "en": "sister",
+        "pos": "noun",
+        "emoji": "👧",
+        "ru": "сестра",
+        "uz": "opa-singil",
+        "ex": "His sister, Grace, is six.",
+        "groupIndex": 0
+      },
+      {
+        "id": 6,
+        "en": "son",
+        "pos": "noun",
+        "emoji": "👶",
+        "ru": "сын",
+        "uz": "o‘g‘il",
+        "ex": "This is Xavier and Carmen's son, Cristóbal.",
+        "groupIndex": 0
+      },
+      {
+        "id": 7,
+        "en": "daughter",
+        "pos": "noun",
+        "emoji": "👧🏻",
+        "ru": "дочь",
+        "uz": "qiz (farzand)",
+        "ex": "Marichka and Mikolaj's daughter is ten.",
+        "groupIndex": 0
+      },
+      {
+        "id": 8,
+        "en": "husband",
+        "pos": "noun",
+        "emoji": "🤵",
+        "ru": "муж",
+        "uz": "er",
+        "ex": "Agneta's husband is a doctor.",
+        "groupIndex": 0
+      },
+      {
+        "id": 9,
+        "en": "wife",
+        "pos": "noun",
+        "emoji": "👰",
+        "ru": "жена",
+        "uz": "xotin, rafiqa",
+        "ex": "His wife's name is Yu.",
+        "groupIndex": 0
+      },
+      {
+        "id": 10,
+        "en": "grandmother",
+        "pos": "noun",
+        "emoji": "👵",
+        "ru": "бабушка",
+        "uz": "buvi",
+        "ex": "Where's your grandmother?",
+        "groupIndex": 0
+      },
+      {
+        "id": 11,
+        "en": "grandfather",
+        "pos": "noun",
+        "emoji": "👴",
+        "ru": "дедушка",
+        "uz": "bobo",
+        "ex": "David's grandfather is from the USA.",
+        "groupIndex": 0
+      },
+      {
+        "id": 12,
+        "en": "grandparents",
+        "pos": "noun (plural)",
+        "emoji": "👴👵",
+        "ru": "бабушка и дедушка",
+        "uz": "bobo va buvi",
+        "ex": "Derek and Carol are Katie's grandparents.",
+        "groupIndex": 0
+      },
+      {
+        "id": 13,
+        "en": "children",
+        "pos": "noun (plural)",
+        "emoji": "🧒",
+        "ru": "дети",
+        "uz": "bolalar",
+        "ex": "They've got four children.",
+        "groupIndex": 0
+      },
+      {
+        "id": 14,
+        "en": "family",
+        "pos": "noun",
+        "emoji": "👨‍👩‍👧‍👦",
+        "ru": "семья",
+        "uz": "oila",
+        "ex": "Their family is poor, but they are happy.",
+        "groupIndex": 0
+      },
+      {
+        "id": 15,
+        "en": "neighbour",
+        "pos": "noun",
+        "emoji": "🏘️",
+        "ru": "сосед",
+        "uz": "qo‘shni",
+        "ex": "My other neighbour, Cedric, is a teacher.",
+        "groupIndex": 0
+      },
+      {
+        "id": 16,
+        "en": "best friend",
+        "pos": "noun",
+        "emoji": "🤗",
+        "ru": "лучший друг",
+        "uz": "eng yaqin do‘st",
+        "ex": "Has your best friend got a pet?",
+        "groupIndex": 0
+      },
+      {
+        "id": 17,
+        "en": "woman",
+        "pos": "noun",
+        "emoji": "💁‍♀️",
+        "ru": "женщина",
+        "uz": "ayol",
+        "ex": "The woman next to the man is his wife.",
+        "groupIndex": 0
+      },
+      {
+        "id": 18,
+        "en": "man",
+        "pos": "noun",
+        "emoji": "🙋‍♂️",
+        "ru": "мужчина",
+        "uz": "erkak",
+        "ex": "He isn't a rich man.",
+        "groupIndex": 0
+      },
+      {
+        "id": 19,
+        "en": "musician",
+        "pos": "noun",
+        "emoji": "🎸",
+        "ru": "музыкант",
+        "uz": "musiqachi",
+        "ex": "He's a musician, too.",
+        "groupIndex": 0
+      },
+      {
+        "id": 20,
+        "en": "artist",
+        "pos": "noun",
+        "emoji": "🎨",
+        "ru": "художник",
+        "uz": "rassom",
+        "ex": "Emilie and Bruno are artists.",
+        "groupIndex": 0
+      },
+      {
+        "id": 21,
+        "en": "big",
+        "pos": "adjective",
+        "emoji": "🐘",
+        "ru": "большой",
+        "uz": "katta",
+        "ex": "Mr Thompson is a teacher at a big school.",
+        "groupIndex": 1
+      },
+      {
+        "id": 22,
+        "en": "small",
+        "pos": "adjective",
+        "emoji": "🐭",
+        "ru": "маленький",
+        "uz": "kichik",
+        "ex": "Her flat is nice, but it's small.",
+        "groupIndex": 1
+      },
+      {
+        "id": 23,
+        "en": "old",
+        "pos": "adjective",
+        "emoji": "🏚️",
+        "ru": "старый",
+        "uz": "eski",
+        "ex": "I've got an old bicycle.",
+        "groupIndex": 1
+      },
+      {
+        "id": 24,
+        "en": "new",
+        "pos": "adjective",
+        "emoji": "✨",
+        "ru": "новый",
+        "uz": "yangi",
+        "ex": "It's a new phone.",
+        "groupIndex": 1
+      },
+      {
+        "id": 25,
+        "en": "young",
+        "pos": "adjective",
+        "emoji": "🧒🏻",
+        "ru": "молодой",
+        "uz": "yosh",
+        "ex": "The young boy is her son.",
+        "groupIndex": 1
+      },
+      {
+        "id": 26,
+        "en": "rich",
+        "pos": "adjective",
+        "emoji": "🤑",
+        "ru": "богатый",
+        "uz": "boy",
+        "ex": "The USA is a rich country.",
+        "groupIndex": 1
+      },
+      {
+        "id": 27,
+        "en": "poor",
+        "pos": "adjective",
+        "emoji": "🪙",
+        "ru": "бедный",
+        "uz": "kambag‘al",
+        "ex": "They are poor, but they are happy.",
+        "groupIndex": 1
+      },
+      {
+        "id": 28,
+        "en": "happy",
+        "pos": "adjective",
+        "emoji": "😊",
+        "ru": "счастливый",
+        "uz": "baxtli, xursand",
+        "ex": "He's very happy in Australia.",
+        "groupIndex": 1
+      },
+      {
+        "id": 29,
+        "en": "sad",
+        "pos": "adjective",
+        "emoji": "😢",
+        "ru": "грустный",
+        "uz": "xafa, g‘amgin",
+        "ex": "Why is the woman sad?",
+        "groupIndex": 1
+      },
+      {
+        "id": 30,
+        "en": "hot",
+        "pos": "adjective",
+        "emoji": "🥵",
+        "ru": "горячий, жаркий",
+        "uz": "issiq",
+        "ex": "It's very hot, but that's OK.",
+        "groupIndex": 1
+      },
+      {
+        "id": 31,
+        "en": "cold",
+        "pos": "adjective",
+        "emoji": "🥶",
+        "ru": "холодный",
+        "uz": "sovuq",
+        "ex": "My room is very cold.",
+        "groupIndex": 1
+      },
+      {
+        "id": 32,
+        "en": "cheap",
+        "pos": "adjective",
+        "emoji": "🏷️",
+        "ru": "дешёвый",
+        "uz": "arzon",
+        "ex": "It's a good restaurant but it's not cheap.",
+        "groupIndex": 1
+      },
+      {
+        "id": 33,
+        "en": "expensive",
+        "pos": "adjective",
+        "emoji": "💎",
+        "ru": "дорогой",
+        "uz": "qimmat",
+        "ex": "London is a great city but it's very expensive.",
+        "groupIndex": 1
+      },
+      {
+        "id": 34,
+        "en": "good",
+        "pos": "adjective",
+        "emoji": "👍",
+        "ru": "хороший",
+        "uz": "yaxshi",
+        "ex": "I've got a good job.",
+        "groupIndex": 1
+      },
+      {
+        "id": 35,
+        "en": "bad",
+        "pos": "adjective",
+        "emoji": "👎",
+        "ru": "плохой",
+        "uz": "yomon",
+        "ex": "This apple is bad.",
+        "groupIndex": 1
+      },
+      {
+        "id": 36,
+        "en": "beautiful",
+        "pos": "adjective",
+        "emoji": "🌸",
+        "ru": "красивый",
+        "uz": "chiroyli",
+        "ex": "It's a beautiful city.",
+        "groupIndex": 1
+      },
+      {
+        "id": 37,
+        "en": "clever",
+        "pos": "adjective",
+        "emoji": "🧠",
+        "ru": "умный",
+        "uz": "aqlli",
+        "ex": "She's a clever woman.",
+        "groupIndex": 1
+      },
+      {
+        "id": 38,
+        "en": "funny",
+        "pos": "adjective",
+        "emoji": "😂",
+        "ru": "смешной",
+        "uz": "kulgili",
+        "ex": "Will Ferrell is a funny man.",
+        "groupIndex": 1
+      },
+      {
+        "id": 39,
+        "en": "friendly",
+        "pos": "adjective",
+        "emoji": "😃",
+        "ru": "дружелюбный",
+        "uz": "do‘stona, samimiy",
+        "ex": "The people are very friendly.",
+        "groupIndex": 1
+      },
+      {
+        "id": 40,
+        "en": "hard",
+        "pos": "adjective",
+        "emoji": "🏋️",
+        "ru": "трудный",
+        "uz": "qiyin",
+        "ex": "She's got a hard job.",
+        "groupIndex": 1
+      },
+      {
+        "id": 41,
+        "en": "bicycle",
+        "pos": "noun",
+        "emoji": "🚲",
+        "ru": "велосипед",
+        "uz": "velosiped",
+        "ex": "Has your neighbour got a bicycle?",
+        "groupIndex": 2
+      },
+      {
+        "id": 42,
+        "en": "car",
+        "pos": "noun",
+        "emoji": "🚗",
+        "ru": "машина",
+        "uz": "mashina",
+        "ex": "Have your parents got a car?",
+        "groupIndex": 2
+      },
+      {
+        "id": 43,
+        "en": "cat",
+        "pos": "noun",
+        "emoji": "🐈",
+        "ru": "кошка",
+        "uz": "mushuk",
+        "ex": "My mother's got nine cats.",
+        "groupIndex": 2
+      },
+      {
+        "id": 44,
+        "en": "dog",
+        "pos": "noun",
+        "emoji": "🐕",
+        "ru": "собака",
+        "uz": "it",
+        "ex": "Sarah's got a friendly dog.",
+        "groupIndex": 2
+      },
+      {
+        "id": 45,
+        "en": "pet",
+        "pos": "noun",
+        "emoji": "🐹",
+        "ru": "домашнее животное",
+        "uz": "uy hayvoni",
+        "ex": "The children's pet is a dog called Benji.",
+        "groupIndex": 2
+      },
+      {
+        "id": 46,
+        "en": "mobile phone",
+        "pos": "noun",
+        "emoji": "📱",
+        "ru": "мобильный телефон",
+        "uz": "mobil telefon",
+        "ex": "70% of people in the world have got a mobile phone.",
+        "groupIndex": 2
+      },
+      {
+        "id": 47,
+        "en": "TV",
+        "pos": "noun",
+        "emoji": "📺",
+        "ru": "телевизор",
+        "uz": "televizor",
+        "ex": "20% of people in the world have got a TV.",
+        "groupIndex": 2
+      },
+      {
+        "id": 48,
+        "en": "bank account",
+        "pos": "noun",
+        "emoji": "🏦",
+        "ru": "банковский счёт",
+        "uz": "bank hisobi",
+        "ex": "30% of people in the world have got a bank account.",
+        "groupIndex": 2
+      },
+      {
+        "id": 49,
+        "en": "painting",
+        "pos": "noun",
+        "emoji": "🖼️",
+        "ru": "картина",
+        "uz": "rasm, surat",
+        "ex": "They've got a lovely painting in their room.",
+        "groupIndex": 2
+      },
+      {
+        "id": 50,
+        "en": "house",
+        "pos": "noun",
+        "emoji": "🏠",
+        "ru": "дом",
+        "uz": "uy",
+        "ex": "Filipa's house is in Warsaw.",
+        "groupIndex": 2
+      },
+      {
+        "id": 51,
+        "en": "flat",
+        "pos": "noun",
+        "emoji": "🏢",
+        "ru": "квартира",
+        "uz": "kvartira",
+        "ex": "We've got a flat near Notre Dame de Paris.",
+        "groupIndex": 2
+      },
+      {
+        "id": 52,
+        "en": "bedroom",
+        "pos": "noun",
+        "emoji": "🛏️",
+        "ru": "спальня",
+        "uz": "yotoqxona",
+        "ex": "It's only got one bedroom.",
+        "groupIndex": 2
+      },
+      {
+        "id": 53,
+        "en": "room",
+        "pos": "noun",
+        "emoji": "🚪",
+        "ru": "комната",
+        "uz": "xona",
+        "ex": "Our room is really big.",
+        "groupIndex": 2
+      },
+      {
+        "id": 54,
+        "en": "village",
+        "pos": "noun",
+        "emoji": "🏡",
+        "ru": "деревня",
+        "uz": "qishloq",
+        "ex": "This is my village.",
+        "groupIndex": 2
+      },
+      {
+        "id": 55,
+        "en": "sea",
+        "pos": "noun",
+        "emoji": "🌊",
+        "ru": "море",
+        "uz": "dengiz",
+        "ex": "We're in a hotel near the sea.",
+        "groupIndex": 2
+      },
+      {
+        "id": 56,
+        "en": "song",
+        "pos": "noun",
+        "emoji": "🎵",
+        "ru": "песня",
+        "uz": "qo‘shiq",
+        "ex": "What's your favourite song?",
+        "groupIndex": 2
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "My life",
+    "groups": [
+      "My day",
+      "Common verbs",
+      "Transport & journeys",
+      "Places, money & free time",
+      "Days of the week"
+    ],
+    "words": [
+      {
+        "id": 1,
+        "en": "get up",
+        "pos": "phrasal verb",
+        "emoji": "⏰",
+        "ru": "вставать",
+        "uz": "turmoq (uyqudan)",
+        "ex": "What time do you get up?",
+        "groupIndex": 0
+      },
+      {
+        "id": 2,
+        "en": "have a shower",
+        "pos": "phrase",
+        "emoji": "🚿",
+        "ru": "принимать душ",
+        "uz": "dush qabul qilmoq",
+        "ex": "I get up at 5 a.m. and have a shower.",
+        "groupIndex": 0
+      },
+      {
+        "id": 3,
+        "en": "have a bath",
+        "pos": "phrase",
+        "emoji": "🛁",
+        "ru": "принимать ванну",
+        "uz": "vannada yuvinmoq",
+        "ex": "I have a bath in the evening.",
+        "groupIndex": 0
+      },
+      {
+        "id": 4,
+        "en": "get dressed",
+        "pos": "phrase",
+        "emoji": "👕",
+        "ru": "одеваться",
+        "uz": "kiyinmoq",
+        "ex": "I have a shower, and then I get dressed.",
+        "groupIndex": 0
+      },
+      {
+        "id": 5,
+        "en": "have breakfast",
+        "pos": "phrase",
+        "emoji": "🥣",
+        "ru": "завтракать",
+        "uz": "nonushta qilmoq",
+        "ex": "Does she have breakfast with her family?",
+        "groupIndex": 0
+      },
+      {
+        "id": 6,
+        "en": "go to work",
+        "pos": "phrase",
+        "emoji": "🏢",
+        "ru": "идти на работу",
+        "uz": "ishga bormoq",
+        "ex": "A lot of people in Vietnam go to work by motorbike.",
+        "groupIndex": 0
+      },
+      {
+        "id": 7,
+        "en": "start work",
+        "pos": "phrase",
+        "emoji": "▶️",
+        "ru": "начинать работу",
+        "uz": "ishni boshlamoq",
+        "ex": "I start work at 8 a.m.",
+        "groupIndex": 0
+      },
+      {
+        "id": 8,
+        "en": "finish work",
+        "pos": "phrase",
+        "emoji": "⏹️",
+        "ru": "заканчивать работу",
+        "uz": "ishni tugatmoq",
+        "ex": "I finish work at 6 p.m.",
+        "groupIndex": 0
+      },
+      {
+        "id": 9,
+        "en": "get home",
+        "pos": "phrase",
+        "emoji": "🏠",
+        "ru": "приходить домой",
+        "uz": "uyga kelmoq",
+        "ex": "I get home at 5 a.m.",
+        "groupIndex": 0
+      },
+      {
+        "id": 10,
+        "en": "have dinner",
+        "pos": "phrase",
+        "emoji": "🍝",
+        "ru": "ужинать",
+        "uz": "kechki ovqat qilmoq",
+        "ex": "I have dinner at 7.30 p.m.",
+        "groupIndex": 0
+      },
+      {
+        "id": 11,
+        "en": "check emails",
+        "pos": "phrase",
+        "emoji": "📧",
+        "ru": "проверять почту",
+        "uz": "elektron pochtani tekshirmoq",
+        "ex": "When do you check emails?",
+        "groupIndex": 0
+      },
+      {
+        "id": 12,
+        "en": "go out",
+        "pos": "phrasal verb",
+        "emoji": "🎉",
+        "ru": "выходить, гулять",
+        "uz": "ko‘chaga chiqmoq, sayr qilmoq",
+        "ex": "On Saturdays we go out with friends.",
+        "groupIndex": 0
+      },
+      {
+        "id": 13,
+        "en": "go to bed",
+        "pos": "phrase",
+        "emoji": "🛌",
+        "ru": "ложиться спать",
+        "uz": "uxlashga yotmoq",
+        "ex": "After dinner I go to bed.",
+        "groupIndex": 0
+      },
+      {
+        "id": 14,
+        "en": "live",
+        "pos": "verb",
+        "emoji": "🏡",
+        "ru": "жить",
+        "uz": "yashamoq",
+        "ex": "I don't live in Sydney.",
+        "groupIndex": 1
+      },
+      {
+        "id": 15,
+        "en": "work",
+        "pos": "verb",
+        "emoji": "👩‍💻",
+        "ru": "работать",
+        "uz": "ishlamoq",
+        "ex": "I don't work on Sundays.",
+        "groupIndex": 1
+      },
+      {
+        "id": 16,
+        "en": "like",
+        "pos": "verb",
+        "emoji": "❤️",
+        "ru": "нравиться, любить",
+        "uz": "yoqtirmoq",
+        "ex": "Bryan and Anna like music.",
+        "groupIndex": 1
+      },
+      {
+        "id": 17,
+        "en": "play",
+        "pos": "verb",
+        "emoji": "⛹️",
+        "ru": "играть",
+        "uz": "o‘ynamoq",
+        "ex": "He also plays badminton.",
+        "groupIndex": 1
+      },
+      {
+        "id": 18,
+        "en": "read",
+        "pos": "verb",
+        "emoji": "📖",
+        "ru": "читать",
+        "uz": "o‘qimoq",
+        "ex": "I read books and watch TV.",
+        "groupIndex": 1
+      },
+      {
+        "id": 19,
+        "en": "watch",
+        "pos": "verb",
+        "emoji": "📺",
+        "ru": "смотреть",
+        "uz": "tomosha qilmoq",
+        "ex": "I watch TV at the weekend.",
+        "groupIndex": 1
+      },
+      {
+        "id": 20,
+        "en": "teach",
+        "pos": "verb",
+        "emoji": "👩‍🏫",
+        "ru": "преподавать, учить",
+        "uz": "o‘qitmoq",
+        "ex": "They teach young people from poor families.",
+        "groupIndex": 1
+      },
+      {
+        "id": 21,
+        "en": "help",
+        "pos": "verb",
+        "emoji": "🆘",
+        "ru": "помогать",
+        "uz": "yordam bermoq",
+        "ex": "Can I help you?",
+        "groupIndex": 1
+      },
+      {
+        "id": 22,
+        "en": "need",
+        "pos": "verb",
+        "emoji": "🙏",
+        "ru": "нуждаться, нужно",
+        "uz": "kerak bo‘lmoq",
+        "ex": "I need a notepad.",
+        "groupIndex": 1
+      },
+      {
+        "id": 23,
+        "en": "call",
+        "pos": "verb",
+        "emoji": "📞",
+        "ru": "звонить",
+        "uz": "qo‘ng‘iroq qilmoq",
+        "ex": "Call me when you get to the hotel.",
+        "groupIndex": 1
+      },
+      {
+        "id": 24,
+        "en": "walk",
+        "pos": "verb",
+        "emoji": "🚶",
+        "ru": "ходить пешком",
+        "uz": "piyoda yurmoq",
+        "ex": "He doesn't walk to work.",
+        "groupIndex": 1
+      },
+      {
+        "id": 25,
+        "en": "drive",
+        "pos": "verb",
+        "emoji": "🚗",
+        "ru": "водить машину",
+        "uz": "mashina haydamoq",
+        "ex": "We drive to work.",
+        "groupIndex": 1
+      },
+      {
+        "id": 26,
+        "en": "cycle",
+        "pos": "verb",
+        "emoji": "🚴",
+        "ru": "ездить на велосипеде",
+        "uz": "velosiped haydamoq",
+        "ex": "Do you cycle to work?",
+        "groupIndex": 1
+      },
+      {
+        "id": 27,
+        "en": "bus",
+        "pos": "noun",
+        "emoji": "🚌",
+        "ru": "автобус",
+        "uz": "avtobus",
+        "ex": "Pedro goes to work by bus.",
+        "groupIndex": 2
+      },
+      {
+        "id": 28,
+        "en": "train",
+        "pos": "noun",
+        "emoji": "🚆",
+        "ru": "поезд",
+        "uz": "poyezd",
+        "ex": "My father goes to work by train.",
+        "groupIndex": 2
+      },
+      {
+        "id": 29,
+        "en": "motorbike",
+        "pos": "noun",
+        "emoji": "🏍️",
+        "ru": "мотоцикл",
+        "uz": "mototsikl",
+        "ex": "Hanoi has three million motorbikes.",
+        "groupIndex": 2
+      },
+      {
+        "id": 30,
+        "en": "ferry",
+        "pos": "noun",
+        "emoji": "⛴️",
+        "ru": "паром",
+        "uz": "parom",
+        "ex": "No one in our group goes to work by ferry.",
+        "groupIndex": 2
+      },
+      {
+        "id": 31,
+        "en": "public transport",
+        "pos": "noun",
+        "emoji": "🚇",
+        "ru": "общественный транспорт",
+        "uz": "jamoat transporti",
+        "ex": "In Sydney, 17% of people go to work on public transport.",
+        "groupIndex": 2
+      },
+      {
+        "id": 32,
+        "en": "ticket",
+        "pos": "noun",
+        "emoji": "🎫",
+        "ru": "билет",
+        "uz": "chipta",
+        "ex": "You buy your ticket on the bus.",
+        "groupIndex": 2
+      },
+      {
+        "id": 33,
+        "en": "journey",
+        "pos": "noun",
+        "emoji": "🧳",
+        "ru": "поездка, дорога",
+        "uz": "safar, yo‘l",
+        "ex": "I really like my journey to work.",
+        "groupIndex": 2
+      },
+      {
+        "id": 34,
+        "en": "go abroad",
+        "pos": "phrase",
+        "emoji": "🌐",
+        "ru": "ездить за границу",
+        "uz": "chet elga bormoq",
+        "ex": "I go abroad a lot.",
+        "groupIndex": 2
+      },
+      {
+        "id": 35,
+        "en": "factory",
+        "pos": "noun",
+        "emoji": "🏭",
+        "ru": "завод, фабрика",
+        "uz": "zavod",
+        "ex": "John works in a car factory.",
+        "groupIndex": 3
+      },
+      {
+        "id": 36,
+        "en": "bookshop",
+        "pos": "noun",
+        "emoji": "📚",
+        "ru": "книжный магазин",
+        "uz": "kitob do‘koni",
+        "ex": "I work in a bookshop.",
+        "groupIndex": 3
+      },
+      {
+        "id": 37,
+        "en": "department store",
+        "pos": "noun",
+        "emoji": "🏬",
+        "ru": "универмаг",
+        "uz": "univermag",
+        "ex": "My brother works in a big department store.",
+        "groupIndex": 3
+      },
+      {
+        "id": 38,
+        "en": "pharmacy",
+        "pos": "noun",
+        "emoji": "💊",
+        "ru": "аптека",
+        "uz": "dorixona",
+        "ex": "I need to go to the pharmacy.",
+        "groupIndex": 3
+      },
+      {
+        "id": 39,
+        "en": "park",
+        "pos": "noun",
+        "emoji": "🌳",
+        "ru": "парк",
+        "uz": "bog‘, park",
+        "ex": "London Zoo is in The Regent's Park.",
+        "groupIndex": 3
+      },
+      {
+        "id": 40,
+        "en": "beach",
+        "pos": "noun",
+        "emoji": "🏖️",
+        "ru": "пляж",
+        "uz": "plyaj, sohil",
+        "ex": "At the weekend, Valentina goes to the beach.",
+        "groupIndex": 3
+      },
+      {
+        "id": 41,
+        "en": "newspaper",
+        "pos": "noun",
+        "emoji": "📰",
+        "ru": "газета",
+        "uz": "gazeta",
+        "ex": "He works for a newspaper.",
+        "groupIndex": 3
+      },
+      {
+        "id": 42,
+        "en": "customer",
+        "pos": "noun",
+        "emoji": "🧍",
+        "ru": "клиент, покупатель",
+        "uz": "mijoz",
+        "ex": "I'm a waiter in a café and I serve customers.",
+        "groupIndex": 3
+      },
+      {
+        "id": 43,
+        "en": "actor",
+        "pos": "noun",
+        "emoji": "🎬",
+        "ru": "актёр",
+        "uz": "aktyor",
+        "ex": "Matt Damon is a film actor and writer.",
+        "groupIndex": 3
+      },
+      {
+        "id": 44,
+        "en": "writer",
+        "pos": "noun",
+        "emoji": "✍️",
+        "ru": "писатель",
+        "uz": "yozuvchi",
+        "ex": "Ben Stiller is a film actor and writer.",
+        "groupIndex": 3
+      },
+      {
+        "id": 45,
+        "en": "dollar",
+        "pos": "noun",
+        "emoji": "💵",
+        "ru": "доллар",
+        "uz": "dollar",
+        "ex": "It's ten dollars.",
+        "groupIndex": 3
+      },
+      {
+        "id": 46,
+        "en": "pound",
+        "pos": "noun",
+        "emoji": "💷",
+        "ru": "фунт",
+        "uz": "funt",
+        "ex": "It's three pounds.",
+        "groupIndex": 3
+      },
+      {
+        "id": 47,
+        "en": "euro",
+        "pos": "noun",
+        "emoji": "💶",
+        "ru": "евро",
+        "uz": "yevro",
+        "ex": "It's six euros fifty cents.",
+        "groupIndex": 3
+      },
+      {
+        "id": 48,
+        "en": "tennis",
+        "pos": "noun",
+        "emoji": "🎾",
+        "ru": "теннис",
+        "uz": "tennis",
+        "ex": "At the weekend, Valentina plays tennis.",
+        "groupIndex": 3
+      },
+      {
+        "id": 49,
+        "en": "guitar",
+        "pos": "noun",
+        "emoji": "🎸",
+        "ru": "гитара",
+        "uz": "gitara",
+        "ex": "My sister plays the guitar.",
+        "groupIndex": 3
+      },
+      {
+        "id": 50,
+        "en": "text message",
+        "pos": "noun",
+        "emoji": "💬",
+        "ru": "SMS-сообщение",
+        "uz": "SMS xabar",
+        "ex": "I send a lot of text messages to my friends.",
+        "groupIndex": 3
+      },
+      {
+        "id": 51,
+        "en": "Monday",
+        "pos": "noun",
+        "emoji": "1️⃣",
+        "ru": "понедельник",
+        "uz": "dushanba",
+        "ex": "I start work on Monday.",
+        "groupIndex": 4
+      },
+      {
+        "id": 52,
+        "en": "Tuesday",
+        "pos": "noun",
+        "emoji": "2️⃣",
+        "ru": "вторник",
+        "uz": "seshanba",
+        "ex": "I play tennis on Tuesday.",
+        "groupIndex": 4
+      },
+      {
+        "id": 53,
+        "en": "Wednesday",
+        "pos": "noun",
+        "emoji": "3️⃣",
+        "ru": "среда",
+        "uz": "chorshanba",
+        "ex": "We have English on Wednesday.",
+        "groupIndex": 4
+      },
+      {
+        "id": 54,
+        "en": "Thursday",
+        "pos": "noun",
+        "emoji": "4️⃣",
+        "ru": "четверг",
+        "uz": "payshanba",
+        "ex": "The meeting is on Thursday.",
+        "groupIndex": 4
+      },
+      {
+        "id": 55,
+        "en": "Friday",
+        "pos": "noun",
+        "emoji": "5️⃣",
+        "ru": "пятница",
+        "uz": "juma",
+        "ex": "I go out with friends on Friday.",
+        "groupIndex": 4
+      },
+      {
+        "id": 56,
+        "en": "Saturday",
+        "pos": "noun",
+        "emoji": "6️⃣",
+        "ru": "суббота",
+        "uz": "shanba",
+        "ex": "My favourite day is Saturday.",
+        "groupIndex": 4
+      },
+      {
+        "id": 57,
+        "en": "Sunday",
+        "pos": "noun",
+        "emoji": "7️⃣",
+        "ru": "воскресенье",
+        "uz": "yakshanba",
+        "ex": "I don't work on Sundays.",
+        "groupIndex": 4
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Style and design",
+    "groups": [
+      "Clothes",
+      "Colours",
+      "Parts of the body",
+      "Adjectives",
+      "How often? & useful verbs"
+    ],
+    "words": [
+      {
+        "id": 1,
+        "en": "clothes",
+        "pos": "noun (plural)",
+        "emoji": "👕👖",
+        "ru": "одежда",
+        "uz": "kiyim",
+        "ex": "At the weekend I usually wear sports clothes.",
+        "groupIndex": 0
+      },
+      {
+        "id": 2,
+        "en": "shirt",
+        "pos": "noun",
+        "emoji": "👔",
+        "ru": "рубашка",
+        "uz": "ko‘ylak",
+        "ex": "He has a blue shirt.",
+        "groupIndex": 0
+      },
+      {
+        "id": 3,
+        "en": "T-shirt",
+        "pos": "noun",
+        "emoji": "👕",
+        "ru": "футболка",
+        "uz": "futbolka",
+        "ex": "I usually wear a T-shirt on hot days.",
+        "groupIndex": 0
+      },
+      {
+        "id": 4,
+        "en": "top",
+        "pos": "noun",
+        "emoji": "🎽",
+        "ru": "топ, кофточка",
+        "uz": "ustki kiyim (ayollar)",
+        "ex": "Lucy's got a beautiful yellow top.",
+        "groupIndex": 0
+      },
+      {
+        "id": 5,
+        "en": "jumper",
+        "pos": "noun",
+        "emoji": "🧶",
+        "ru": "свитер, джемпер",
+        "uz": "sviter",
+        "ex": "I wear jumpers when it's cold.",
+        "groupIndex": 0
+      },
+      {
+        "id": 6,
+        "en": "jacket",
+        "pos": "noun",
+        "emoji": "🧥",
+        "ru": "куртка, пиджак",
+        "uz": "kurtka",
+        "ex": "Has he got a red jacket?",
+        "groupIndex": 0
+      },
+      {
+        "id": 7,
+        "en": "jeans",
+        "pos": "noun (plural)",
+        "emoji": "👖",
+        "ru": "джинсы",
+        "uz": "jinsi shim",
+        "ex": "I like Ramon's jeans, but I don't like his hat.",
+        "groupIndex": 0
+      },
+      {
+        "id": 8,
+        "en": "trousers",
+        "pos": "noun (plural)",
+        "emoji": "🕴️",
+        "ru": "брюки",
+        "uz": "shim",
+        "ex": "I wear grey trousers to work.",
+        "groupIndex": 0
+      },
+      {
+        "id": 9,
+        "en": "skirt",
+        "pos": "noun",
+        "emoji": "👗",
+        "ru": "юбка",
+        "uz": "yubka",
+        "ex": "She has a really long skirt.",
+        "groupIndex": 0
+      },
+      {
+        "id": 10,
+        "en": "dress",
+        "pos": "noun",
+        "emoji": "👚",
+        "ru": "платье",
+        "uz": "ko‘ylak (ayollar)",
+        "ex": "Her dresses are amazing!",
+        "groupIndex": 0
+      },
+      {
+        "id": 11,
+        "en": "shoes",
+        "pos": "noun (plural)",
+        "emoji": "👞",
+        "ru": "обувь, туфли",
+        "uz": "poyabzal, tufli",
+        "ex": "In New Zealand, children don't always wear shoes.",
+        "groupIndex": 0
+      },
+      {
+        "id": 12,
+        "en": "trainers",
+        "pos": "noun (plural)",
+        "emoji": "👟",
+        "ru": "кроссовки",
+        "uz": "krossovka",
+        "ex": "I wear trainers when I go running.",
+        "groupIndex": 0
+      },
+      {
+        "id": 13,
+        "en": "bowler hat",
+        "pos": "noun",
+        "emoji": "🎩",
+        "ru": "котелок (шляпа)",
+        "uz": "shlyapa",
+        "ex": "They wear big skirts and bowler hats.",
+        "groupIndex": 0
+      },
+      {
+        "id": 14,
+        "en": "shawl",
+        "pos": "noun",
+        "emoji": "🧣",
+        "ru": "шаль",
+        "uz": "ro‘mol",
+        "ex": "They wear a shawl around their body.",
+        "groupIndex": 0
+      },
+      {
+        "id": 15,
+        "en": "red",
+        "pos": "adjective",
+        "emoji": "🔴",
+        "ru": "красный",
+        "uz": "qizil",
+        "ex": "Kuniko's got a beautiful red top.",
+        "groupIndex": 1
+      },
+      {
+        "id": 16,
+        "en": "blue",
+        "pos": "adjective",
+        "emoji": "🔵",
+        "ru": "синий, голубой",
+        "uz": "ko‘k",
+        "ex": "She has a red top and blue jeans.",
+        "groupIndex": 1
+      },
+      {
+        "id": 17,
+        "en": "green",
+        "pos": "adjective",
+        "emoji": "🟢",
+        "ru": "зелёный",
+        "uz": "yashil",
+        "ex": "I've got brown hair and green eyes.",
+        "groupIndex": 1
+      },
+      {
+        "id": 18,
+        "en": "yellow",
+        "pos": "adjective",
+        "emoji": "🟡",
+        "ru": "жёлтый",
+        "uz": "sariq",
+        "ex": "The man in the yellow shirt is Javier.",
+        "groupIndex": 1
+      },
+      {
+        "id": 19,
+        "en": "black",
+        "pos": "adjective",
+        "emoji": "⚫",
+        "ru": "чёрный",
+        "uz": "qora",
+        "ex": "I really like old black-and-white films.",
+        "groupIndex": 1
+      },
+      {
+        "id": 20,
+        "en": "white",
+        "pos": "adjective",
+        "emoji": "⚪",
+        "ru": "белый",
+        "uz": "oq",
+        "ex": "The Allianz Arena is white for the German team.",
+        "groupIndex": 1
+      },
+      {
+        "id": 21,
+        "en": "brown",
+        "pos": "adjective",
+        "emoji": "🟤",
+        "ru": "коричневый",
+        "uz": "jigarrang",
+        "ex": "They want to have brown skin.",
+        "groupIndex": 1
+      },
+      {
+        "id": 22,
+        "en": "grey",
+        "pos": "adjective",
+        "emoji": "🌫️",
+        "ru": "серый",
+        "uz": "kulrang",
+        "ex": "I wear grey trousers to work.",
+        "groupIndex": 1
+      },
+      {
+        "id": 23,
+        "en": "orange",
+        "pos": "adjective",
+        "emoji": "🟠",
+        "ru": "оранжевый",
+        "uz": "to‘q sariq",
+        "ex": "Sometimes the colour is orange!",
+        "groupIndex": 1
+      },
+      {
+        "id": 24,
+        "en": "colourful",
+        "pos": "adjective",
+        "emoji": "🌈",
+        "ru": "яркий, красочный",
+        "uz": "rang-barang",
+        "ex": "Their clothes are always really colourful.",
+        "groupIndex": 1
+      },
+      {
+        "id": 25,
+        "en": "head",
+        "pos": "noun",
+        "emoji": "🗣️",
+        "ru": "голова",
+        "uz": "bosh",
+        "ex": "They put it up on their heads.",
+        "groupIndex": 2
+      },
+      {
+        "id": 26,
+        "en": "face",
+        "pos": "noun",
+        "emoji": "😀",
+        "ru": "лицо",
+        "uz": "yuz",
+        "ex": "She's got a really lovely face.",
+        "groupIndex": 2
+      },
+      {
+        "id": 27,
+        "en": "hair",
+        "pos": "noun",
+        "emoji": "💇",
+        "ru": "волосы",
+        "uz": "soch",
+        "ex": "She's got really long hair.",
+        "groupIndex": 2
+      },
+      {
+        "id": 28,
+        "en": "arm",
+        "pos": "noun",
+        "emoji": "💪",
+        "ru": "рука (от плеча)",
+        "uz": "qo‘l (bilak)",
+        "ex": "People have two arms and two legs.",
+        "groupIndex": 2
+      },
+      {
+        "id": 29,
+        "en": "hand",
+        "pos": "noun",
+        "emoji": "✋",
+        "ru": "кисть руки",
+        "uz": "qo‘l (kaft)",
+        "ex": "Some people put fake tan on their hands.",
+        "groupIndex": 2
+      },
+      {
+        "id": 30,
+        "en": "leg",
+        "pos": "noun",
+        "emoji": "🦵",
+        "ru": "нога",
+        "uz": "oyoq",
+        "ex": "Women put it on their arms and legs.",
+        "groupIndex": 2
+      },
+      {
+        "id": 31,
+        "en": "foot",
+        "pos": "noun",
+        "emoji": "🦶",
+        "ru": "стопа",
+        "uz": "oyoq (panja)",
+        "ex": "We wear shoes and socks on our feet.",
+        "groupIndex": 2
+      },
+      {
+        "id": 32,
+        "en": "body",
+        "pos": "noun",
+        "emoji": "🧍",
+        "ru": "тело",
+        "uz": "tana",
+        "ex": "Where on the body does a Tuareg man wear a 'tagelmust'?",
+        "groupIndex": 2
+      },
+      {
+        "id": 33,
+        "en": "skin",
+        "pos": "noun",
+        "emoji": "🖐🏽",
+        "ru": "кожа",
+        "uz": "teri",
+        "ex": "People use fake tan because they don't like white skin.",
+        "groupIndex": 2
+      },
+      {
+        "id": 34,
+        "en": "amazing",
+        "pos": "adjective",
+        "emoji": "🤩",
+        "ru": "удивительный",
+        "uz": "ajoyib",
+        "ex": "Jenny's clothes are always amazing.",
+        "groupIndex": 3
+      },
+      {
+        "id": 35,
+        "en": "casual",
+        "pos": "adjective",
+        "emoji": "🩳",
+        "ru": "повседневный",
+        "uz": "kundalik, erkin",
+        "ex": "I sometimes wear casual clothes.",
+        "groupIndex": 3
+      },
+      {
+        "id": 36,
+        "en": "smart",
+        "pos": "adjective",
+        "emoji": "🤵",
+        "ru": "нарядный, элегантный",
+        "uz": "bejirim, rasmiy",
+        "ex": "I never wear smart clothes at work.",
+        "groupIndex": 3
+      },
+      {
+        "id": 37,
+        "en": "traditional",
+        "pos": "adjective",
+        "emoji": "👘",
+        "ru": "традиционный",
+        "uz": "an’anaviy",
+        "ex": "They wear a traditional dress called a kimono.",
+        "groupIndex": 3
+      },
+      {
+        "id": 38,
+        "en": "modern",
+        "pos": "adjective",
+        "emoji": "🏙️",
+        "ru": "современный",
+        "uz": "zamonaviy",
+        "ex": "Why do they like that modern building?",
+        "groupIndex": 3
+      },
+      {
+        "id": 39,
+        "en": "famous",
+        "pos": "adjective",
+        "emoji": "⭐",
+        "ru": "знаменитый",
+        "uz": "mashhur",
+        "ex": "The Chola women of Bolivia are famous for their style.",
+        "groupIndex": 3
+      },
+      {
+        "id": 40,
+        "en": "popular",
+        "pos": "adjective",
+        "emoji": "👍",
+        "ru": "популярный",
+        "uz": "mashhur, ommabop",
+        "ex": "The café is a popular place to have food and drink.",
+        "groupIndex": 3
+      },
+      {
+        "id": 41,
+        "en": "unusual",
+        "pos": "adjective",
+        "emoji": "🦄",
+        "ru": "необычный",
+        "uz": "g‘ayrioddiy",
+        "ex": "This building is unusual – it changes colour.",
+        "groupIndex": 3
+      },
+      {
+        "id": 42,
+        "en": "strange",
+        "pos": "adjective",
+        "emoji": "👽",
+        "ru": "странный",
+        "uz": "g‘alati",
+        "ex": "It's really strange to see this.",
+        "groupIndex": 3
+      },
+      {
+        "id": 43,
+        "en": "exciting",
+        "pos": "adjective",
+        "emoji": "🎢",
+        "ru": "захватывающий",
+        "uz": "hayajonli",
+        "ex": "Clothes shopping is exciting.",
+        "groupIndex": 3
+      },
+      {
+        "id": 44,
+        "en": "important",
+        "pos": "adjective",
+        "emoji": "❗",
+        "ru": "важный",
+        "uz": "muhim",
+        "ex": "Clothes aren't important to me.",
+        "groupIndex": 3
+      },
+      {
+        "id": 45,
+        "en": "useful",
+        "pos": "adjective",
+        "emoji": "🧰",
+        "ru": "полезный",
+        "uz": "foydali",
+        "ex": "Why is English a useful language?",
+        "groupIndex": 3
+      },
+      {
+        "id": 46,
+        "en": "busy",
+        "pos": "adjective",
+        "emoji": "🐝",
+        "ru": "занятой",
+        "uz": "band",
+        "ex": "Are you busy on Saturday?",
+        "groupIndex": 3
+      },
+      {
+        "id": 47,
+        "en": "long",
+        "pos": "adjective",
+        "emoji": "📏",
+        "ru": "длинный",
+        "uz": "uzun",
+        "ex": "Some women wear really long skirts.",
+        "groupIndex": 3
+      },
+      {
+        "id": 48,
+        "en": "always",
+        "pos": "adverb",
+        "emoji": "💯",
+        "ru": "всегда",
+        "uz": "doim",
+        "ex": "I always buy my own clothes.",
+        "groupIndex": 4
+      },
+      {
+        "id": 49,
+        "en": "usually",
+        "pos": "adverb",
+        "emoji": "🔁",
+        "ru": "обычно",
+        "uz": "odatda",
+        "ex": "I usually go shopping at the weekend.",
+        "groupIndex": 4
+      },
+      {
+        "id": 50,
+        "en": "often",
+        "pos": "adverb",
+        "emoji": "🔂",
+        "ru": "часто",
+        "uz": "tez-tez",
+        "ex": "Matt often works at home.",
+        "groupIndex": 4
+      },
+      {
+        "id": 51,
+        "en": "sometimes",
+        "pos": "adverb",
+        "emoji": "🎲",
+        "ru": "иногда",
+        "uz": "ba’zan",
+        "ex": "I sometimes wear casual clothes.",
+        "groupIndex": 4
+      },
+      {
+        "id": 52,
+        "en": "never",
+        "pos": "adverb",
+        "emoji": "🚫",
+        "ru": "никогда",
+        "uz": "hech qachon",
+        "ex": "They never wear the same clothes.",
+        "groupIndex": 4
+      },
+      {
+        "id": 53,
+        "en": "every day",
+        "pos": "adverb",
+        "emoji": "📆",
+        "ru": "каждый день",
+        "uz": "har kuni",
+        "ex": "It's open from ten to six every day.",
+        "groupIndex": 4
+      },
+      {
+        "id": 54,
+        "en": "wear",
+        "pos": "verb",
+        "emoji": "🧢",
+        "ru": "носить (одежду)",
+        "uz": "kiymoq",
+        "ex": "I often wear smart clothes at work.",
+        "groupIndex": 4
+      },
+      {
+        "id": 55,
+        "en": "buy",
+        "pos": "verb",
+        "emoji": "🛒",
+        "ru": "покупать",
+        "uz": "sotib olmoq",
+        "ex": "Where do I buy a ticket?",
+        "groupIndex": 4
+      },
+      {
+        "id": 56,
+        "en": "go shopping",
+        "pos": "phrase",
+        "emoji": "🛍️",
+        "ru": "ходить по магазинам",
+        "uz": "xarid qilgani bormoq",
+        "ex": "I sometimes go shopping with my wife.",
+        "groupIndex": 4
+      },
+      {
+        "id": 57,
+        "en": "travel",
+        "pos": "verb",
+        "emoji": "🧳",
+        "ru": "путешествовать, ездить",
+        "uz": "sayohat qilmoq",
+        "ex": "I travel by bus a lot.",
+        "groupIndex": 4
+      },
+      {
+        "id": 58,
+        "en": "open",
+        "pos": "verb",
+        "emoji": "🔓",
+        "ru": "открываться",
+        "uz": "ochilmoq",
+        "ex": "What time does the museum open?",
+        "groupIndex": 4
+      },
+      {
+        "id": 59,
+        "en": "close",
+        "pos": "verb",
+        "emoji": "🔒",
+        "ru": "закрываться",
+        "uz": "yopilmoq",
+        "ex": "When do the shops close on Saturday?",
+        "groupIndex": 4
+      },
+      {
+        "id": 60,
+        "en": "leave",
+        "pos": "verb",
+        "emoji": "🚌",
+        "ru": "отправляться, уходить",
+        "uz": "jo‘nab ketmoq",
+        "ex": "The bus leaves at 9.35.",
+        "groupIndex": 4
+      },
+      {
+        "id": 61,
+        "en": "speak",
+        "pos": "verb",
+        "emoji": "🗨️",
+        "ru": "говорить",
+        "uz": "gapirmoq",
+        "ex": "Do you speak English?",
+        "groupIndex": 4
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Places and facilities",
+    "groups": [
+      "Rooms & furniture",
+      "Hotel facilities",
+      "Places in a town",
+      "Describing places"
+    ],
+    "words": [
+      {
+        "id": 1,
+        "en": "kitchen",
+        "pos": "noun",
+        "emoji": "🍳",
+        "ru": "кухня",
+        "uz": "oshxona",
+        "ex": "Each kitchen has got a big fridge.",
+        "groupIndex": 0
+      },
+      {
+        "id": 2,
+        "en": "bathroom",
+        "pos": "noun",
+        "emoji": "🛁",
+        "ru": "ванная комната",
+        "uz": "hammom, vannaxona",
+        "ex": "Each bathroom has got a shower and a toilet.",
+        "groupIndex": 0
+      },
+      {
+        "id": 3,
+        "en": "bedroom",
+        "pos": "noun",
+        "emoji": "🛏️",
+        "ru": "спальня",
+        "uz": "yotoqxona",
+        "ex": "The bedrooms are very cold.",
+        "groupIndex": 0
+      },
+      {
+        "id": 4,
+        "en": "living room",
+        "pos": "noun",
+        "emoji": "📺",
+        "ru": "гостиная",
+        "uz": "mehmonxona (uyda)",
+        "ex": "There's a living room for all the flats.",
+        "groupIndex": 0
+      },
+      {
+        "id": 5,
+        "en": "dining room",
+        "pos": "noun",
+        "emoji": "🍴",
+        "ru": "столовая",
+        "uz": "ovqatlanish xonasi",
+        "ex": "The flat has got a kitchen and a dining room.",
+        "groupIndex": 0
+      },
+      {
+        "id": 6,
+        "en": "balcony",
+        "pos": "noun",
+        "emoji": "🌇",
+        "ru": "балкон",
+        "uz": "balkon",
+        "ex": "Has each room got a balcony?",
+        "groupIndex": 0
+      },
+      {
+        "id": 7,
+        "en": "bed",
+        "pos": "noun",
+        "emoji": "🛌",
+        "ru": "кровать",
+        "uz": "karavot",
+        "ex": "The other bedroom has got a European bed.",
+        "groupIndex": 0
+      },
+      {
+        "id": 8,
+        "en": "chair",
+        "pos": "noun",
+        "emoji": "🪑",
+        "ru": "стул",
+        "uz": "stul",
+        "ex": "There is a table and four chairs on each balcony.",
+        "groupIndex": 0
+      },
+      {
+        "id": 9,
+        "en": "table",
+        "pos": "noun",
+        "emoji": "🍽️",
+        "ru": "стол",
+        "uz": "stol",
+        "ex": "The table is on the balcony.",
+        "groupIndex": 0
+      },
+      {
+        "id": 10,
+        "en": "sofa",
+        "pos": "noun",
+        "emoji": "🛋️",
+        "ru": "диван",
+        "uz": "divan",
+        "ex": "The sofa is in the living room.",
+        "groupIndex": 0
+      },
+      {
+        "id": 11,
+        "en": "cupboard",
+        "pos": "noun",
+        "emoji": "🗄️",
+        "ru": "шкаф",
+        "uz": "shkaf",
+        "ex": "There are towels in the cupboard.",
+        "groupIndex": 0
+      },
+      {
+        "id": 12,
+        "en": "fridge",
+        "pos": "noun",
+        "emoji": "🧊",
+        "ru": "холодильник",
+        "uz": "muzlatkich",
+        "ex": "There's a small kitchen with a fridge and microwave.",
+        "groupIndex": 0
+      },
+      {
+        "id": 13,
+        "en": "microwave",
+        "pos": "noun",
+        "emoji": "📟",
+        "ru": "микроволновка",
+        "uz": "mikroto‘lqinli pech",
+        "ex": "The fridge and the microwave are in the kitchen.",
+        "groupIndex": 0
+      },
+      {
+        "id": 14,
+        "en": "shower",
+        "pos": "noun",
+        "emoji": "🚿",
+        "ru": "душ",
+        "uz": "dush",
+        "ex": "The shower in my room is broken.",
+        "groupIndex": 0
+      },
+      {
+        "id": 15,
+        "en": "toilet",
+        "pos": "noun",
+        "emoji": "🚽",
+        "ru": "туалет",
+        "uz": "hojatxona",
+        "ex": "Each bathroom has got a toilet.",
+        "groupIndex": 0
+      },
+      {
+        "id": 16,
+        "en": "towels",
+        "pos": "noun (plural)",
+        "emoji": "🧺",
+        "ru": "полотенца",
+        "uz": "sochiqlar",
+        "ex": "There aren't any towels in the bathroom.",
+        "groupIndex": 0
+      },
+      {
+        "id": 17,
+        "en": "iron",
+        "pos": "noun",
+        "emoji": "👔",
+        "ru": "утюг",
+        "uz": "dazmol",
+        "ex": "Is there an iron in the room?",
+        "groupIndex": 0
+      },
+      {
+        "id": 18,
+        "en": "heater",
+        "pos": "noun",
+        "emoji": "🔥",
+        "ru": "обогреватель",
+        "uz": "isitgich",
+        "ex": "There's a heater in the room.",
+        "groupIndex": 0
+      },
+      {
+        "id": 19,
+        "en": "Wi-fi",
+        "pos": "noun",
+        "emoji": "📶",
+        "ru": "вай-фай",
+        "uz": "Wi-fi",
+        "ex": "Is there free Wi-fi in the hotel?",
+        "groupIndex": 1
+      },
+      {
+        "id": 20,
+        "en": "password",
+        "pos": "noun",
+        "emoji": "🔐",
+        "ru": "пароль",
+        "uz": "parol",
+        "ex": "The Wi-fi password is 'guest'.",
+        "groupIndex": 1
+      },
+      {
+        "id": 21,
+        "en": "air conditioning",
+        "pos": "noun",
+        "emoji": "❄️",
+        "ru": "кондиционер",
+        "uz": "konditsioner",
+        "ex": "There is air conditioning in every room.",
+        "groupIndex": 1
+      },
+      {
+        "id": 22,
+        "en": "lift",
+        "pos": "noun",
+        "emoji": "🛗",
+        "ru": "лифт",
+        "uz": "lift",
+        "ex": "There isn't a lift in this hotel.",
+        "groupIndex": 1
+      },
+      {
+        "id": 23,
+        "en": "car park",
+        "pos": "noun",
+        "emoji": "🅿️",
+        "ru": "автостоянка",
+        "uz": "avtoturargoh",
+        "ex": "Is there a hotel car park?",
+        "groupIndex": 1
+      },
+      {
+        "id": 24,
+        "en": "gym",
+        "pos": "noun",
+        "emoji": "🏋️",
+        "ru": "спортзал",
+        "uz": "sport zal",
+        "ex": "The hotel has free parking, Wi-fi and a gym.",
+        "groupIndex": 1
+      },
+      {
+        "id": 25,
+        "en": "reception",
+        "pos": "noun",
+        "emoji": "🛎️",
+        "ru": "ресепшн, стойка регистрации",
+        "uz": "qabulxona",
+        "ex": "There is free Wi-fi in reception.",
+        "groupIndex": 1
+      },
+      {
+        "id": 26,
+        "en": "receptionist",
+        "pos": "noun",
+        "emoji": "💁",
+        "ru": "администратор",
+        "uz": "administrator",
+        "ex": "My sister works as a receptionist in a hotel.",
+        "groupIndex": 1
+      },
+      {
+        "id": 27,
+        "en": "guest",
+        "pos": "noun",
+        "emoji": "🧳",
+        "ru": "гость",
+        "uz": "mehmon",
+        "ex": "Is there free Wi-fi for guests?",
+        "groupIndex": 1
+      },
+      {
+        "id": 28,
+        "en": "staff",
+        "pos": "noun",
+        "emoji": "👥",
+        "ru": "персонал",
+        "uz": "xodimlar",
+        "ex": "The staff are lovely.",
+        "groupIndex": 1
+      },
+      {
+        "id": 29,
+        "en": "safe",
+        "pos": "noun",
+        "emoji": "🔒",
+        "ru": "сейф",
+        "uz": "seyf",
+        "ex": "The code for the safe is B50079.",
+        "groupIndex": 1
+      },
+      {
+        "id": 30,
+        "en": "mini-bar",
+        "pos": "noun",
+        "emoji": "🍾",
+        "ru": "мини-бар",
+        "uz": "mini-bar",
+        "ex": "The mini-bar has got tea, coffee and water.",
+        "groupIndex": 1
+      },
+      {
+        "id": 31,
+        "en": "check-in",
+        "pos": "noun",
+        "emoji": "🛬",
+        "ru": "регистрация, заселение",
+        "uz": "ro‘yxatdan o‘tish",
+        "ex": "Check-in is after 2 p.m.",
+        "groupIndex": 1
+      },
+      {
+        "id": 32,
+        "en": "checkout",
+        "pos": "noun",
+        "emoji": "🛫",
+        "ru": "выезд из отеля",
+        "uz": "mehmonxonadan chiqish",
+        "ex": "Checkout is before 11 a.m.",
+        "groupIndex": 1
+      },
+      {
+        "id": 33,
+        "en": "have a reservation",
+        "pos": "phrase",
+        "emoji": "📋",
+        "ru": "иметь бронь",
+        "uz": "bron qilingan bo‘lmoq",
+        "ex": "I have a reservation. The name is Davis.",
+        "groupIndex": 1
+      },
+      {
+        "id": 34,
+        "en": "book",
+        "pos": "verb",
+        "emoji": "📝",
+        "ru": "бронировать",
+        "uz": "bron qilmoq",
+        "ex": "It looks great. Let's book it.",
+        "groupIndex": 1
+      },
+      {
+        "id": 35,
+        "en": "café",
+        "pos": "noun",
+        "emoji": "☕",
+        "ru": "кафе",
+        "uz": "kafe",
+        "ex": "There's a café near the hotel.",
+        "groupIndex": 2
+      },
+      {
+        "id": 36,
+        "en": "bakery",
+        "pos": "noun",
+        "emoji": "🥐",
+        "ru": "пекарня",
+        "uz": "novvoyxona",
+        "ex": "There's an amazing bakery in Lewisburg.",
+        "groupIndex": 2
+      },
+      {
+        "id": 37,
+        "en": "supermarket",
+        "pos": "noun",
+        "emoji": "🛒",
+        "ru": "супермаркет",
+        "uz": "supermarket",
+        "ex": "There is a big supermarket in the town.",
+        "groupIndex": 2
+      },
+      {
+        "id": 38,
+        "en": "theatre",
+        "pos": "noun",
+        "emoji": "🎭",
+        "ru": "театр",
+        "uz": "teatr",
+        "ex": "There's a Shakespeare play on at the theatre.",
+        "groupIndex": 2
+      },
+      {
+        "id": 39,
+        "en": "golf course",
+        "pos": "noun",
+        "emoji": "⛳",
+        "ru": "поле для гольфа",
+        "uz": "golf maydoni",
+        "ex": "There's a golf course near the town.",
+        "groupIndex": 2
+      },
+      {
+        "id": 40,
+        "en": "forest",
+        "pos": "noun",
+        "emoji": "🌲",
+        "ru": "лес",
+        "uz": "o‘rmon",
+        "ex": "People walk in the forest and in the mountains.",
+        "groupIndex": 2
+      },
+      {
+        "id": 41,
+        "en": "mountain",
+        "pos": "noun",
+        "emoji": "⛰️",
+        "ru": "гора",
+        "uz": "tog‘",
+        "ex": "There are mountains near here.",
+        "groupIndex": 2
+      },
+      {
+        "id": 42,
+        "en": "festival",
+        "pos": "noun",
+        "emoji": "🎪",
+        "ru": "фестиваль",
+        "uz": "festival",
+        "ex": "Mt. Angel has a famous festival.",
+        "groupIndex": 2
+      },
+      {
+        "id": 43,
+        "en": "visitor",
+        "pos": "noun",
+        "emoji": "📸",
+        "ru": "посетитель, турист",
+        "uz": "tashrif buyuruvchi",
+        "ex": "Lewisburg has a lot of visitors.",
+        "groupIndex": 2
+      },
+      {
+        "id": 44,
+        "en": "tree house",
+        "pos": "noun",
+        "emoji": "🌳",
+        "ru": "домик на дереве",
+        "uz": "daraxt ustidagi uy",
+        "ex": "It looks like a big tree house.",
+        "groupIndex": 2
+      },
+      {
+        "id": 45,
+        "en": "clean",
+        "pos": "adjective",
+        "emoji": "🧼",
+        "ru": "чистый",
+        "uz": "toza",
+        "ex": "The rooms in the hotel are clean.",
+        "groupIndex": 3
+      },
+      {
+        "id": 46,
+        "en": "dirty",
+        "pos": "adjective",
+        "emoji": "🦠",
+        "ru": "грязный",
+        "uz": "iflos",
+        "ex": "The bathroom is very dirty.",
+        "groupIndex": 3
+      },
+      {
+        "id": 47,
+        "en": "quiet",
+        "pos": "adjective",
+        "emoji": "🤫",
+        "ru": "тихий",
+        "uz": "tinch, sokin",
+        "ex": "She's got a quiet room in the hotel.",
+        "groupIndex": 3
+      },
+      {
+        "id": 48,
+        "en": "noisy",
+        "pos": "adjective",
+        "emoji": "📢",
+        "ru": "шумный",
+        "uz": "shovqinli",
+        "ex": "Our room is very noisy.",
+        "groupIndex": 3
+      },
+      {
+        "id": 49,
+        "en": "broken",
+        "pos": "adjective",
+        "emoji": "💔",
+        "ru": "сломанный",
+        "uz": "buzilgan, singan",
+        "ex": "The phone in my room is broken.",
+        "groupIndex": 3
+      },
+      {
+        "id": 50,
+        "en": "lucky",
+        "pos": "adjective",
+        "emoji": "🍀",
+        "ru": "везучий",
+        "uz": "omadli",
+        "ex": "There are a lot of things to do – we're very lucky.",
+        "groupIndex": 3
+      },
+      {
+        "id": 51,
+        "en": "local",
+        "pos": "adjective",
+        "emoji": "📍",
+        "ru": "местный",
+        "uz": "mahalliy",
+        "ex": "A bus goes to the local town.",
+        "groupIndex": 3
+      },
+      {
+        "id": 52,
+        "en": "own",
+        "pos": "adjective",
+        "emoji": "🙋",
+        "ru": "собственный",
+        "uz": "o‘z (shaxsiy)",
+        "ex": "Have all the flats got their own kitchen?",
+        "groupIndex": 3
+      },
+      {
+        "id": 53,
+        "en": "problem",
+        "pos": "noun",
+        "emoji": "⚠️",
+        "ru": "проблема",
+        "uz": "muammo",
+        "ex": "One problem is that Lewisburg has a lot of visitors.",
+        "groupIndex": 3
+      },
+      {
+        "id": 54,
+        "en": "arrive",
+        "pos": "verb",
+        "emoji": "🏁",
+        "ru": "прибывать",
+        "uz": "yetib kelmoq",
+        "ex": "I arrive in Barcelona at four o'clock.",
+        "groupIndex": 3
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Skills and interests",
+    "groups": [
+      "Abilities (can / can't)",
+      "Hobbies & free time",
+      "Animals",
+      "Skills & people",
+      "Feelings & how?"
+    ],
+    "words": [
+      {
+        "id": 1,
+        "en": "swim",
+        "pos": "verb",
+        "emoji": "🏊",
+        "ru": "плавать",
+        "uz": "suzmoq",
+        "ex": "You can swim well.",
+        "groupIndex": 0
+      },
+      {
+        "id": 2,
+        "en": "run",
+        "pos": "verb",
+        "emoji": "🏃",
+        "ru": "бегать",
+        "uz": "yugurmoq",
+        "ex": "I can't run fast.",
+        "groupIndex": 0
+      },
+      {
+        "id": 3,
+        "en": "dance",
+        "pos": "verb",
+        "emoji": "💃",
+        "ru": "танцевать",
+        "uz": "raqs tushmoq",
+        "ex": "I can't dance very well.",
+        "groupIndex": 0
+      },
+      {
+        "id": 4,
+        "en": "sing",
+        "pos": "verb",
+        "emoji": "🎤",
+        "ru": "петь",
+        "uz": "qo‘shiq aytmoq",
+        "ex": "Murphy can sing and speak.",
+        "groupIndex": 0
+      },
+      {
+        "id": 5,
+        "en": "cook",
+        "pos": "verb",
+        "emoji": "👩‍🍳",
+        "ru": "готовить",
+        "uz": "ovqat pishirmoq",
+        "ex": "My partner cooks delicious food.",
+        "groupIndex": 0
+      },
+      {
+        "id": 6,
+        "en": "fly",
+        "pos": "verb",
+        "emoji": "🕊️",
+        "ru": "летать",
+        "uz": "uchmoq",
+        "ex": "Birds can fly.",
+        "groupIndex": 0
+      },
+      {
+        "id": 7,
+        "en": "ride",
+        "pos": "verb",
+        "emoji": "🏇",
+        "ru": "ездить верхом / на (велосипеде)",
+        "uz": "minmoq (ot, velosiped)",
+        "ex": "She can ride a motorbike.",
+        "groupIndex": 0
+      },
+      {
+        "id": 8,
+        "en": "type",
+        "pos": "verb",
+        "emoji": "⌨️",
+        "ru": "печатать",
+        "uz": "yozmoq (klaviaturada)",
+        "ex": "I type very slowly.",
+        "groupIndex": 0
+      },
+      {
+        "id": 9,
+        "en": "write",
+        "pos": "verb",
+        "emoji": "✍️",
+        "ru": "писать",
+        "uz": "yozmoq",
+        "ex": "He writes amazing songs.",
+        "groupIndex": 0
+      },
+      {
+        "id": 10,
+        "en": "remember",
+        "pos": "verb",
+        "emoji": "🧠",
+        "ru": "помнить",
+        "uz": "eslab qolmoq",
+        "ex": "She remembers people's faces.",
+        "groupIndex": 0
+      },
+      {
+        "id": 11,
+        "en": "know",
+        "pos": "verb",
+        "emoji": "💡",
+        "ru": "знать",
+        "uz": "bilmoq",
+        "ex": "Do you know any clever animals?",
+        "groupIndex": 0
+      },
+      {
+        "id": 12,
+        "en": "paint",
+        "pos": "verb",
+        "emoji": "🎨",
+        "ru": "рисовать красками",
+        "uz": "rasm chizmoq (bo‘yoqda)",
+        "ex": "She can't paint animals.",
+        "groupIndex": 0
+      },
+      {
+        "id": 13,
+        "en": "listen to music",
+        "pos": "phrase",
+        "emoji": "🎧",
+        "ru": "слушать музыку",
+        "uz": "musiqa tinglamoq",
+        "ex": "I always listen to music in the car.",
+        "groupIndex": 1
+      },
+      {
+        "id": 14,
+        "en": "go to the cinema",
+        "pos": "phrase",
+        "emoji": "🎬",
+        "ru": "ходить в кино",
+        "uz": "kinoga bormoq",
+        "ex": "We go to the cinema every weekend.",
+        "groupIndex": 1
+      },
+      {
+        "id": 15,
+        "en": "go to the theatre",
+        "pos": "phrase",
+        "emoji": "🎭",
+        "ru": "ходить в театр",
+        "uz": "teatrga bormoq",
+        "ex": "I never go to the theatre.",
+        "groupIndex": 1
+      },
+      {
+        "id": 16,
+        "en": "go out with friends",
+        "pos": "phrase",
+        "emoji": "🥳",
+        "ru": "гулять с друзьями",
+        "uz": "do‘stlar bilan sayr qilmoq",
+        "ex": "At the weekend, I go out with friends.",
+        "groupIndex": 1
+      },
+      {
+        "id": 17,
+        "en": "play sport",
+        "pos": "phrase",
+        "emoji": "⚽",
+        "ru": "заниматься спортом",
+        "uz": "sport bilan shug‘ullanmoq",
+        "ex": "I often play sport in the evenings.",
+        "groupIndex": 1
+      },
+      {
+        "id": 18,
+        "en": "watch sport",
+        "pos": "phrase",
+        "emoji": "🏟️",
+        "ru": "смотреть спорт",
+        "uz": "sport tomosha qilmoq",
+        "ex": "I watch sport on TV with my friends.",
+        "groupIndex": 1
+      },
+      {
+        "id": 19,
+        "en": "play video games",
+        "pos": "phrase",
+        "emoji": "🎮",
+        "ru": "играть в видеоигры",
+        "uz": "video o‘yin o‘ynamoq",
+        "ex": "My son plays video games all weekend!",
+        "groupIndex": 1
+      },
+      {
+        "id": 20,
+        "en": "take photos",
+        "pos": "phrase",
+        "emoji": "📸",
+        "ru": "фотографировать",
+        "uz": "suratga olmoq",
+        "ex": "What do you take photos of?",
+        "groupIndex": 1
+      },
+      {
+        "id": 21,
+        "en": "make things",
+        "pos": "phrase",
+        "emoji": "🧵",
+        "ru": "делать вещи своими руками",
+        "uz": "narsalar yasamoq",
+        "ex": "My sister often makes things to give as presents.",
+        "groupIndex": 1
+      },
+      {
+        "id": 22,
+        "en": "work in the garden",
+        "pos": "phrase",
+        "emoji": "🪴",
+        "ru": "работать в саду",
+        "uz": "bog‘da ishlamoq",
+        "ex": "My grandfather always works in the garden on sunny days.",
+        "groupIndex": 1
+      },
+      {
+        "id": 23,
+        "en": "shop online",
+        "pos": "phrase",
+        "emoji": "🛒",
+        "ru": "покупать в интернете",
+        "uz": "internetdan xarid qilmoq",
+        "ex": "I shop online for clothes because it's easy and cheap.",
+        "groupIndex": 1
+      },
+      {
+        "id": 24,
+        "en": "go on Facebook",
+        "pos": "phrase",
+        "emoji": "💻",
+        "ru": "заходить в Facebook",
+        "uz": "Facebookka kirmoq",
+        "ex": "I sometimes go on Facebook at work.",
+        "groupIndex": 1
+      },
+      {
+        "id": 25,
+        "en": "social media",
+        "pos": "noun",
+        "emoji": "📲",
+        "ru": "социальные сети",
+        "uz": "ijtimoiy tarmoqlar",
+        "ex": "I use social media to talk to my friends and family.",
+        "groupIndex": 1
+      },
+      {
+        "id": 26,
+        "en": "hobby",
+        "pos": "noun",
+        "emoji": "🧩",
+        "ru": "хобби, увлечение",
+        "uz": "xobbi, sevimli mashg‘ulot",
+        "ex": "My hobbies are football and rock music.",
+        "groupIndex": 1
+      },
+      {
+        "id": 27,
+        "en": "animal",
+        "pos": "noun",
+        "emoji": "🐾",
+        "ru": "животное",
+        "uz": "hayvon",
+        "ex": "She can't paint animals.",
+        "groupIndex": 2
+      },
+      {
+        "id": 28,
+        "en": "bird",
+        "pos": "noun",
+        "emoji": "🐦",
+        "ru": "птица",
+        "uz": "qush",
+        "ex": "Murphy's an amazing bird.",
+        "groupIndex": 2
+      },
+      {
+        "id": 29,
+        "en": "parrot",
+        "pos": "noun",
+        "emoji": "🦜",
+        "ru": "попугай",
+        "uz": "to‘tiqush",
+        "ex": "My neighbours have a parrot, Murphy.",
+        "groupIndex": 2
+      },
+      {
+        "id": 30,
+        "en": "dolphin",
+        "pos": "noun",
+        "emoji": "🐬",
+        "ru": "дельфин",
+        "uz": "delfin",
+        "ex": "Dolphins can understand about sixty words.",
+        "groupIndex": 2
+      },
+      {
+        "id": 31,
+        "en": "gorilla",
+        "pos": "noun",
+        "emoji": "🦍",
+        "ru": "горилла",
+        "uz": "gorilla",
+        "ex": "Koko is a gorilla.",
+        "groupIndex": 2
+      },
+      {
+        "id": 32,
+        "en": "goldfish",
+        "pos": "noun",
+        "emoji": "🐠",
+        "ru": "золотая рыбка",
+        "uz": "oltin baliq",
+        "ex": "Comet the goldfish can play football.",
+        "groupIndex": 2
+      },
+      {
+        "id": 33,
+        "en": "paintbrush",
+        "pos": "noun",
+        "emoji": "🖌️",
+        "ru": "кисть",
+        "uz": "mo‘yqalam",
+        "ex": "Koko can use a paintbrush.",
+        "groupIndex": 2
+      },
+      {
+        "id": 34,
+        "en": "picture",
+        "pos": "noun",
+        "emoji": "🖼️",
+        "ru": "картина, рисунок",
+        "uz": "rasm",
+        "ex": "Koko can paint a picture of a bird.",
+        "groupIndex": 2
+      },
+      {
+        "id": 35,
+        "en": "skill",
+        "pos": "noun",
+        "emoji": "🛠️",
+        "ru": "навык, умение",
+        "uz": "ko‘nikma",
+        "ex": "It's important to learn new skills.",
+        "groupIndex": 3
+      },
+      {
+        "id": 36,
+        "en": "computer skills",
+        "pos": "noun (plural)",
+        "emoji": "🖥️",
+        "ru": "компьютерные навыки",
+        "uz": "kompyuter ko‘nikmalari",
+        "ex": "It's very useful to have good computer skills.",
+        "groupIndex": 3
+      },
+      {
+        "id": 37,
+        "en": "foreign language",
+        "pos": "noun",
+        "emoji": "🗺️",
+        "ru": "иностранный язык",
+        "uz": "chet tili",
+        "ex": "I can speak three foreign languages.",
+        "groupIndex": 3
+      },
+      {
+        "id": 38,
+        "en": "ability",
+        "pos": "noun",
+        "emoji": "🌟",
+        "ru": "способность",
+        "uz": "qobiliyat",
+        "ex": "Koko has an unusual ability: she understands language.",
+        "groupIndex": 3
+      },
+      {
+        "id": 39,
+        "en": "advert",
+        "pos": "noun",
+        "emoji": "📰",
+        "ru": "объявление, реклама",
+        "uz": "e’lon, reklama",
+        "ex": "Look at this job advert – it looks really interesting.",
+        "groupIndex": 3
+      },
+      {
+        "id": 40,
+        "en": "guide",
+        "pos": "noun",
+        "emoji": "🧭",
+        "ru": "гид",
+        "uz": "gid, yo‘lboshlovchi",
+        "ex": "My mother is a tour guide in Cambridge.",
+        "groupIndex": 3
+      },
+      {
+        "id": 41,
+        "en": "tourist",
+        "pos": "noun",
+        "emoji": "🧳",
+        "ru": "турист",
+        "uz": "sayyoh",
+        "ex": "A lot of tourists visit Lewisburg.",
+        "groupIndex": 3
+      },
+      {
+        "id": 42,
+        "en": "translator",
+        "pos": "noun",
+        "emoji": "🈯",
+        "ru": "переводчик",
+        "uz": "tarjimon",
+        "ex": "My wife Jane is a translator.",
+        "groupIndex": 3
+      },
+      {
+        "id": 43,
+        "en": "volunteer",
+        "pos": "noun",
+        "emoji": "🙋‍♀️",
+        "ru": "волонтёр",
+        "uz": "ko‘ngilli",
+        "ex": "I'm a volunteer on a research project.",
+        "groupIndex": 3
+      },
+      {
+        "id": 44,
+        "en": "swimmer",
+        "pos": "noun",
+        "emoji": "🏊‍♂️",
+        "ru": "пловец",
+        "uz": "suzuvchi",
+        "ex": "Is Jack a good swimmer?",
+        "groupIndex": 3
+      },
+      {
+        "id": 45,
+        "en": "typist",
+        "pos": "noun",
+        "emoji": "👩‍💻",
+        "ru": "машинистка, наборщик",
+        "uz": "matn teruvchi",
+        "ex": "I am a bad typist.",
+        "groupIndex": 3
+      },
+      {
+        "id": 46,
+        "en": "bored",
+        "pos": "adjective",
+        "emoji": "🥱",
+        "ru": "скучающий",
+        "uz": "zerikkan",
+        "ex": "I'm always bored at the weekend.",
+        "groupIndex": 4
+      },
+      {
+        "id": 47,
+        "en": "boring",
+        "pos": "adjective",
+        "emoji": "😴",
+        "ru": "скучный",
+        "uz": "zerikarli",
+        "ex": "I don't like watching football – it's really boring.",
+        "groupIndex": 4
+      },
+      {
+        "id": 48,
+        "en": "interested in",
+        "pos": "adjective",
+        "emoji": "🧐",
+        "ru": "интересующийся",
+        "uz": "qiziqqan",
+        "ex": "She is very interested in Koko.",
+        "groupIndex": 4
+      },
+      {
+        "id": 49,
+        "en": "enthusiastic",
+        "pos": "adjective",
+        "emoji": "🙌",
+        "ru": "полный энтузиазма",
+        "uz": "g‘ayratli",
+        "ex": "We want enthusiastic English teachers.",
+        "groupIndex": 4
+      },
+      {
+        "id": 50,
+        "en": "thirsty",
+        "pos": "adjective",
+        "emoji": "🥤",
+        "ru": "испытывающий жажду",
+        "uz": "chanqagan",
+        "ex": "I'm really thirsty.",
+        "groupIndex": 4
+      },
+      {
+        "id": 51,
+        "en": "lost",
+        "pos": "adjective",
+        "emoji": "❓",
+        "ru": "потерявшийся",
+        "uz": "adashgan",
+        "ex": "I'm lost. Can you tell me the way to the station?",
+        "groupIndex": 4
+      },
+      {
+        "id": 52,
+        "en": "hate",
+        "pos": "verb",
+        "emoji": "😠",
+        "ru": "ненавидеть",
+        "uz": "yomon ko‘rmoq",
+        "ex": "I hate playing tennis.",
+        "groupIndex": 4
+      },
+      {
+        "id": 53,
+        "en": "fast",
+        "pos": "adverb",
+        "emoji": "⚡",
+        "ru": "быстро",
+        "uz": "tez",
+        "ex": "She can type fast.",
+        "groupIndex": 4
+      },
+      {
+        "id": 54,
+        "en": "slowly",
+        "pos": "adverb",
+        "emoji": "🐢",
+        "ru": "медленно",
+        "uz": "sekin",
+        "ex": "Can you speak slowly?",
+        "groupIndex": 4
+      },
+      {
+        "id": 55,
+        "en": "well",
+        "pos": "adverb",
+        "emoji": "✅",
+        "ru": "хорошо",
+        "uz": "yaxshi",
+        "ex": "They can't use a computer well.",
+        "groupIndex": 4
+      },
+      {
+        "id": 56,
+        "en": "badly",
+        "pos": "adverb",
+        "emoji": "❌",
+        "ru": "плохо",
+        "uz": "yomon",
+        "ex": "I like playing the guitar, but I play badly.",
+        "groupIndex": 4
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Our past",
+    "groups": [
+      "People & jobs",
+      "Life & the past",
+      "Ordinal numbers",
+      "Months"
+    ],
+    "words": [
+      {
+        "id": 1,
+        "en": "actress",
+        "pos": "noun",
+        "emoji": "👩‍🎤",
+        "ru": "актриса",
+        "uz": "aktrisa",
+        "ex": "Ingrid Bergman was an actress from Sweden.",
+        "groupIndex": 0
+      },
+      {
+        "id": 2,
+        "en": "astronaut",
+        "pos": "noun",
+        "emoji": "👨‍🚀",
+        "ru": "космонавт",
+        "uz": "kosmonavt",
+        "ex": "His dream was to be an astronaut.",
+        "groupIndex": 0
+      },
+      {
+        "id": 3,
+        "en": "boss",
+        "pos": "noun",
+        "emoji": "👔",
+        "ru": "начальник",
+        "uz": "boshliq, rahbar",
+        "ex": "Bill Gates was the boss of Microsoft.",
+        "groupIndex": 0
+      },
+      {
+        "id": 4,
+        "en": "carpenter",
+        "pos": "noun",
+        "emoji": "🪚",
+        "ru": "плотник",
+        "uz": "duradgor",
+        "ex": "Wnęk was a carpenter and had no school education.",
+        "groupIndex": 0
+      },
+      {
+        "id": 5,
+        "en": "leader",
+        "pos": "noun",
+        "emoji": "🧑‍✈️",
+        "ru": "лидер, руководитель",
+        "uz": "yetakchi",
+        "ex": "He was a civil rights leader from the USA.",
+        "groupIndex": 0
+      },
+      {
+        "id": 6,
+        "en": "scientist",
+        "pos": "noun",
+        "emoji": "🔬",
+        "ru": "учёный",
+        "uz": "olim",
+        "ex": "Marie Skłodowska-Curie was a scientist from Poland.",
+        "groupIndex": 0
+      },
+      {
+        "id": 7,
+        "en": "storyteller",
+        "pos": "noun",
+        "emoji": "📚",
+        "ru": "сказочник, рассказчик",
+        "uz": "ertakchi, hikoyanavis",
+        "ex": "Hans Christian Andersen was a famous storyteller.",
+        "groupIndex": 0
+      },
+      {
+        "id": 8,
+        "en": "characters",
+        "pos": "noun (plural)",
+        "emoji": "🎭",
+        "ru": "персонажи",
+        "uz": "qahramonlar, personajlar",
+        "ex": "The characters were real children.",
+        "groupIndex": 0
+      },
+      {
+        "id": 9,
+        "en": "tale",
+        "pos": "noun",
+        "emoji": "🧚",
+        "ru": "сказка",
+        "uz": "ertak",
+        "ex": "He wrote tales for children.",
+        "groupIndex": 0
+      },
+      {
+        "id": 10,
+        "en": "accident",
+        "pos": "noun",
+        "emoji": "💥",
+        "ru": "несчастный случай, авария",
+        "uz": "baxtsiz hodisa",
+        "ex": "He died in a flying accident in 1869.",
+        "groupIndex": 1
+      },
+      {
+        "id": 11,
+        "en": "adventure",
+        "pos": "noun",
+        "emoji": "🗺️",
+        "ru": "приключение",
+        "uz": "sarguzasht",
+        "ex": "They both loved adventure.",
+        "groupIndex": 1
+      },
+      {
+        "id": 12,
+        "en": "article",
+        "pos": "noun",
+        "emoji": "📰",
+        "ru": "статья",
+        "uz": "maqola",
+        "ex": "This is an interesting article about people from history.",
+        "groupIndex": 1
+      },
+      {
+        "id": 13,
+        "en": "birthday",
+        "pos": "noun",
+        "emoji": "🎂",
+        "ru": "день рождения",
+        "uz": "tug‘ilgan kun",
+        "ex": "When is your birthday?",
+        "groupIndex": 1
+      },
+      {
+        "id": 14,
+        "en": "century",
+        "pos": "noun",
+        "emoji": "💯",
+        "ru": "век, столетие",
+        "uz": "asr",
+        "ex": "The Brothers Grimm lived in the 19th century.",
+        "groupIndex": 1
+      },
+      {
+        "id": 15,
+        "en": "dream",
+        "pos": "noun",
+        "emoji": "💭",
+        "ru": "мечта",
+        "uz": "orzu",
+        "ex": "Her dream was to be married and have a family.",
+        "groupIndex": 1
+      },
+      {
+        "id": 16,
+        "en": "glider",
+        "pos": "noun",
+        "emoji": "🪂",
+        "ru": "планер",
+        "uz": "planer",
+        "ex": "He wanted to make the world's first glider.",
+        "groupIndex": 1
+      },
+      {
+        "id": 17,
+        "en": "horse",
+        "pos": "noun",
+        "emoji": "🐎",
+        "ru": "лошадь",
+        "uz": "ot",
+        "ex": "She travelled around California on horses.",
+        "groupIndex": 1
+      },
+      {
+        "id": 18,
+        "en": "party",
+        "pos": "noun",
+        "emoji": "🎉",
+        "ru": "вечеринка",
+        "uz": "bazm, ziyofat",
+        "ex": "I can come to your party.",
+        "groupIndex": 1
+      },
+      {
+        "id": 19,
+        "en": "was / were born",
+        "pos": "phrase",
+        "emoji": "👶",
+        "ru": "родился / родились",
+        "uz": "tug‘ilgan",
+        "ex": "They were born in Hanau, Germany.",
+        "groupIndex": 1
+      },
+      {
+        "id": 20,
+        "en": "grow up",
+        "pos": "phrasal verb",
+        "emoji": "🌱",
+        "ru": "расти, взрослеть",
+        "uz": "o‘sib-ulg‘aymoq",
+        "ex": "We watch him as he grows up.",
+        "groupIndex": 1
+      },
+      {
+        "id": 21,
+        "en": "collect",
+        "pos": "verb",
+        "emoji": "🧺",
+        "ru": "собирать",
+        "uz": "yig‘moq",
+        "ex": "They were interested in tales and started to collect them.",
+        "groupIndex": 1
+      },
+      {
+        "id": 22,
+        "en": "die",
+        "pos": "verb",
+        "emoji": "🕯️",
+        "ru": "умереть",
+        "uz": "vafot etmoq",
+        "ex": "After their father died, life was very difficult.",
+        "groupIndex": 1
+      },
+      {
+        "id": 23,
+        "en": "return",
+        "pos": "verb",
+        "emoji": "↩️",
+        "ru": "возвращаться",
+        "uz": "qaytmoq",
+        "ex": "When she returned to the USA, she talked about her travels.",
+        "groupIndex": 1
+      },
+      {
+        "id": 24,
+        "en": "real",
+        "pos": "adjective",
+        "emoji": "✔️",
+        "ru": "настоящий, реальный",
+        "uz": "haqiqiy",
+        "ex": "The characters were real children.",
+        "groupIndex": 1
+      },
+      {
+        "id": 25,
+        "en": "yesterday",
+        "pos": "adverb",
+        "emoji": "⏪",
+        "ru": "вчера",
+        "uz": "kecha",
+        "ex": "I listened to her for two hours yesterday.",
+        "groupIndex": 1
+      },
+      {
+        "id": 26,
+        "en": "last year",
+        "pos": "phrase",
+        "emoji": "📆",
+        "ru": "в прошлом году",
+        "uz": "o‘tgan yili",
+        "ex": "We were on holiday in South Africa last year.",
+        "groupIndex": 1
+      },
+      {
+        "id": 27,
+        "en": "first",
+        "pos": "ordinal",
+        "emoji": "🥇",
+        "ru": "первый",
+        "uz": "birinchi",
+        "ex": "He wanted to make the world's first glider.",
+        "groupIndex": 2
+      },
+      {
+        "id": 28,
+        "en": "second",
+        "pos": "ordinal",
+        "emoji": "🥈",
+        "ru": "второй",
+        "uz": "ikkinchi",
+        "ex": "My birthday is on the second of May.",
+        "groupIndex": 2
+      },
+      {
+        "id": 29,
+        "en": "third",
+        "pos": "ordinal",
+        "emoji": "🥉",
+        "ru": "третий",
+        "uz": "uchinchi",
+        "ex": "She was the third child in the family.",
+        "groupIndex": 2
+      },
+      {
+        "id": 30,
+        "en": "fourth",
+        "pos": "ordinal",
+        "emoji": "4th",
+        "ru": "четвёртый",
+        "uz": "to‘rtinchi",
+        "ex": "It's my fourth time in London.",
+        "groupIndex": 2
+      },
+      {
+        "id": 31,
+        "en": "fifth",
+        "pos": "ordinal",
+        "emoji": "5th",
+        "ru": "пятый",
+        "uz": "beshinchi",
+        "ex": "Today is the fifth of March.",
+        "groupIndex": 2
+      },
+      {
+        "id": 32,
+        "en": "eighth",
+        "pos": "ordinal",
+        "emoji": "8th",
+        "ru": "восьмой",
+        "uz": "sakkizinchi",
+        "ex": "My office is on the eighth floor.",
+        "groupIndex": 2
+      },
+      {
+        "id": 33,
+        "en": "ninth",
+        "pos": "ordinal",
+        "emoji": "9th",
+        "ru": "девятый",
+        "uz": "to‘qqizinchi",
+        "ex": "Her birthday is on the ninth of July.",
+        "groupIndex": 2
+      },
+      {
+        "id": 34,
+        "en": "twelfth",
+        "pos": "ordinal",
+        "emoji": "12th",
+        "ru": "двенадцатый",
+        "uz": "o‘n ikkinchi",
+        "ex": "December is the twelfth month.",
+        "groupIndex": 2
+      },
+      {
+        "id": 35,
+        "en": "twentieth",
+        "pos": "ordinal",
+        "emoji": "20th",
+        "ru": "двадцатый",
+        "uz": "yigirmanchi",
+        "ex": "He lived in the twentieth century.",
+        "groupIndex": 2
+      },
+      {
+        "id": 36,
+        "en": "thirty-first",
+        "pos": "ordinal",
+        "emoji": "31st",
+        "ru": "тридцать первый",
+        "uz": "o‘ttiz birinchi",
+        "ex": "The party is on the thirty-first of December.",
+        "groupIndex": 2
+      },
+      {
+        "id": 37,
+        "en": "January",
+        "pos": "noun",
+        "emoji": "❄️",
+        "ru": "январь",
+        "uz": "yanvar",
+        "ex": "My birthday is in January.",
+        "groupIndex": 3
+      },
+      {
+        "id": 38,
+        "en": "February",
+        "pos": "noun",
+        "emoji": "💝",
+        "ru": "февраль",
+        "uz": "fevral",
+        "ex": "February is a short month.",
+        "groupIndex": 3
+      },
+      {
+        "id": 39,
+        "en": "March",
+        "pos": "noun",
+        "emoji": "🌷",
+        "ru": "март",
+        "uz": "mart",
+        "ex": "Navruz is in March.",
+        "groupIndex": 3
+      },
+      {
+        "id": 40,
+        "en": "April",
+        "pos": "noun",
+        "emoji": "🌧️",
+        "ru": "апрель",
+        "uz": "aprel",
+        "ex": "It often rains in April.",
+        "groupIndex": 3
+      },
+      {
+        "id": 41,
+        "en": "May",
+        "pos": "noun",
+        "emoji": "🌼",
+        "ru": "май",
+        "uz": "may",
+        "ex": "We have exams in May.",
+        "groupIndex": 3
+      },
+      {
+        "id": 42,
+        "en": "June",
+        "pos": "noun",
+        "emoji": "☀️",
+        "ru": "июнь",
+        "uz": "iyun",
+        "ex": "School finishes in June.",
+        "groupIndex": 3
+      },
+      {
+        "id": 43,
+        "en": "July",
+        "pos": "noun",
+        "emoji": "🏖️",
+        "ru": "июль",
+        "uz": "iyul",
+        "ex": "We go to the beach in July.",
+        "groupIndex": 3
+      },
+      {
+        "id": 44,
+        "en": "August",
+        "pos": "noun",
+        "emoji": "🍉",
+        "ru": "август",
+        "uz": "avgust",
+        "ex": "It's very hot in August.",
+        "groupIndex": 3
+      },
+      {
+        "id": 45,
+        "en": "September",
+        "pos": "noun",
+        "emoji": "🎒",
+        "ru": "сентябрь",
+        "uz": "sentyabr",
+        "ex": "School starts in September.",
+        "groupIndex": 3
+      },
+      {
+        "id": 46,
+        "en": "October",
+        "pos": "noun",
+        "emoji": "🍂",
+        "ru": "октябрь",
+        "uz": "oktyabr",
+        "ex": "The leaves are brown in October.",
+        "groupIndex": 3
+      },
+      {
+        "id": 47,
+        "en": "November",
+        "pos": "noun",
+        "emoji": "🌫️",
+        "ru": "ноябрь",
+        "uz": "noyabr",
+        "ex": "It's cold in November.",
+        "groupIndex": 3
+      },
+      {
+        "id": 48,
+        "en": "December",
+        "pos": "noun",
+        "emoji": "🎄",
+        "ru": "декабрь",
+        "uz": "dekabr",
+        "ex": "The party is on the thirty-first of December.",
+        "groupIndex": 3
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Unusual stories",
+    "groups": [
+      "Weather & seasons",
+      "Irregular verbs",
+      "Restaurants & money",
+      "Stories & events"
+    ],
+    "words": [
+      {
+        "id": 1,
+        "en": "weather",
+        "pos": "noun",
+        "emoji": "🌦️",
+        "ru": "погода",
+        "uz": "ob-havo",
+        "ex": "What's the weather like with you?",
+        "groupIndex": 0
+      },
+      {
+        "id": 2,
+        "en": "sunny",
+        "pos": "adjective",
+        "emoji": "☀️",
+        "ru": "солнечный",
+        "uz": "quyoshli",
+        "ex": "It was sunny in London so we went to the park.",
+        "groupIndex": 0
+      },
+      {
+        "id": 3,
+        "en": "cloudy",
+        "pos": "adjective",
+        "emoji": "☁️",
+        "ru": "облачный",
+        "uz": "bulutli",
+        "ex": "In winter it is cloudy and often rainy.",
+        "groupIndex": 0
+      },
+      {
+        "id": 4,
+        "en": "rainy",
+        "pos": "adjective",
+        "emoji": "🌧️",
+        "ru": "дождливый",
+        "uz": "yomg‘irli",
+        "ex": "It was cold and rainy so we went to the cinema.",
+        "groupIndex": 0
+      },
+      {
+        "id": 5,
+        "en": "snowy",
+        "pos": "adjective",
+        "emoji": "🌨️",
+        "ru": "снежный",
+        "uz": "qorli",
+        "ex": "It's very cold and it's often snowy, too.",
+        "groupIndex": 0
+      },
+      {
+        "id": 6,
+        "en": "stormy",
+        "pos": "adjective",
+        "emoji": "⛈️",
+        "ru": "штормовой, грозовой",
+        "uz": "bo‘ronli",
+        "ex": "It was stormy in Tokyo yesterday, so we didn't go out.",
+        "groupIndex": 0
+      },
+      {
+        "id": 7,
+        "en": "warm",
+        "pos": "adjective",
+        "emoji": "🌤️",
+        "ru": "тёплый",
+        "uz": "iliq",
+        "ex": "The sea is not very warm in May.",
+        "groupIndex": 0
+      },
+      {
+        "id": 8,
+        "en": "hot",
+        "pos": "adjective",
+        "emoji": "🥵",
+        "ru": "жаркий",
+        "uz": "issiq",
+        "ex": "It's very hot here in the summer.",
+        "groupIndex": 0
+      },
+      {
+        "id": 9,
+        "en": "cold",
+        "pos": "adjective",
+        "emoji": "🥶",
+        "ru": "холодный",
+        "uz": "sovuq",
+        "ex": "Was it cold in New York today?",
+        "groupIndex": 0
+      },
+      {
+        "id": 10,
+        "en": "temperature",
+        "pos": "noun",
+        "emoji": "🌡️",
+        "ru": "температура",
+        "uz": "harorat",
+        "ex": "In summer the temperature is 20–24°C.",
+        "groupIndex": 0
+      },
+      {
+        "id": 11,
+        "en": "spring",
+        "pos": "noun",
+        "emoji": "🌸",
+        "ru": "весна",
+        "uz": "bahor",
+        "ex": "In spring it is around 18°C, but it is still rainy.",
+        "groupIndex": 0
+      },
+      {
+        "id": 12,
+        "en": "summer",
+        "pos": "noun",
+        "emoji": "🏖️",
+        "ru": "лето",
+        "uz": "yoz",
+        "ex": "It's very hot here in the summer.",
+        "groupIndex": 0
+      },
+      {
+        "id": 13,
+        "en": "autumn",
+        "pos": "noun",
+        "emoji": "🍂",
+        "ru": "осень",
+        "uz": "kuz",
+        "ex": "In autumn it isn't hot, but it is warm.",
+        "groupIndex": 0
+      },
+      {
+        "id": 14,
+        "en": "winter",
+        "pos": "noun",
+        "emoji": "⛄",
+        "ru": "зима",
+        "uz": "qish",
+        "ex": "What's the weather like in winter in New York?",
+        "groupIndex": 0
+      },
+      {
+        "id": 15,
+        "en": "come",
+        "pos": "verb (past: came)",
+        "emoji": "🚶‍♀️",
+        "ru": "приходить",
+        "uz": "kelmoq",
+        "ex": "Deborah often came to England to visit Clive.",
+        "groupIndex": 1
+      },
+      {
+        "id": 16,
+        "en": "see",
+        "pos": "verb (past: saw)",
+        "emoji": "👀",
+        "ru": "видеть",
+        "uz": "ko‘rmoq",
+        "ex": "We saw a lot of different things at the festival.",
+        "groupIndex": 1
+      },
+      {
+        "id": 17,
+        "en": "meet",
+        "pos": "verb (past: met)",
+        "emoji": "🤝",
+        "ru": "встречать, знакомиться",
+        "uz": "uchrashmoq, tanishmoq",
+        "ex": "I met my husband when I was five years old!",
+        "groupIndex": 1
+      },
+      {
+        "id": 18,
+        "en": "forget",
+        "pos": "verb (past: forgot)",
+        "emoji": "🤦",
+        "ru": "забывать",
+        "uz": "unutmoq",
+        "ex": "I forgot the time of my meeting.",
+        "groupIndex": 1
+      },
+      {
+        "id": 19,
+        "en": "lose",
+        "pos": "verb (past: lost)",
+        "emoji": "🔍",
+        "ru": "терять",
+        "uz": "yo‘qotmoq",
+        "ex": "He got very ill and lost his memory.",
+        "groupIndex": 1
+      },
+      {
+        "id": 20,
+        "en": "sell",
+        "pos": "verb (past: sold)",
+        "emoji": "🏷️",
+        "ru": "продавать",
+        "uz": "sotmoq",
+        "ex": "Deborah sold their flat in London.",
+        "groupIndex": 1
+      },
+      {
+        "id": 21,
+        "en": "sleep",
+        "pos": "verb (past: slept)",
+        "emoji": "😴",
+        "ru": "спать",
+        "uz": "uxlamoq",
+        "ex": "I slept badly, so I got up very late.",
+        "groupIndex": 1
+      },
+      {
+        "id": 22,
+        "en": "fall",
+        "pos": "verb (past: fell)",
+        "emoji": "⬇️",
+        "ru": "падать",
+        "uz": "yiqilmoq, tushmoq",
+        "ex": "The fridge fell on me.",
+        "groupIndex": 1
+      },
+      {
+        "id": 23,
+        "en": "fall in love",
+        "pos": "phrase (past: fell)",
+        "emoji": "😍",
+        "ru": "влюбиться",
+        "uz": "sevib qolmoq",
+        "ex": "They fell in love and married in 1984.",
+        "groupIndex": 1
+      },
+      {
+        "id": 24,
+        "en": "get ill",
+        "pos": "phrase (past: got)",
+        "emoji": "🤒",
+        "ru": "заболеть",
+        "uz": "kasal bo‘lib qolmoq",
+        "ex": "He got ill in Tangiers.",
+        "groupIndex": 1
+      },
+      {
+        "id": 25,
+        "en": "have a good time",
+        "pos": "phrase (past: had)",
+        "emoji": "🥳",
+        "ru": "хорошо провести время",
+        "uz": "yaxshi vaqt o‘tkazmoq",
+        "ex": "Did you have a good time?",
+        "groupIndex": 1
+      },
+      {
+        "id": 26,
+        "en": "throw away",
+        "pos": "phrasal verb (past: threw)",
+        "emoji": "🗑️",
+        "ru": "выбрасывать",
+        "uz": "uloqtirib tashlamoq",
+        "ex": "The waiter threw away the bill.",
+        "groupIndex": 1
+      },
+      {
+        "id": 27,
+        "en": "miss the train",
+        "pos": "phrase",
+        "emoji": "🚆",
+        "ru": "опоздать на поезд",
+        "uz": "poyezddan qolmoq",
+        "ex": "I was late for work because I missed the train.",
+        "groupIndex": 1
+      },
+      {
+        "id": 28,
+        "en": "happen",
+        "pos": "verb",
+        "emoji": "❗",
+        "ru": "случаться",
+        "uz": "sodir bo‘lmoq",
+        "ex": "When did it happen?",
+        "groupIndex": 1
+      },
+      {
+        "id": 29,
+        "en": "realize",
+        "pos": "verb",
+        "emoji": "💡",
+        "ru": "осознавать, понимать",
+        "uz": "anglamoq",
+        "ex": "He realized his mistake later.",
+        "groupIndex": 1
+      },
+      {
+        "id": 30,
+        "en": "bill",
+        "pos": "noun",
+        "emoji": "💵",
+        "ru": "счёт",
+        "uz": "hisob (to‘lov)",
+        "ex": "A customer left a $3,000 tip on an $88 bill.",
+        "groupIndex": 2
+      },
+      {
+        "id": 31,
+        "en": "tip",
+        "pos": "noun",
+        "emoji": "💰",
+        "ru": "чаевые",
+        "uz": "choychaqa",
+        "ex": "What is a normal tip in America?",
+        "groupIndex": 2
+      },
+      {
+        "id": 32,
+        "en": "receipt",
+        "pos": "noun",
+        "emoji": "🧾",
+        "ru": "чек, квитанция",
+        "uz": "chek",
+        "ex": "Mr Kinney wants to find the credit card receipt.",
+        "groupIndex": 2
+      },
+      {
+        "id": 33,
+        "en": "waitress",
+        "pos": "noun",
+        "emoji": "💁‍♀️",
+        "ru": "официантка",
+        "uz": "ofitsiant (ayol)",
+        "ex": "Customers always leave a tip for the waiter or waitress.",
+        "groupIndex": 2
+      },
+      {
+        "id": 34,
+        "en": "service",
+        "pos": "noun",
+        "emoji": "🛎️",
+        "ru": "обслуживание",
+        "uz": "xizmat",
+        "ex": "A waiter got a $6,000 tip for his service.",
+        "groupIndex": 2
+      },
+      {
+        "id": 35,
+        "en": "meat",
+        "pos": "noun",
+        "emoji": "🥩",
+        "ru": "мясо",
+        "uz": "go‘sht",
+        "ex": "We need some meat for the barbecue.",
+        "groupIndex": 2
+      },
+      {
+        "id": 36,
+        "en": "knife",
+        "pos": "noun",
+        "emoji": "🔪",
+        "ru": "нож",
+        "uz": "pichoq",
+        "ex": "He saw a boy with a knife.",
+        "groupIndex": 2
+      },
+      {
+        "id": 37,
+        "en": "millionaire",
+        "pos": "noun",
+        "emoji": "🤑",
+        "ru": "миллионер",
+        "uz": "millioner",
+        "ex": "They are internet millionaires from California.",
+        "groupIndex": 2
+      },
+      {
+        "id": 38,
+        "en": "huge",
+        "pos": "adjective",
+        "emoji": "🐋",
+        "ru": "огромный",
+        "uz": "ulkan",
+        "ex": "A waiter got a huge tip.",
+        "groupIndex": 2
+      },
+      {
+        "id": 39,
+        "en": "cost",
+        "pos": "noun",
+        "emoji": "💲",
+        "ru": "стоимость",
+        "uz": "narx",
+        "ex": "The tip is between 10 and 20% of the cost of the meal.",
+        "groupIndex": 2
+      },
+      {
+        "id": 40,
+        "en": "mistake",
+        "pos": "noun",
+        "emoji": "❌",
+        "ru": "ошибка",
+        "uz": "xato",
+        "ex": "The waiter thought it was a mistake.",
+        "groupIndex": 2
+      },
+      {
+        "id": 41,
+        "en": "story",
+        "pos": "noun",
+        "emoji": "📖",
+        "ru": "история, рассказ",
+        "uz": "hikoya",
+        "ex": "You wrote a story, but they said it wasn't good.",
+        "groupIndex": 3
+      },
+      {
+        "id": 42,
+        "en": "event",
+        "pos": "noun",
+        "emoji": "📅",
+        "ru": "событие",
+        "uz": "voqea",
+        "ex": "Lots of events happened in my life last year.",
+        "groupIndex": 3
+      },
+      {
+        "id": 43,
+        "en": "excuse",
+        "pos": "noun",
+        "emoji": "🙊",
+        "ru": "оправдание",
+        "uz": "bahona",
+        "ex": "What's your excuse for being late?",
+        "groupIndex": 3
+      },
+      {
+        "id": 44,
+        "en": "memory",
+        "pos": "noun",
+        "emoji": "🧠",
+        "ru": "память",
+        "uz": "xotira",
+        "ex": "Bob had an amazing memory.",
+        "groupIndex": 3
+      },
+      {
+        "id": 45,
+        "en": "headache",
+        "pos": "noun",
+        "emoji": "🤕",
+        "ru": "головная боль",
+        "uz": "bosh og‘rig‘i",
+        "ex": "She had a really bad headache and felt sick.",
+        "groupIndex": 3
+      },
+      {
+        "id": 46,
+        "en": "illness",
+        "pos": "noun",
+        "emoji": "🤧",
+        "ru": "болезнь",
+        "uz": "kasallik",
+        "ex": "After his illness, he couldn't remember anything.",
+        "groupIndex": 3
+      },
+      {
+        "id": 47,
+        "en": "horror film",
+        "pos": "noun",
+        "emoji": "👻",
+        "ru": "фильм ужасов",
+        "uz": "qo‘rqinchli film",
+        "ex": "I watched a horror film and couldn't sleep.",
+        "groupIndex": 3
+      },
+      {
+        "id": 48,
+        "en": "comedian",
+        "pos": "noun",
+        "emoji": "🤡",
+        "ru": "комик",
+        "uz": "komik, hazilkash",
+        "ex": "We saw a comedian but he wasn't very funny.",
+        "groupIndex": 3
+      },
+      {
+        "id": 49,
+        "en": "ending",
+        "pos": "noun",
+        "emoji": "🔚",
+        "ru": "концовка",
+        "uz": "yakun, oxiri",
+        "ex": "The film has a really sad ending.",
+        "groupIndex": 3
+      },
+      {
+        "id": 50,
+        "en": "atmosphere",
+        "pos": "noun",
+        "emoji": "✨",
+        "ru": "атмосфера",
+        "uz": "muhit",
+        "ex": "The atmosphere was great.",
+        "groupIndex": 3
+      },
+      {
+        "id": 51,
+        "en": "a day off",
+        "pos": "noun",
+        "emoji": "🛋️",
+        "ru": "выходной",
+        "uz": "dam olish kuni",
+        "ex": "I didn't go to work yesterday – it was my day off.",
+        "groupIndex": 3
+      },
+      {
+        "id": 52,
+        "en": "retirement",
+        "pos": "noun",
+        "emoji": "👴",
+        "ru": "пенсия (выход на пенсию)",
+        "uz": "nafaqa",
+        "ex": "He needs some money for his retirement.",
+        "groupIndex": 3
+      },
+      {
+        "id": 53,
+        "en": "difficult",
+        "pos": "adjective",
+        "emoji": "😓",
+        "ru": "трудный",
+        "uz": "qiyin",
+        "ex": "Life was very difficult for them.",
+        "groupIndex": 3
+      },
+      {
+        "id": 54,
+        "en": "terrible",
+        "pos": "adjective",
+        "emoji": "😱",
+        "ru": "ужасный",
+        "uz": "dahshatli",
+        "ex": "I had a terrible day yesterday.",
+        "groupIndex": 3
+      },
+      {
+        "id": 55,
+        "en": "ago",
+        "pos": "adverb",
+        "emoji": "⏮️",
+        "ru": "назад",
+        "uz": "oldin",
+        "ex": "The train left an hour ago.",
+        "groupIndex": 3
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "New places, new projects",
+    "groups": [
+      "Food & drink",
+      "In a café",
+      "Future plans",
+      "Future time words"
+    ],
+    "words": [
+      {
+        "id": 1,
+        "en": "coffee",
+        "pos": "noun",
+        "emoji": "☕",
+        "ru": "кофе",
+        "uz": "qahva",
+        "ex": "Coffee is very cheap in Cuba, and it's very good.",
+        "groupIndex": 0
+      },
+      {
+        "id": 2,
+        "en": "tea",
+        "pos": "noun",
+        "emoji": "🍵",
+        "ru": "чай",
+        "uz": "choy",
+        "ex": "A cup of tea and a piece of chocolate cake, please.",
+        "groupIndex": 0
+      },
+      {
+        "id": 3,
+        "en": "milk",
+        "pos": "noun",
+        "emoji": "🥛",
+        "ru": "молоко",
+        "uz": "sut",
+        "ex": "Would you like milk with your coffee?",
+        "groupIndex": 0
+      },
+      {
+        "id": 4,
+        "en": "water",
+        "pos": "noun",
+        "emoji": "💧",
+        "ru": "вода",
+        "uz": "suv",
+        "ex": "I'd like some water, please.",
+        "groupIndex": 0
+      },
+      {
+        "id": 5,
+        "en": "apple juice",
+        "pos": "noun",
+        "emoji": "🧃",
+        "ru": "яблочный сок",
+        "uz": "olma sharbati",
+        "ex": "Apple juice is my favourite kind of juice.",
+        "groupIndex": 0
+      },
+      {
+        "id": 6,
+        "en": "orange juice",
+        "pos": "noun",
+        "emoji": "🍊",
+        "ru": "апельсиновый сок",
+        "uz": "apelsin sharbati",
+        "ex": "Some people have orange juice for breakfast.",
+        "groupIndex": 0
+      },
+      {
+        "id": 7,
+        "en": "cake",
+        "pos": "noun",
+        "emoji": "🍰",
+        "ru": "торт, пирожное",
+        "uz": "tort",
+        "ex": "Try the popular Tres Leches cake.",
+        "groupIndex": 0
+      },
+      {
+        "id": 8,
+        "en": "cupcake",
+        "pos": "noun",
+        "emoji": "🧁",
+        "ru": "капкейк",
+        "uz": "kapkeyk",
+        "ex": "Try a colourful cupcake with your coffee.",
+        "groupIndex": 0
+      },
+      {
+        "id": 9,
+        "en": "biscuit",
+        "pos": "noun",
+        "emoji": "🍪",
+        "ru": "печенье",
+        "uz": "pechenye",
+        "ex": "Would you like a biscuit?",
+        "groupIndex": 0
+      },
+      {
+        "id": 10,
+        "en": "doughnut",
+        "pos": "noun",
+        "emoji": "🍩",
+        "ru": "пончик",
+        "uz": "donut",
+        "ex": "Would you like a doughnut or a biscuit?",
+        "groupIndex": 0
+      },
+      {
+        "id": 11,
+        "en": "croissant",
+        "pos": "noun",
+        "emoji": "🥐",
+        "ru": "круассан",
+        "uz": "kruassan",
+        "ex": "I sometimes have a chocolate croissant for breakfast.",
+        "groupIndex": 0
+      },
+      {
+        "id": 12,
+        "en": "sandwich",
+        "pos": "noun",
+        "emoji": "🥪",
+        "ru": "бутерброд, сэндвич",
+        "uz": "sendvich",
+        "ex": "A croque monsieur is a kind of sandwich.",
+        "groupIndex": 0
+      },
+      {
+        "id": 13,
+        "en": "burger",
+        "pos": "noun",
+        "emoji": "🍔",
+        "ru": "бургер",
+        "uz": "burger",
+        "ex": "A burger and chips, please.",
+        "groupIndex": 0
+      },
+      {
+        "id": 14,
+        "en": "hot dog",
+        "pos": "noun",
+        "emoji": "🌭",
+        "ru": "хот-дог",
+        "uz": "hot-dog",
+        "ex": "A large hot dog, please.",
+        "groupIndex": 0
+      },
+      {
+        "id": 15,
+        "en": "chips",
+        "pos": "noun (plural)",
+        "emoji": "🍟",
+        "ru": "картофель фри",
+        "uz": "kartoshka fri",
+        "ex": "Fish and chips is a traditional British dinner.",
+        "groupIndex": 0
+      },
+      {
+        "id": 16,
+        "en": "salad",
+        "pos": "noun",
+        "emoji": "🥗",
+        "ru": "салат",
+        "uz": "salat",
+        "ex": "A small salad, please.",
+        "groupIndex": 0
+      },
+      {
+        "id": 17,
+        "en": "rice",
+        "pos": "noun",
+        "emoji": "🍚",
+        "ru": "рис",
+        "uz": "guruch",
+        "ex": "Japanese food has got a lot of rice in it.",
+        "groupIndex": 0
+      },
+      {
+        "id": 18,
+        "en": "dessert",
+        "pos": "noun",
+        "emoji": "🍨",
+        "ru": "десерт",
+        "uz": "shirinlik (desert)",
+        "ex": "I'd like to have some dessert.",
+        "groupIndex": 0
+      },
+      {
+        "id": 19,
+        "en": "snack",
+        "pos": "noun",
+        "emoji": "🥨",
+        "ru": "перекус",
+        "uz": "yengil tamaddi",
+        "ex": "It's very popular with coffee as a snack.",
+        "groupIndex": 0
+      },
+      {
+        "id": 20,
+        "en": "menu",
+        "pos": "noun",
+        "emoji": "📜",
+        "ru": "меню",
+        "uz": "menyu",
+        "ex": "Would you like to see the menu?",
+        "groupIndex": 1
+      },
+      {
+        "id": 21,
+        "en": "order",
+        "pos": "verb",
+        "emoji": "🙋",
+        "ru": "заказывать",
+        "uz": "buyurtma bermoq",
+        "ex": "Would you like to order?",
+        "groupIndex": 1
+      },
+      {
+        "id": 22,
+        "en": "would like",
+        "pos": "phrase",
+        "emoji": "🤲",
+        "ru": "хотел(а) бы",
+        "uz": "...ni xohlardim",
+        "ex": "Would you like something to eat?",
+        "groupIndex": 1
+      },
+      {
+        "id": 23,
+        "en": "a cup of",
+        "pos": "phrase",
+        "emoji": "1☕",
+        "ru": "чашка (чего-то)",
+        "uz": "bir piyola",
+        "ex": "I'd like a cup of tea, please.",
+        "groupIndex": 1
+      },
+      {
+        "id": 24,
+        "en": "a kind of",
+        "pos": "phrase",
+        "emoji": "🔀",
+        "ru": "вид, разновидность",
+        "uz": "...ning bir turi",
+        "ex": "Sachertorte is a kind of chocolate cake.",
+        "groupIndex": 1
+      },
+      {
+        "id": 25,
+        "en": "sweet",
+        "pos": "adjective",
+        "emoji": "🍬",
+        "ru": "сладкий",
+        "uz": "shirin",
+        "ex": "I love sweet food, and I always order a dessert.",
+        "groupIndex": 1
+      },
+      {
+        "id": 26,
+        "en": "filling",
+        "pos": "noun",
+        "emoji": "🥟",
+        "ru": "начинка",
+        "uz": "ichi (to‘ldirma)",
+        "ex": "Moi-ji is a kind of rice cake with a sweet filling.",
+        "groupIndex": 1
+      },
+      {
+        "id": 27,
+        "en": "special",
+        "pos": "adjective",
+        "emoji": "🌟",
+        "ru": "особенный",
+        "uz": "maxsus, alohida",
+        "ex": "There are some very special cakes to try.",
+        "groupIndex": 1
+      },
+      {
+        "id": 28,
+        "en": "invitation",
+        "pos": "noun",
+        "emoji": "💌",
+        "ru": "приглашение",
+        "uz": "taklifnoma",
+        "ex": "Thank you very much for the invitation.",
+        "groupIndex": 1
+      },
+      {
+        "id": 29,
+        "en": "move abroad",
+        "pos": "phrase",
+        "emoji": "✈️",
+        "ru": "переехать за границу",
+        "uz": "chet elga ko‘chib ketmoq",
+        "ex": "We're going to move abroad.",
+        "groupIndex": 2
+      },
+      {
+        "id": 30,
+        "en": "buy a house",
+        "pos": "phrase",
+        "emoji": "🏡",
+        "ru": "купить дом",
+        "uz": "uy sotib olmoq",
+        "ex": "I'm probably not going to buy a house.",
+        "groupIndex": 2
+      },
+      {
+        "id": 31,
+        "en": "change jobs",
+        "pos": "phrase",
+        "emoji": "🔄",
+        "ru": "сменить работу",
+        "uz": "ish joyini o‘zgartirmoq",
+        "ex": "Are you going to change jobs next year?",
+        "groupIndex": 2
+      },
+      {
+        "id": 32,
+        "en": "learn a new language",
+        "pos": "phrase",
+        "emoji": "🗣️",
+        "ru": "выучить новый язык",
+        "uz": "yangi til o‘rganmoq",
+        "ex": "I'm going to learn a new language next year.",
+        "groupIndex": 2
+      },
+      {
+        "id": 33,
+        "en": "have a baby",
+        "pos": "phrase",
+        "emoji": "🍼",
+        "ru": "родить ребёнка",
+        "uz": "farzand ko‘rmoq",
+        "ex": "Is she going to have a baby?",
+        "groupIndex": 2
+      },
+      {
+        "id": 34,
+        "en": "finish school",
+        "pos": "phrase",
+        "emoji": "🎓",
+        "ru": "окончить школу",
+        "uz": "maktabni bitirmoq",
+        "ex": "When did you finish school?",
+        "groupIndex": 2
+      },
+      {
+        "id": 35,
+        "en": "join",
+        "pos": "verb",
+        "emoji": "➕",
+        "ru": "присоединиться",
+        "uz": "qo‘shilmoq",
+        "ex": "My friend and I are going to join a group there.",
+        "groupIndex": 2
+      },
+      {
+        "id": 36,
+        "en": "tour",
+        "pos": "noun",
+        "emoji": "🚌",
+        "ru": "тур, экскурсия",
+        "uz": "sayohat, ekskursiya",
+        "ex": "I'm going to do a tour of London next week.",
+        "groupIndex": 2
+      },
+      {
+        "id": 37,
+        "en": "flight",
+        "pos": "noun",
+        "emoji": "🛫",
+        "ru": "рейс, полёт",
+        "uz": "reys, parvoz",
+        "ex": "My flight to Vienna is at 12.15.",
+        "groupIndex": 2
+      },
+      {
+        "id": 38,
+        "en": "island",
+        "pos": "noun",
+        "emoji": "🏝️",
+        "ru": "остров",
+        "uz": "orol",
+        "ex": "We're going to live in a small house on another island.",
+        "groupIndex": 2
+      },
+      {
+        "id": 39,
+        "en": "environment",
+        "pos": "noun",
+        "emoji": "🌿",
+        "ru": "окружающая среда",
+        "uz": "atrof-muhit",
+        "ex": "We're going to study the environment in Alaska.",
+        "groupIndex": 2
+      },
+      {
+        "id": 40,
+        "en": "organization",
+        "pos": "noun",
+        "emoji": "🏢",
+        "ru": "организация",
+        "uz": "tashkilot",
+        "ex": "I'm going to help an international organization for dogs.",
+        "groupIndex": 2
+      },
+      {
+        "id": 41,
+        "en": "international",
+        "pos": "adjective",
+        "emoji": "🌐",
+        "ru": "международный",
+        "uz": "xalqaro",
+        "ex": "Every year there is an international Coffee Expo there.",
+        "groupIndex": 2
+      },
+      {
+        "id": 42,
+        "en": "chance",
+        "pos": "noun",
+        "emoji": "🎯",
+        "ru": "шанс, возможность",
+        "uz": "imkoniyat",
+        "ex": "Next year, she has a chance to go to Europe.",
+        "groupIndex": 2
+      },
+      {
+        "id": 43,
+        "en": "today",
+        "pos": "adverb",
+        "emoji": "📍",
+        "ru": "сегодня",
+        "uz": "bugun",
+        "ex": "You aren't going to buy a new skirt today.",
+        "groupIndex": 3
+      },
+      {
+        "id": 44,
+        "en": "tomorrow",
+        "pos": "adverb",
+        "emoji": "➡️",
+        "ru": "завтра",
+        "uz": "ertaga",
+        "ex": "Rafael is going to clean the kitchen tomorrow.",
+        "groupIndex": 3
+      },
+      {
+        "id": 45,
+        "en": "the day after tomorrow",
+        "pos": "adverb",
+        "emoji": "⏩",
+        "ru": "послезавтра",
+        "uz": "indinga",
+        "ex": "The day after tomorrow my parents are going to visit me.",
+        "groupIndex": 3
+      },
+      {
+        "id": 46,
+        "en": "this evening",
+        "pos": "adverb",
+        "emoji": "🌆",
+        "ru": "сегодня вечером",
+        "uz": "bugun kechqurun",
+        "ex": "I'm not going to have pizza for dinner this evening.",
+        "groupIndex": 3
+      },
+      {
+        "id": 47,
+        "en": "next month",
+        "pos": "phrase",
+        "emoji": "🗓️",
+        "ru": "в следующем месяце",
+        "uz": "keyingi oy",
+        "ex": "I'm going to be a volunteer in Bolivia next month.",
+        "groupIndex": 3
+      },
+      {
+        "id": 48,
+        "en": "in three days",
+        "pos": "adverb",
+        "emoji": "3️⃣",
+        "ru": "через три дня",
+        "uz": "uch kundan keyin",
+        "ex": "She's going to visit her friends in Spain in three days.",
+        "groupIndex": 3
+      },
+      {
+        "id": 49,
+        "en": "probably",
+        "pos": "adverb",
+        "emoji": "🤔",
+        "ru": "вероятно",
+        "uz": "ehtimol",
+        "ex": "My father is probably going to change jobs.",
+        "groupIndex": 3
+      },
+      {
+        "id": 50,
+        "en": "during",
+        "pos": "preposition",
+        "emoji": "⏳",
+        "ru": "во время",
+        "uz": "davomida",
+        "ex": "They can't pay for the hotels or food during the tour.",
+        "groupIndex": 3
+      }
+    ]
+  }
+]

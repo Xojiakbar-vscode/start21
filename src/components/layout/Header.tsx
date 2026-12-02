@@ -30,9 +30,9 @@ export const Header: React.FC<HeaderProps> = ({
 
           <div className="flex items-center gap-2">
             <div className="flex items-center font-black tracking-tight text-xl text-white">
-              <span>START</span>
-              <span className="text-[#d4ff00] ml-1 bg-[#d4ff00]/10 px-2 py-0.5 rounded-lg border border-[#d4ff00]/20 text-lg">
-                21
+              <span>LINGO</span>
+              <span className="text-[#d4ff00] ml-1.5 bg-[#d4ff00]/10 px-2 py-0.5 rounded-lg border border-[#d4ff00]/20 text-xs font-extrabold tracking-wider">
+                A1+
               </span>
             </div>
             {title && (

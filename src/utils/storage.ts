@@ -1,6 +1,7 @@
 import type { UserProgressState, LessonProgress } from '../types/progress';
 
-const STORAGE_KEY = 'start21_user_progress_v1';
+const STORAGE_KEY = 'lingo_user_progress_v1';
+const LEGACY_STORAGE_KEY = 'start21_user_progress_v1';
 
 const defaultState: UserProgressState = {
   lessons: {},
@@ -12,7 +13,7 @@ const defaultState: UserProgressState = {
 
 export function loadUserProgress(): UserProgressState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return defaultState;
     const parsed = JSON.parse(raw);
     return {

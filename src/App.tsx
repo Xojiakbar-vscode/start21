@@ -8,6 +8,7 @@ import { Lessons } from './pages/Lessons';
 import { LessonDetail } from './pages/LessonDetail';
 import { PracticePage } from './pages/PracticePage';
 import { ProgressPage } from './pages/ProgressPage';
+import { VocabGamesPage } from './pages/VocabGamesPage';
 import { ExamScreen } from './components/exam/ExamScreen';
 import { Card } from './components/ui/Card';
 import { Button } from './components/ui/Button';
@@ -16,6 +17,7 @@ import type { SentenceQuestion } from './types/lesson';
 export function App() {
   const [currentTab, setCurrentTab] = useState<NavigationTab>('home');
   const [activeLessonId, setActiveLessonId] = useState<number | null>(null);
+  const [activeVocabUnitId, setActiveVocabUnitId] = useState<number | undefined>(undefined);
   const [inGlobalExam, setInGlobalExam] = useState<boolean>(false);
 
   const {
@@ -39,7 +41,16 @@ export function App() {
   const handleSelectTab = (tab: NavigationTab) => {
     setCurrentTab(tab);
     setActiveLessonId(null);
+    setActiveVocabUnitId(undefined);
     setInGlobalExam(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenVocabUnit = (unitId?: number) => {
+    setActiveVocabUnitId(unitId);
+    setActiveLessonId(null);
+    setInGlobalExam(false);
+    setCurrentTab('vocab_games');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -110,9 +121,14 @@ export function App() {
               lessonsMeta={allLessonsMeta}
               progress={progress}
               onOpenLesson={handleOpenLesson}
+              onOpenVocabUnit={handleOpenVocabUnit}
               onNavigateTab={handleSelectTab}
               onStartGlobalExam={() => setInGlobalExam(true)}
             />
+          )}
+
+          {currentTab === 'vocab_games' && (
+            <VocabGamesPage key={activeVocabUnitId ?? 'all'} initialUnitId={activeVocabUnitId} />
           )}
 
           {currentTab === 'lessons' && (

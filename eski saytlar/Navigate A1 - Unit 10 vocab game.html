@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigate Beginner A1 - Unit 10 Vocabulary Game</title>
+<style>
+  :root{--bg:#fff7e6;--card:#ffffff;--ink:#2b2d42;--accent:#ef476f;--accent2:#06d6a0;--accent3:#118ab2;--gold:#ffd166;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);}
+  header{background:linear-gradient(135deg,#118ab2,#06d6a0);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  header h1{font-size:20px;margin:0}
+  header .sub{font-size:13px;opacity:.9}
+  #scorebar{display:flex;gap:14px;font-weight:700;font-size:15px;flex-wrap:wrap}
+  .pill{background:rgba(255,255,255,.22);padding:4px 12px;border-radius:999px}
+  main{max-width:860px;margin:0 auto;padding:18px}
+  .card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 6px 18px rgba(0,0,0,.08);margin-bottom:16px}
+  h2{margin-top:0}
+  button{-webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;border:none;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:700;transition:transform .08s}
+  button:active{transform:scale(.96)}
+  .btn{background:var(--accent3);color:#fff}
+  .btn.pink{background:var(--accent)}
+  .btn.green{background:var(--accent2);color:#073b2c}
+  .btn.ghost{background:#eef2f7;color:var(--ink)}
+  .langs{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+  .langs button{flex:1;min-width:200px;font-size:20px;padding:22px;background:#fff;border:3px solid var(--accent3);color:var(--accent3)}
+  .langs button:hover{background:var(--accent3);color:#fff}
+  .sets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .sets button{background:#eef2f7;color:var(--ink);font-size:14px;padding:8px 12px;border:2px solid transparent}
+  .sets button.on{background:#fff3c4;border-color:#ffb703}
+  .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .menu button{padding:22px 10px;font-size:18px;color:#fff;line-height:1.3}
+  .menu small{display:block;font-weight:400;font-size:13px;opacity:.95}
+  .m1{background:#118ab2}.m2{background:#ef476f}.m3{background:#8338ec}.m4{background:#fb8500}
+  .m5{background:#2a9d8f}.m6{background:#6a4c93}
+  .flash{height:230px;perspective:900px;cursor:pointer;margin:10px 0}
+  .flash-inner{position:relative;width:100%;height:100%;transition:transform .5s;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+  .flash.flipped .flash-inner{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+  .face{position:absolute;top:0;left:0;right:0;bottom:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+  .front{background:linear-gradient(135deg,#ffd166,#ffb703)}
+  .back{background:linear-gradient(135deg,#06d6a0,#118ab2);color:#fff;-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+  .emoji{font-size:64px;font-weight:800}
+  .word{font-size:34px;font-weight:800}
+  .ex{font-size:15px;margin-top:8px;font-style:italic;max-width:90%}
+  .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .col{display:flex;flex-direction:column;gap:10px}
+  .tile{background:#fff;border:3px solid #cfd8e3;border-radius:14px;padding:12px;font-size:19px;font-weight:700;text-align:center;min-height:56px;cursor:pointer}
+  .tile:hover{border-color:var(--accent3)}
+  .tile.sel{border-color:var(--accent);background:#ffe3ea}
+  .tile.ok{border-color:var(--accent2);background:#d8fbee;opacity:.55;pointer-events:none}
+  .tile.bad{border-color:#e63946;background:#ffd9dc;animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .big{font-size:60px;text-align:center;font-weight:800}
+  .prompt{font-size:20px;text-align:center;margin:8px 0}
+  .letters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  .letters input{width:44px;height:52px;font-size:26px;text-align:center;border:3px solid #cfd8e3;border-radius:10px;font-weight:800}
+  .letters input.fixed{background:#eef2f7;border-color:#b8c4d3}
+  .letters input.gap{width:20px;border-color:transparent;background:transparent}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:560px){.opts{grid-template-columns:1fr}}
+  .opts button{background:#fff;border:3px solid #cfd8e3;color:var(--ink);font-size:19px}
+  .opts button:hover{border-color:var(--accent3)}
+  .opts button.ok{background:#d8fbee;border-color:var(--accent2)}
+  .opts button.bad{background:#ffd9dc;border-color:#e63946}
+  .msg{text-align:center;font-weight:800;min-height:28px;font-size:18px;margin-top:8px;word-break:break-word}
+  .timer{height:12px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:8px 0}
+  .timer>div{height:100%;background:var(--accent2);width:100%;transition:width 1s linear}
+  .stars{font-size:50px;text-align:center}
+  .badge{display:inline-block;background:var(--gold);padding:4px 12px;border-radius:99px;font-weight:800;margin:3px}
+  footer{text-align:center;font-size:12px;color:#7a7f8f;padding:10px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<script>window.onerror=function(m,s,l){var d=document.createElement('div');d.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#c1121f;color:#fff;padding:8px;font-size:13px;z-index:99';d.textContent='Error: '+m+' (line '+l+')';document.body.appendChild(d);};</script>
+<header>
+  <div>
+    <h1>📚 Navigate Beginner A1</h1>
+    <div class="sub">Unit 10 · New places, new projects · Vocabulary Game</div>
+  </div>
+  <div id="scorebar" class="hidden">
+    <span class="pill">⭐ <span id="score">0</span></span>
+    <span class="pill">🔥 <span id="streak">0</span></span>
+    <span class="pill" id="namepill"></span>
+    <span class="pill" id="langpill"></span>
+  </div>
+</header>
+
+<main>
+  <section id="screen-lang" class="card">
+    <h2>👋 Welcome! / Добро пожаловать! / Xush kelibsiz!</h2>
+    <p><b>Your name / Ваше имя / Ismingiz:</b><br><input id="pname" maxlength="24" placeholder="Name" style="font-size:18px;padding:10px;border:3px solid #cfd8e3;border-radius:10px;width:100%;max-width:320px"></p>
+    <div class="msg" id="nameMsg"></div>
+    <div id="jsok" style="font-size:13px;color:#c1121f">⏳ Loading… (if this stays, tell your teacher)</div>
+    <p>Choose your language for translations<br>
+       Выберите язык перевода<br>
+       Tarjima tilini tanlang</p>
+    <div class="langs">
+      <button onclick="setLang('ru')">🇷🇺 Русский</button>
+      <button onclick="setLang('uz')">🇺🇿 O‘zbekcha</button>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <label><input type="checkbox" id="optEnglishOnly"> English only mode (no translation)</label>
+    </div>
+  </section>
+
+  <section id="screen-menu" class="card hidden">
+    <h2>Choose your words</h2>
+    <div class="sets" id="sets"></div>
+    <h2>Choose an activity</h2>
+    <div class="menu">
+      <button class="m1" onclick="startFlash()">🃏 Flashcards<small>Learn the words</small></button>
+      <button class="m2" onclick="startMatch()">🎯 Emoji Match<small>Match word + picture</small></button>
+      <button class="m3" onclick="startSpell()">✏️ Spelling Challenge<small>Fill in the letters</small></button>
+      <button class="m4" onclick="startQuiz()">⚡ Speed Quiz<small>Beat the clock!</small></button>
+      <button class="m5" onclick="startSay()">🎤 Say it!<small>Pronounce every word</small></button>
+      <button class="m6" onclick="openBoard()">🏆 Leaderboard<small>Class ranking</small></button>
+    </div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn ghost" onclick="showScreen('screen-lang')">🌍 Change language</button>
+    </div>
+  </section>
+
+  <section id="screen-flash" class="card hidden">
+    <h2>🃏 Flashcards <span id="flashCount" style="font-size:15px;font-weight:400"></span></h2>
+    <p style="margin-top:-6px">Tap the card to flip it.</p>
+    <div class="flash" id="flashCard" onclick="flipFlash()">
+      <div class="flash-inner">
+        <div class="face front"><div class="emoji" id="fEmoji"></div><div class="word" id="fWord"></div><div class="ex" id="fEx"></div></div>
+        <div class="face back"><div class="word" id="fTrans"></div><div class="ex" id="fPos"></div></div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn ghost" onclick="prevFlash()">⬅ Back</button>
+      <button class="btn" onclick="speak(currentFlashWord())">🔊 Listen</button>
+      <button class="btn green" onclick="nextFlash()">Next ➡</button>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="showScreen('screen-menu')">🏠 Menu</button></div>
+  </section>
+
+  <section id="screen-match" class="card hidden">
+    <h2>🎯 Emoji Match</h2>
+    <p id="matchHelp" style="margin-top:-6px"></p>
+    <div class="grid">
+      <div class="col" id="matchLeft"></div>
+      <div class="col" id="matchRight"></div>
+    </div>
+    <div class="msg" id="matchMsg"></div>
+    <div class="row">
+      <button class="btn pink" onclick="startMatch()">🔄 New round</button>
+      <button class="btn ghost" onclick="showScreen('screen-menu')">🏠 Menu</button>
+    </div>
+  </section>
+
+  <section id="screen-spell" class="card hidden">
+    <h2>✏️ Spelling Challenge <span id="spellCount" style="font-size:15px;font-weight:400"></span></h2>
+    <div class="big" id="spEmoji"></div>
+    <div class="prompt" id="spPrompt"></div>
+    <div class="letters" id="spLetters"></div>
+    <div class="msg" id="spMsg"></div>
+    <div class="row">
+      <button class="btn" onclick="hintSpell()">💡 Hint (-1 ⭐)</button>
+      <button class="btn green" onclick="checkSpell()">✔ Check</button>
+      <button class="btn ghost" onclick="showScreen('screen-menu')">🏠 Menu</button>
+    </div>
+  </section>
+
+  <section id="screen-quiz" class="card hidden">
+    <h2>⚡ Speed Quiz <span id="quizCount" style="font-size:15px;font-weight:400"></span></h2>
+    <div class="timer"><div id="timerBar"></div></div>
+    <div class="big" id="qEmoji"></div>
+    <div class="prompt" id="qPrompt"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="msg" id="qMsg"></div>
+    <div class="row"><button class="btn ghost" onclick="endQuiz(true)">🏠 Menu</button></div>
+  </section>
+
+  <section id="screen-result" class="card hidden">
+    <div class="stars" id="resStars"></div>
+    <h2 style="text-align:center" id="resTitle"></h2>
+    <p style="text-align:center" id="resText"></p>
+    <div class="row" id="resBadges"></div>
+    <div class="msg" id="resShareMsg"></div>
+    <div class="row">
+      <button class="btn pink" id="resAgain">🔄 Play again</button>
+      <button class="btn green" onclick="sendResult()">📤 Send to teacher</button>
+      <button class="btn ghost" onclick="showScreen('screen-menu')">🏠 Menu</button>
+    </div>
+  </section>
+
+  <section id="screen-say" class="card hidden">
+    <h2>🎤 Say it! <span id="sayCount" style="font-size:15px;font-weight:400"></span></h2>
+    <p style="margin-top:-6px">1. Tap 🔊 and listen. 2. Tap 🎤 and say the word clearly.</p>
+    <div class="big" id="syEmoji"></div>
+    <div class="word" id="syWord" style="text-align:center"></div>
+    <div class="prompt" id="syTr"></div>
+    <div class="row">
+      <button class="btn" onclick="speak(pList[pIdx].en)">🔊 Listen</button>
+      <button class="btn pink" onclick="recSay()">🎤 Say it</button>
+      <button class="btn green hidden" id="saySelf" onclick="selfSay()">✔ I said it</button>
+    </div>
+    <div class="msg" id="sayMsg"></div>
+    <div class="row">
+      <button class="btn ghost hidden" id="saySkip" onclick="nextSay(false)">Skip ➡</button>
+      <button class="btn ghost" onclick="showScreen('screen-menu')">🏠 Menu</button>
+    </div>
+  </section>
+
+  <section id="screen-board" class="card hidden">
+    <h2>🏆 Class leaderboard</h2>
+    <p style="margin-top:-6px">Teacher: paste the students' result lines here, one per line. The ranking appears below.</p>
+    <textarea id="boardIn" rows="5" oninput="renderBoard()" style="width:100%;font-size:16px;border:3px solid #cfd8e3;border-radius:10px;padding:8px" placeholder="NAV-A1-U10|Name|Quiz|120|8/10|2026-11-24"></textarea>
+    <div id="boardOut"></div>
+    <h3>My results on this device</h3>
+    <div id="mineOut" style="font-size:14px;white-space:pre-wrap"></div>
+    <div class="row"><button class="btn ghost" onclick="showScreen('screen-menu')">🏠 Menu</button></div>
+  </section>
+</main>
+<footer>Made for Navigate Beginner A1 Coursebook · Unit 10 · New places, new projects</footer>
+
+<script>
+const U = {};
+U[10]={title:"New places, new projects",groups:["Food & drink","In a café","Future plans","Future time words"],words:[
+["coffee","noun","☕","кофе","qahva","Coffee is very cheap in Cuba, and it's very good.",0],
+["tea","noun","🍵","чай","choy","A cup of tea and a piece of chocolate cake, please.",0],
+["milk","noun","🥛","молоко","sut","Would you like milk with your coffee?",0],
+["water","noun","💧","вода","suv","I'd like some water, please.",0],
+["apple juice","noun","🧃","яблочный сок","olma sharbati","Apple juice is my favourite kind of juice.",0],
+["orange juice","noun","🍊","апельсиновый сок","apelsin sharbati","Some people have orange juice for breakfast.",0],
+["cake","noun","🍰","торт, пирожное","tort","Try the popular Tres Leches cake.",0],
+["cupcake","noun","🧁","капкейк","kapkeyk","Try a colourful cupcake with your coffee.",0],
+["biscuit","noun","🍪","печенье","pechenye","Would you like a biscuit?",0],
+["doughnut","noun","🍩","пончик","donut","Would you like a doughnut or a biscuit?",0],
+["croissant","noun","🥐","круассан","kruassan","I sometimes have a chocolate croissant for breakfast.",0],
+["sandwich","noun","🥪","бутерброд, сэндвич","sendvich","A croque monsieur is a kind of sandwich.",0],
+["burger","noun","🍔","бургер","burger","A burger and chips, please.",0],
+["hot dog","noun","🌭","хот-дог","hot-dog","A large hot dog, please.",0],
+["chips","noun (plural)","🍟","картофель фри","kartoshka fri","Fish and chips is a traditional British dinner.",0],
+["salad","noun","🥗","салат","salat","A small salad, please.",0],
+["rice","noun","🍚","рис","guruch","Japanese food has got a lot of rice in it.",0],
+["dessert","noun","🍨","десерт","shirinlik (desert)","I'd like to have some dessert.",0],
+["snack","noun","🥨","перекус","yengil tamaddi","It's very popular with coffee as a snack.",0],
+["menu","noun","📜","меню","menyu","Would you like to see the menu?",1],
+["order","verb","🙋","заказывать","buyurtma bermoq","Would you like to order?",1],
+["would like","phrase","🤲","хотел(а) бы","...ni xohlardim","Would you like something to eat?",1],
+["a cup of","phrase","1☕","чашка (чего-то)","bir piyola","I'd like a cup of tea, please.",1],
+["a kind of","phrase","🔀","вид, разновидность","...ning bir turi","Sachertorte is a kind of chocolate cake.",1],
+["sweet","adjective","🍬","сладкий","shirin","I love sweet food, and I always order a dessert.",1],
+["filling","noun","🥟","начинка","ichi (to‘ldirma)","Moi-ji is a kind of rice cake with a sweet filling.",1],
+["special","adjective","🌟","особенный","maxsus, alohida","There are some very special cakes to try.",1],
+["invitation","noun","💌","приглашение","taklifnoma","Thank you very much for the invitation.",1],
+["move abroad","phrase","✈️","переехать за границу","chet elga ko‘chib ketmoq","We're going to move abroad.",2],
+["buy a house","phrase","🏡","купить дом","uy sotib olmoq","I'm probably not going to buy a house.",2],
+["change jobs","phrase","🔄","сменить работу","ish joyini o‘zgartirmoq","Are you going to change jobs next year?",2],
+["learn a new language","phrase","🗣️","выучить новый язык","yangi til o‘rganmoq","I'm going to learn a new language next year.",2],
+["have a baby","phrase","🍼","родить ребёнка","farzand ko‘rmoq","Is she going to have a baby?",2],
+["finish school","phrase","🎓","окончить школу","maktabni bitirmoq","When did you finish school?",2],
+["join","verb","➕","присоединиться","qo‘shilmoq","My friend and I are going to join a group there.",2],
+["tour","noun","🚌","тур, экскурсия","sayohat, ekskursiya","I'm going to do a tour of London next week.",2],
+["flight","noun","🛫","рейс, полёт","reys, parvoz","My flight to Vienna is at 12.15.",2],
+["island","noun","🏝️","остров","orol","We're going to live in a small house on another island.",2],
+["environment","noun","🌿","окружающая среда","atrof-muhit","We're going to study the environment in Alaska.",2],
+["organization","noun","🏢","организация","tashkilot","I'm going to help an international organization for dogs.",2],
+["international","adjective","🌐","международный","xalqaro","Every year there is an international Coffee Expo there.",2],
+["chance","noun","🎯","шанс, возможность","imkoniyat","Next year, she has a chance to go to Europe.",2],
+["today","adverb","📍","сегодня","bugun","You aren't going to buy a new skirt today.",3],
+["tomorrow","adverb","➡️","завтра","ertaga","Rafael is going to clean the kitchen tomorrow.",3],
+["the day after tomorrow","adverb","⏩","послезавтра","indinga","The day after tomorrow my parents are going to visit me.",3],
+["this evening","adverb","🌆","сегодня вечером","bugun kechqurun","I'm not going to have pizza for dinner this evening.",3],
+["next month","phrase","🗓️","в следующем месяце","keyingi oy","I'm going to be a volunteer in Bolivia next month.",3],
+["in three days","adverb","3️⃣","через три дня","uch kundan keyin","She's going to visit her friends in Spain in three days.",3],
+["probably","adverb","🤔","вероятно","ehtimol","My father is probably going to change jobs.",3],
+["during","preposition","⏳","во время","davomida","They can't pay for the hotels or food during the tour.",3]
+]};
+
+const UNITDATA = U[10];
+const GROUPS = UNITDATA.groups;
+const ALL = UNITDATA.words.map(a => ({en:a[0], pos:a[1], emoji:a[2], ru:a[3], uz:a[4], ex:a[5], g:a[6]}));
+let WORDS = ALL, SET = -1;
+
+let NAME = "", UNIT = "U10", lastLine = "", LANG = "uz", ENONLY = false, score = 0, streak = 0, bestStreak = 0;
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const isLetter = ch => /[a-zA-Zéè]/.test(ch);
+const setName = () => SET < 0 ? "All words" : GROUPS[SET];
+
+function renderSets(){
+  const box = $("sets"); box.innerHTML = "";
+  [-1, ...GROUPS.map((_,i)=>i)].forEach(i => {
+    const n = i < 0 ? ALL.length : ALL.filter(w => w.g === i).length;
+    const b = document.createElement("button");
+    b.textContent = (i < 0 ? "⭐ All words" : GROUPS[i]) + " (" + n + ")";
+    if(i === SET) b.className = "on";
+    b.onclick = () => { SET = i; WORDS = i < 0 ? ALL : ALL.filter(w => w.g === i); renderSets(); };
+    box.appendChild(b);
+  });
+}
+function showScreen(id){
+  document.querySelectorAll("main > section").forEach(s => s.classList.add("hidden"));
+  $(id).classList.remove("hidden");
+  if(id !== "screen-quiz") clearInterval(quizTimer);
+  if(id === "screen-menu") renderSets();
+  window.scrollTo(0,0);
+}
+function setLang(l){ $("nameMsg").textContent = "⏳ Starting…"; try{ setLang2(l); }catch(e){ $("nameMsg").textContent = "Error: " + e.message; } }
+function setLang2(l){
+  const nm = $("pname").value.trim();
+  if(!nm){ $("nameMsg").textContent = "✋ Please write your name first!"; $("pname").focus(); return; }
+  NAME = nm.slice(0,24); $("namepill").textContent = "👤 " + NAME; $("nameMsg").textContent = "";
+  LANG = l; ENONLY = $("optEnglishOnly").checked;
+  $("scorebar").classList.remove("hidden");
+  $("langpill").textContent = ENONLY ? "🇬🇧 English" : (l==="ru" ? "🇷🇺 RU" : "🇺🇿 UZ");
+  showScreen("screen-menu");
+}
+function addScore(n){ score = Math.max(0, score+n); $("score").textContent = score; }
+function setStreak(n){ streak = n; bestStreak = Math.max(bestStreak, n); $("streak").textContent = streak; }
+function speak(text){
+  try{ const u = new SpeechSynthesisUtterance(text.replace(" / ", " or ")); u.lang = "en-GB"; u.rate = .85; speechSynthesis.cancel(); setTimeout(() => speechSynthesis.speak(u), 80);}catch(e){}
+}
+
+/* FLASHCARDS */
+let fList = [], fIdx = 0;
+function startFlash(){ fList = shuffle(WORDS); fIdx = 0; showScreen("screen-flash"); renderFlash(); }
+function currentFlashWord(){ return fList[fIdx].en; }
+function renderFlash(){
+  const w = fList[fIdx];
+  $("flashCard").classList.remove("flipped");
+  $("fEmoji").textContent = w.emoji; $("fWord").textContent = w.en; $("fEx").textContent = w.ex;
+  $("fTrans").textContent = ENONLY ? w.en : w[LANG]; $("fPos").textContent = w.pos;
+  $("flashCount").textContent = "(" + (fIdx+1) + "/" + fList.length + ")";
+}
+function flipFlash(){ $("flashCard").classList.toggle("flipped"); }
+function nextFlash(){ if(fIdx < fList.length-1){ fIdx++; renderFlash(); } else { finish("Flashcards done! 🎉", "You looked at all " + fList.length + " words.", startFlash, {act:"Flashcards", ok:fList.length, total:fList.length}); } }
+function prevFlash(){ if(fIdx>0){ fIdx--; renderFlash(); } }
+
+/* EMOJI MATCH */
+let mSel = null, mDone = 0, mTotal = 6, mQ = [], mRound = 0;
+function startMatch(fresh){
+  showScreen("screen-match");
+  if(fresh !== false){ const a = shuffle(WORDS); mQ = []; while(a.length) mQ.push(a.splice(0,6)); if(mQ.length > 1 && mQ[mQ.length-1].length < 3){ mQ[mQ.length-2].push(...mQ.pop()); } mRound = 0; }
+  const set = mQ[mRound]; mTotal = set.length;
+  mSel = null; mDone = 0; $("matchMsg").textContent = "Round " + (mRound+1) + " of " + mQ.length;
+  $("matchHelp").textContent = ENONLY ? "Tap a picture, then tap the English word." : "Tap a word, then tap the " + (LANG==="ru"?"Russian":"Uzbek") + " translation that matches it.";
+  const L = $("matchLeft"), R = $("matchRight"); L.innerHTML = ""; R.innerHTML = "";
+  shuffle(set).forEach(w => {
+    const t = document.createElement("div"); t.className = "tile"; t.style.fontSize = ENONLY ? "34px" : "22px";
+    t.textContent = w.emoji + " " + (ENONLY ? "" : w.en); t.dataset.k = w.en; t.onclick = () => pickMatch(t, "L"); L.appendChild(t);
+  });
+  shuffle(set).forEach(w => {
+    const t = document.createElement("div"); t.className = "tile";
+    t.textContent = ENONLY ? w.en : w[LANG]; t.dataset.k = w.en; t.onclick = () => pickMatch(t, "R"); R.appendChild(t);
+  });
+}
+function pickMatch(tile, side){
+  if(tile.classList.contains("ok")) return;
+  if(side==="L"){ document.querySelectorAll("#matchLeft .tile").forEach(x=>x.classList.remove("sel")); tile.classList.add("sel"); mSel = tile; return; }
+  if(!mSel){ $("matchMsg").textContent = "👆 Pick a word on the left first!"; return; }
+  if(mSel.dataset.k === tile.dataset.k){
+    mSel.classList.remove("sel"); mSel.classList.add("ok"); tile.classList.add("ok"); mSel = null; mDone++;
+    setStreak(streak+1); addScore(10 + Math.min(streak,5)); $("matchMsg").textContent = "✅ Great!"; speak(tile.dataset.k);
+    if(mDone === mTotal){ mRound++; if(mRound < mQ.length) setTimeout(() => startMatch(false), 900); else finish("Perfect match! 🎯", "You matched all " + WORDS.length + " words.", startMatch, {act:"Match", ok:WORDS.length, total:WORDS.length}); }
+  } else {
+    tile.classList.add("bad"); setTimeout(()=>tile.classList.remove("bad"), 400);
+    setStreak(0); addScore(-2); $("matchMsg").textContent = "❌ Try again!";
+  }
+}
+
+/* SPELLING */
+let sList = [], sIdx = 0, sHints = 0, sSet = new Set();
+function startSpell(){ sList = shuffle(WORDS); sIdx = 0; sSet = new Set(); showScreen("screen-spell"); renderSpell(); }
+function renderSpell(){
+  const w = sList[sIdx], word = w.en;
+  $("spellCount").textContent = "(" + (sIdx+1) + "/" + sList.length + ")";
+  $("spEmoji").textContent = w.emoji;
+  const blank = w.ex.replace(new RegExp(esc(word), "i"), "_____");
+  $("spPrompt").textContent = ENONLY ? (blank !== w.ex ? blank : w.pos) : w[LANG] + "  (" + w.pos + ")";
+  $("spMsg").textContent = ""; sHints = 0;
+  const letterIdx = [...word].map((c,i)=>isLetter(c)?i:-1).filter(i=>i>=0);
+  const idx = shuffle(letterIdx).slice(0, Math.max(1, Math.floor(letterIdx.length/3)));
+  const box = $("spLetters"); box.innerHTML = "";
+  [...word].forEach((ch,i) => {
+    const inp = document.createElement("input"); inp.maxLength = 1; inp.dataset.i = i; inp.autocapitalize = "off"; inp.autocomplete = "off"; inp.spellcheck = false;
+    if(!isLetter(ch)){ inp.value = ch; inp.readOnly = true; inp.tabIndex = -1; inp.classList.add(ch === " " ? "gap" : "fixed"); }
+    else if(idx.includes(i)){ inp.value = ch; inp.readOnly = true; inp.classList.add("fixed"); }
+    inp.addEventListener("input", () => { if(inp.value){ let m = inp.nextElementSibling; while(m && m.readOnly) m = m.nextElementSibling; if(m) m.focus(); } });
+    inp.addEventListener("keydown", e => { if(e.key==="Enter") checkSpell(); if(e.key==="Backspace" && !inp.value){ let p = inp.previousElementSibling; while(p && p.readOnly) p = p.previousElementSibling; if(p) p.focus(); } });
+    box.appendChild(inp);
+  });
+  const first = box.querySelector("input:not([readonly])"); if(first) first.focus();
+}
+function hintSpell(){
+  const word = sList[sIdx].en, inputs = [...document.querySelectorAll("#spLetters input")];
+  const empty = inputs.filter((x,i)=> !x.readOnly && x.value.toLowerCase() !== word[i].toLowerCase());
+  if(!empty.length) return;
+  const x = empty[0]; const i = +x.dataset.i; x.value = word[i]; x.readOnly = true; x.classList.add("fixed"); addScore(-1); sHints++;
+}
+function checkSpell(){
+  const word = sList[sIdx].en;
+  const got = [...document.querySelectorAll("#spLetters input")].map(x=>x.value).join("");
+  if(got.toLowerCase() === word.toLowerCase()){ sSet.add(word);
+    setStreak(streak+1); addScore(Math.max(5, 15 - sHints*3) + Math.min(streak,5)); $("spMsg").textContent = "🎉 Correct! " + word; speak(word);
+    setTimeout(()=>{ if(sIdx < sList.length-1){ sIdx++; renderSpell(); } else finish("Spelling star! ✏️", "You spelled " + sList.length + " words.", startSpell, {act:"Spelling", ok:sSet.size, total:sList.length}); }, 1100);
+  } else { setStreak(0); $("spMsg").textContent = "🤔 Not quite. Try again or use a hint!"; }
+}
+
+/* SPEED QUIZ */
+let qList = [], qIdx = 0, quizTimer = null, timeLeft = 0, qCorrect = 0, qLocked = false;
+const QTIME = 12;
+function startQuiz(){ qList = shuffle(WORDS); qIdx = 0; qCorrect = 0; showScreen("screen-quiz"); nextQ(); }
+function nextQ(){
+  if(qIdx >= qList.length){ return endQuiz(false); }
+  qLocked = false; const w = qList[qIdx];
+  $("quizCount").textContent = "(" + (qIdx+1) + "/" + qList.length + ")"; $("qMsg").textContent = "";
+  const type = (qIdx % 2 === 0) || ENONLY ? "pic" : "tr";
+  const pool = WORDS.length >= 4 ? WORDS : ALL;
+  const wrong = shuffle(pool.filter(x => x.en !== w.en)).slice(0, 3);
+  const opts = shuffle([w, ...wrong]);
+  if(type === "pic"){ $("qEmoji").textContent = w.emoji; $("qPrompt").textContent = "Which word is this?"; }
+  else { $("qEmoji").textContent = ""; $("qPrompt").textContent = "What does “" + w.en + "” mean?"; }
+  const box = $("qOpts"); box.innerHTML = "";
+  opts.forEach(o => {
+    const b = document.createElement("button"); b.textContent = type==="pic" ? o.en : o[LANG]; b.onclick = () => answerQ(b, o.en === w.en, w);
+    box.appendChild(b);
+  });
+  timeLeft = QTIME; $("timerBar").style.width = "100%"; clearInterval(quizTimer);
+  quizTimer = setInterval(() => {
+    timeLeft--; $("timerBar").style.width = (timeLeft/QTIME*100) + "%";
+    if(timeLeft <= 0){ clearInterval(quizTimer); if(!qLocked){ qLocked = true; setStreak(0); $("qMsg").textContent = "⏰ Time's up! It was: " + w.en; setTimeout(()=>{qIdx++; nextQ();}, 1500);} }
+  }, 1000);
+}
+function answerQ(btn, ok, w){
+  if(qLocked) return; qLocked = true; clearInterval(quizTimer);
+  if(ok){ btn.classList.add("ok"); qCorrect++; setStreak(streak+1); addScore(10 + timeLeft + Math.min(streak,5)); $("qMsg").textContent = "🔥 Correct!"; speak(w.en); }
+  else { btn.classList.add("bad"); setStreak(0); addScore(-3); $("qMsg").textContent = "Answer: " + w.en + (ENONLY ? "" : " = " + w[LANG]); }
+  setTimeout(()=>{ qIdx++; nextQ(); }, 1300);
+}
+function endQuiz(toMenu){
+  clearInterval(quizTimer);
+  if(toMenu) return showScreen("screen-menu");
+  finish("Quiz finished! ⚡", "You got " + qCorrect + " out of " + qList.length + " right.", startQuiz, {act:"Quiz", ok:qCorrect, total:qList.length});
+}
+
+/* SAY IT (pronunciation) */
+let pList = [], pIdx = 0, pOk = 0, pTry = 0;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const ORD = {first:"1st", second:"2nd", third:"3rd"};
+const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+function accepted(w){
+  const a = [norm(w.en)];
+  if(/number|ordinal/.test(w.pos)){ const d = w.emoji.replace(/[^\dsthnrd]/g, ""); if(d) a.push(norm(d)); if(w.emoji === "🔟") a.push("10"); if(ORD[w.en]) a.push(ORD[w.en]); }
+  if(w.en.includes(" / ")) w.en.split(" / ").forEach(x => a.push(norm(x)));
+  if(w.en.startsWith("the ")) a.push(norm(w.en.slice(4)));
+  return a;
+}
+function showSelf(){ $("saySelf").classList.remove("hidden"); $("saySkip").classList.remove("hidden"); }
+function startSay(){ pList = shuffle(WORDS); pIdx = 0; pOk = 0; showScreen("screen-say"); renderSay(); }
+function renderSay(){
+  const w = pList[pIdx]; pTry = 0;
+  $("sayCount").textContent = "(" + (pIdx+1) + "/" + pList.length + ")";
+  $("syEmoji").textContent = w.emoji; $("syWord").textContent = w.en; $("syTr").textContent = ENONLY ? w.pos : w[LANG];
+  $("sayMsg").textContent = ""; $("saySelf").classList.add("hidden"); $("saySkip").classList.add("hidden");
+  if(!SR) showSelf();
+  setTimeout(() => speak(w.en), 300);
+}
+function nextSay(ok){
+  if(ok) pOk++;
+  if(pIdx < pList.length-1){ pIdx++; renderSay(); }
+  else finish("Pronunciation star! 🎤", "You practised all " + pList.length + " words (" + pOk + " said well).", startSay, {act:"Say it", ok:pOk, total:pList.length});
+}
+function sayGood(pts, msg){ setStreak(streak+1); addScore(pts + Math.min(streak,5)); $("sayMsg").textContent = msg; setTimeout(() => nextSay(true), 1000); }
+function selfSay(){ sayGood(5, "👍 Good! (self-check)"); }
+function recSay(){
+  const w = pList[pIdx];
+  if(!SR){ showSelf(); $("sayMsg").textContent = "🎤 The microphone check is not available here. Say the word aloud, then tap ✔."; return; }
+  try{
+    const r = new SR(); r.lang = "en-GB"; r.maxAlternatives = 5;
+    $("sayMsg").textContent = "🎤 Listening... say: " + w.en;
+    r.onresult = e => {
+      const h = [...e.results[0]].map(a => norm(a.transcript));
+      const ok = accepted(w);
+      if(h.some(x => ok.some(k => (" " + x + " ").includes(" " + k + " ")))) sayGood(10, "🎉 Perfect! " + w.en);
+      else { pTry++; setStreak(0); $("sayMsg").textContent = "🙂 I heard “" + h[0] + "”. Listen and try again!"; if(pTry >= 2) showSelf(); }
+    };
+    r.onerror = () => { $("sayMsg").textContent = "🎤 Can't use the microphone. Say the word aloud, then tap ✔."; showSelf(); };
+    r.start();
+  }catch(e){ showSelf(); }
+}
+
+/* RESULTS: share + leaderboard */
+function resultLine(m){ return ["NAV-A1-" + UNIT, NAME.replace(/\|/g,"/"), m.act + (SET < 0 ? "" : " (" + setName() + ")"), score, m.ok + "/" + m.total, new Date().toISOString().slice(0,10)].join("|"); }
+function saveLocal(line){ try{ const k = "nav_a1_mine_" + UNIT; const a = JSON.parse(localStorage.getItem(k) || "[]"); a.push(line); localStorage.setItem(k, JSON.stringify(a.slice(-30))); }catch(e){} }
+async function sendResult(){
+  const text = "My Navigate A1 result:\n" + lastLine;
+  try{ if(navigator.share){ await navigator.share({text}); return; } }catch(e){ if(e && e.name === "AbortError") return; }
+  try{ await navigator.clipboard.writeText(lastLine); $("resShareMsg").textContent = "✅ Copied! Paste it in the class chat for your teacher."; }
+  catch(e){ window.prompt("Copy this line and send it to your teacher:", lastLine); }
+}
+function openBoard(){ showScreen("screen-board"); try{ $("boardIn").value = localStorage.getItem("nav_a1_board_" + UNIT) || ""; }catch(e){} renderBoard(); mineRender(); }
+function mineRender(){ let a = []; try{ a = JSON.parse(localStorage.getItem("nav_a1_mine_" + UNIT) || "[]"); }catch(e){} $("mineOut").textContent = a.length ? a.slice(-8).reverse().join("\n") : "Nothing saved yet."; }
+function renderBoard(){
+  const t = $("boardIn").value; try{ localStorage.setItem("nav_a1_board_" + UNIT, t); }catch(e){}
+  const by = {};
+  t.split("\n").forEach(l => { const p = l.trim().split("|"); if(p[0] !== "NAV-A1-" + UNIT || p.length < 6) return; const o = by[p[1]] = by[p[1]] || {best:0, acts:new Set()}; o.best = Math.max(o.best, +p[3] || 0); o.acts.add(p[2]); });
+  const rows = Object.entries(by).sort((a,b) => b[1].best - a[1].best);
+  const box = $("boardOut"); box.innerHTML = "";
+  if(!rows.length){ box.textContent = "No results yet."; return; }
+  const tb = document.createElement("table"); tb.style.cssText = "width:100%;border-collapse:collapse;font-size:17px;margin-top:10px";
+  rows.forEach(([n,o], i) => { const tr = tb.insertRow(); [(["🥇","🥈","🥉"][i] || (i+1)), n, o.best + " ⭐", o.acts.size + " activities"].forEach(v => { const td = tr.insertCell(); td.textContent = v; td.style.cssText = "padding:8px;border-bottom:1px solid #e3e8ef"; }); });
+  box.appendChild(tb);
+}
+
+/* RESULTS */
+function finish(title, text, again, meta){
+  showScreen("screen-result");
+  $("resTitle").textContent = title; $("resText").textContent = text + " Total score: " + score + " ⭐";
+  $("resStars").textContent = score >= 150 ? "🏆🏆🏆" : score >= 70 ? "🏆🏆" : "🏆";
+  const b = $("resBadges"); b.innerHTML = "";
+  ["⭐ " + score + " points", "🔥 Best streak: " + bestStreak, "📚 " + setName()].forEach(x => { const s = document.createElement("span"); s.className = "badge"; s.textContent = x; b.appendChild(s); });
+  $("resAgain").onclick = again;
+  meta = meta || {act:"Game", ok:0, total:0}; lastLine = resultLine(meta); saveLocal(lastLine); $("resShareMsg").textContent = "";
+}
+$("jsok").textContent = "✅ Game loaded"; $("jsok").style.color = "#06a77d";
+</script>
+</body>
+</html>

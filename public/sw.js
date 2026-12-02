@@ -1,4 +1,4 @@
-const CACHE_NAME = 'start21-v1';
+const CACHE_NAME = 'lingo-v1';
 const ASSETS = [
   '/',
   '/index.html',
