@@ -1,11 +1,12 @@
 import React from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Settings } from 'lucide-react';
 import type { VocabLang } from '../../types/vocabGame';
 import type { AppMessages } from '../../utils/i18n';
 
 interface HeaderProps {
   lang: VocabLang;
-  onChangeLang: (lang: VocabLang) => void;
+  isSettingsOpen: boolean;
+  onOpenSettings: () => void;
   onBack?: () => void;
   title?: string;
   msg: AppMessages;
@@ -13,14 +14,15 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({
   lang,
-  onChangeLang,
+  isSettingsOpen,
+  onOpenSettings,
   onBack,
   title,
   msg,
 }) => {
   return (
     <header className="sticky top-0 z-30 w-full bg-[#032b35]/95 backdrop-blur-md border-b border-[#d4ff00]/15 px-4 py-3 sm:px-6">
-      <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
+      <div className="max-w-2xl mx-auto flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           {onBack && (
             <button
@@ -43,31 +45,20 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Language Switch */}
-        <div className="inline-flex p-1 rounded-xl bg-[#053742] border border-[#d4ff00]/20 shrink-0">
-          <button
-            type="button"
-            onClick={() => onChangeLang('uz')}
-            className={`px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
-              lang === 'uz'
-                ? 'bg-[#d4ff00] text-[#032b35]'
-                : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            🇺🇿 UZ
-          </button>
-          <button
-            type="button"
-            onClick={() => onChangeLang('ru')}
-            className={`px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
-              lang === 'ru'
-                ? 'bg-[#d4ff00] text-[#032b35]'
-                : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            🇷🇺 RU
-          </button>
-        </div>
+        {/* Settings Trigger */}
+        <button
+          type="button"
+          onClick={onOpenSettings}
+          aria-label={msg.settingsTitle}
+          className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-extrabold transition-all cursor-pointer shrink-0 ${
+            isSettingsOpen
+              ? 'bg-[#d4ff00] text-[#032b35] border-[#d4ff00]'
+              : 'bg-[#053742] text-slate-200 hover:text-white border-[#d4ff00]/20 hover:border-[#d4ff00]/50'
+          }`}
+        >
+          <span className="uppercase font-mono">{lang}</span>
+          <Settings className="w-4 h-4" />
+        </button>
       </div>
     </header>
   );

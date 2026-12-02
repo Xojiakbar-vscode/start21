@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   Volume2,
-  VolumeX,
   RotateCcw,
   ArrowRight,
   CheckCircle2,
@@ -12,10 +11,9 @@ import type { StudyDirection, VocabLang, VocabWord } from '../../types/vocabGame
 import type { AppMessages } from '../../utils/i18n';
 import {
   getTranslation,
-  loadAutoSpeak,
-  saveAutoSpeak,
   shuffleArray,
   speakVocabWord,
+  type QuizLimitOption,
 } from '../../utils/vocabGameUtils';
 import { speakEnglish, stopSpeech } from '../../utils/speech';
 import { Button } from '../ui/Button';
@@ -33,7 +31,9 @@ interface VocabQuizProps {
   lang: VocabLang;
   msg: AppMessages;
   direction: StudyDirection;
-  onChangeDirection: (dir: StudyDirection) => void;
+  autoSpeak: boolean;
+  isPaused?: boolean;
+  limit: QuizLimitOption;
   onFinishQuiz: (percent: number) => void;
   onBack: () => void;
 }
@@ -44,19 +44,22 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
   lang,
   msg,
   direction,
-  onChangeDirection,
+  autoSpeak,
+  isPaused = false,
+  limit,
   onFinishQuiz,
   onBack,
 }) => {
-  const [limit, setLimit] = useState<number>(0); // 0 = all words
-  const [deck, setDeck] = useState<VocabWord[]>(() => shuffleArray(words));
+  const [deck, setDeck] = useState<VocabWord[]>(() => {
+    const shuffled = shuffleArray(words);
+    return limit > 0 ? shuffled.slice(0, limit) : shuffled;
+  });
   const [idx, setIdx] = useState(0);
   const [selectedEn, setSelectedEn] = useState<string | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [mistakes, setMistakes] = useState<MistakeEntry[]>([]);
   const [done, setDone] = useState(false);
   const [isMistakeRun, setIsMistakeRun] = useState(false);
-  const [autoSpeak, setAutoSpeak] = useState<boolean>(loadAutoSpeak);
 
   const startSession = useCallback(
     (sourceWords: VocabWord[], nextLimit: number, mistakeMode: boolean) => {
@@ -88,11 +91,11 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
   const isAnswered = selectedEn !== null;
 
   useEffect(() => {
-    if (!autoSpeak || !current || done || isAnswered) return;
+    if (isPaused || !autoSpeak || !current || done || isAnswered) return;
     if (direction === 'en-to-tr') {
       speakVocabWord(current.en, speakEnglish);
     }
-  }, [autoSpeak, current, direction, done, isAnswered]);
+  }, [autoSpeak, current, direction, done, isAnswered, isPaused]);
 
   const totalQuestions = deck.length || 1;
   const finalPercent = Math.round((correctCount / totalQuestions) * 100);
@@ -102,15 +105,6 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
       onFinishQuiz(finalPercent);
     }
   }, [done, finalPercent, isMistakeRun, onFinishQuiz]);
-
-  const toggleAutoSpeak = () => {
-    setAutoSpeak(prev => {
-      const next = !prev;
-      saveAutoSpeak(next);
-      if (!next) stopSpeech();
-      return next;
-    });
-  };
 
   // Memoize option word objects WITHOUT `lang` so switching UZ/RU never re-shuffles buttons
   const options = useMemo(() => {
@@ -165,7 +159,7 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
   }, [deck.length, idx]);
 
   useEffect(() => {
-    if (!current || done) return;
+    if (isPaused || !current || done) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (!isAnswered) {
         const num = Number(e.key);
@@ -180,40 +174,11 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [current, done, handleNext, handleSelect, isAnswered, options]);
-
-  const directionSelector = (
-    <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#053742] border border-[#d4ff00]/20">
-      <button
-        type="button"
-        onClick={() => onChangeDirection('en-to-tr')}
-        className={`py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
-          direction === 'en-to-tr'
-            ? 'bg-[#d4ff00] text-[#032b35] shadow-sm'
-            : 'text-slate-300 hover:text-white'
-        }`}
-      >
-        {msg.dirEnToTr}
-      </button>
-      <button
-        type="button"
-        onClick={() => onChangeDirection('tr-to-en')}
-        className={`py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
-          direction === 'tr-to-en'
-            ? 'bg-[#d4ff00] text-[#032b35] shadow-sm'
-            : 'text-slate-300 hover:text-white'
-        }`}
-      >
-        {msg.dirTrToEn}
-      </button>
-    </div>
-  );
+  }, [current, done, handleNext, handleSelect, isAnswered, isPaused, options]);
 
   if (done) {
     return (
       <div className="space-y-4 animate-in zoom-in-95 duration-200">
-        {directionSelector}
-
         <Card className="text-center py-8 space-y-5 bg-[#053742]/95 border-[#d4ff00]/30">
           <div className="w-16 h-16 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center mx-auto text-[#d4ff00]">
             <Trophy className="w-8 h-8" />
@@ -300,66 +265,23 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
   if (!current) return null;
 
   const isCorrect = selectedEn === current.en;
-  const countChoices = [
-    ...(words.length > 10 ? [10] : []),
-    ...(words.length > 20 ? [20] : []),
-    0,
-  ];
 
   return (
     <div className="space-y-4 animate-in fade-in duration-200">
-      {directionSelector}
-
-      {/* Controls bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={toggleAutoSpeak}
-          className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
-            autoSpeak
-              ? 'bg-[#d4ff00]/10 border-[#d4ff00]/30 text-[#d4ff00]'
-              : 'bg-[#053742] border-slate-700 text-slate-400'
-          }`}
-        >
-          {autoSpeak ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-          {autoSpeak ? msg.autoVoiceOn : msg.autoVoiceOff}
-        </button>
-
-        {countChoices.length > 1 && (
-          <div className="inline-flex items-center gap-1 bg-[#053742] p-1 rounded-xl border border-slate-700/70">
-            {countChoices.map(val => {
-              const active = limit === val;
-              return (
-                <button
-                  key={val}
-                  type="button"
-                  onClick={() => setLimit(val)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${
-                    active
-                      ? 'bg-[#d4ff00] text-[#032b35]'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  {val === 0 ? msg.allCountLabel(words.length) : msg.countOption(val)}
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
       {/* Progress */}
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-extrabold text-[#d4ff00] font-mono bg-[#d4ff00]/10 px-3 py-1 rounded-full border border-[#d4ff00]/20">
-          {idx + 1} / {deck.length}
-        </span>
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-extrabold text-[#d4ff00] font-mono bg-[#d4ff00]/10 px-3 py-1 rounded-full border border-[#d4ff00]/20">
+            {idx + 1} / {deck.length}
+          </span>
 
-        <span className="text-xs font-bold text-emerald-400">
-          {msg.correctCountLabel(correctCount)}
-        </span>
+          <span className="text-xs font-bold text-emerald-400">
+            {msg.correctCountLabel(correctCount)}
+          </span>
+        </div>
+
+        <ProgressBar progress={((idx + 1) / deck.length) * 100} size="sm" color="indigo" />
       </div>
-
-      <ProgressBar progress={((idx + 1) / deck.length) * 100} size="sm" color="indigo" />
 
       {/* Question Card */}
       <Card className="text-center space-y-5 bg-[#053742]/90 border-[#d4ff00]/25">

@@ -4,6 +4,22 @@ export type AppMessages = {
   docTitle: string;
   backAria: string;
   navHome: string;
+  settingsTitle: string;
+  settingsSubtitle: string;
+  settingsLangLabel: string;
+  settingsDirLabel: string;
+  settingsDirHint: string;
+  settingsAutoVoiceLabel: string;
+  settingsAutoVoiceHint: string;
+  settingsQuizLimitLabel: string;
+  settingsQuizLimitAll: string;
+  settingsResetTitle: string;
+  settingsResetHint: string;
+  settingsResetBtn: string;
+  settingsResetConfirmText: string;
+  settingsResetConfirmYes: string;
+  settingsResetConfirmCancel: string;
+  settingsResetDone: string;
   homeTitle: string;
   homeSubtitle: string;
   totalKnownSummary: (known: number, total: number) => string;
@@ -24,8 +40,6 @@ export type AppMessages = {
   passLabel: (pass: number, idx: number, total: number) => string;
   knownProgress: (known: number, total: number) => string;
   remainingLabel: (count: number) => string;
-  autoVoiceOn: string;
-  autoVoiceOff: string;
   resetWords: string;
   undoBtn: string;
   roundNotice: (pass: number, remaining: number) => string;
@@ -52,8 +66,6 @@ export type AppMessages = {
   quizDoneSummary: (correct: number, total: number) => string;
   retryMistakesBtn: (count: number) => string;
   mistakesHeading: (count: number) => string;
-  allCountLabel: (count: number) => string;
-  countOption: (count: number) => string;
   unitSubtitles: Record<number, string>;
 };
 
@@ -62,6 +74,22 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     docTitle: 'Lingo — Ingliz tili Flashcards va Quiz',
     backAria: 'Orqaga',
     navHome: 'Bosh sahifa',
+    settingsTitle: 'Sozlamalar',
+    settingsSubtitle: 'Ilova tili, yo‘nalish va mashq parametrlarini sozlang',
+    settingsLangLabel: 'Tarjima va interfeys tili',
+    settingsDirLabel: 'Tarjima yo‘nalishi',
+    settingsDirHint: 'Flashcards va Quiz uchun umumiy yo‘nalish',
+    settingsAutoVoiceLabel: 'Avtomatik talaffuz',
+    settingsAutoVoiceHint: 'Inglizcha so‘z chiqqanda ovozni avtomatik o‘qish',
+    settingsQuizLimitLabel: 'Quizdagi savollar soni',
+    settingsQuizLimitAll: 'Hammasi',
+    settingsResetTitle: 'Natijalarni tozalash',
+    settingsResetHint: 'Barcha yodlangan so‘zlar va Quiz ballarini nolga tushirish',
+    settingsResetBtn: 'Barcha natijalarni tozalash',
+    settingsResetConfirmText: 'Haqiqatan ham barcha progressni o‘chirmoqchimisiz?',
+    settingsResetConfirmYes: 'Ha, tozalash',
+    settingsResetConfirmCancel: 'Bekor qilish',
+    settingsResetDone: 'Barcha natijalar tozalandi.',
     homeTitle: 'Lingo · Navigate A1',
     homeSubtitle: '10 ta bo‘lim · 531 ta so‘z. O‘rganish rejimini tanlang:',
     totalKnownSummary: (known, total) => `Yodlangan: ${known} / ${total} so‘z`,
@@ -73,7 +101,7 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     flashcardsLabel: 'Flashcards',
     quizLabel: 'Quiz',
     flashcardsDesc: 'Bilmagan so‘zlaringiz “Bilaman” bosilguncha qayta chiqadi.',
-    quizDesc: 'Yo‘nalishni o‘zingiz tanlab test orqali bilimingizni sinang.',
+    quizDesc: 'Tanlangan yo‘nalish bo‘yicha bilimingizni testda sinang.',
     quizCompletedUnits: (done, total) => `${done} / ${total} bo‘lim`,
     filterByTopic: 'Mavzu:',
     allTopics: count => `Barchasi (${count})`,
@@ -82,8 +110,6 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     passLabel: (pass, idx, total) => `${pass}-urinish · ${idx}/${total}`,
     knownProgress: (known, total) => `✓ ${known}/${total}`,
     remainingLabel: count => `↺ Qoldi: ${count}`,
-    autoVoiceOn: 'Avto-ovoz: Yoqilgan',
-    autoVoiceOff: 'Avto-ovoz: O‘chiq',
     resetWords: '0 dan boshlash',
     undoBtn: 'Bekor qilish',
     roundNotice: (pass, remaining) =>
@@ -112,8 +138,6 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
       `${total} ta savoldan ${correct} tasiga to‘g‘ri javob berdingiz`,
     retryMistakesBtn: count => `Xatolarni ishlash (${count})`,
     mistakesHeading: count => `Xato qilingan so‘zlar (${count} ta)`,
-    allCountLabel: count => `Hammasi (${count})`,
-    countOption: count => `${count} ta`,
     unitSubtitles: {
       1: 'Ilk uchrashuvlar',
       2: 'Savollar',
@@ -131,6 +155,22 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     docTitle: 'Lingo — Карточки и тесты по английскому',
     backAria: 'Назад',
     navHome: 'Главная',
+    settingsTitle: 'Настройки',
+    settingsSubtitle: 'Язык, направление перевода и параметры обучения',
+    settingsLangLabel: 'Язык интерфейса и перевода',
+    settingsDirLabel: 'Направление перевода',
+    settingsDirHint: 'Общее направление для карточек и теста',
+    settingsAutoVoiceLabel: 'Автоозвучка',
+    settingsAutoVoiceHint: 'Автоматически озвучивать английские слова',
+    settingsQuizLimitLabel: 'Количество вопросов в тесте',
+    settingsQuizLimitAll: 'Все',
+    settingsResetTitle: 'Сброс прогресса',
+    settingsResetHint: 'Удалить все выученные слова и результаты тестов',
+    settingsResetBtn: 'Сбросить весь прогресс',
+    settingsResetConfirmText: 'Вы уверены, что хотите сбросить весь прогресс?',
+    settingsResetConfirmYes: 'Да, сбросить',
+    settingsResetConfirmCancel: 'Отмена',
+    settingsResetDone: 'Весь прогресс сброшен.',
     homeTitle: 'Lingo · Navigate A1',
     homeSubtitle: '10 разделов · 531 слово. Выберите режим обучения:',
     totalKnownSummary: (known, total) => `Выучено: ${known} / ${total} слов`,
@@ -142,7 +182,7 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     flashcardsLabel: 'Карточки',
     quizLabel: 'Тест',
     flashcardsDesc: 'Незнакомые слова повторяются, пока вы не нажмёте «Знаю».',
-    quizDesc: 'Выберите направление перевода и проверьте свои знания.',
+    quizDesc: 'Проверьте свои знания в тесте по выбранному направлению.',
     quizCompletedUnits: (done, total) => `${done} / ${total} разделов`,
     filterByTopic: 'Тема:',
     allTopics: count => `Все слова (${count})`,
@@ -151,8 +191,6 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     passLabel: (pass, idx, total) => `Круг ${pass} · ${idx}/${total}`,
     knownProgress: (known, total) => `✓ ${known}/${total}`,
     remainingLabel: count => `↺ Осталось: ${count}`,
-    autoVoiceOn: 'Автоозвучка: Вкл',
-    autoVoiceOff: 'Автоозвучка: Выкл',
     resetWords: 'Начать заново',
     undoBtn: 'Отменить',
     roundNotice: (pass, remaining) =>
@@ -181,8 +219,6 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
       `Вы правильно ответили на ${correct} из ${total} вопросов`,
     retryMistakesBtn: count => `Повторить ошибки (${count})`,
     mistakesHeading: count => `Ошибки (${count})`,
-    allCountLabel: count => `Все (${count})`,
-    countOption: count => `${count} шт.`,
     unitSubtitles: {
       1: 'Первые встречи',
       2: 'Вопросы',

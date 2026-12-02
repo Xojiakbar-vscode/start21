@@ -2,10 +2,12 @@ import type { StudyDirection, VocabLang, VocabWord } from '../types/vocabGame';
 
 const LANG_KEY = 'lingo_lang_v1';
 const AUTO_SPEAK_KEY = 'lingo_autospeak_v1';
-const FLASH_DIR_KEY = 'lingo_flash_dir_v1';
-const QUIZ_DIR_KEY = 'lingo_quiz_dir_v1';
+const DIRECTION_KEY = 'lingo_direction_v1';
+const QUIZ_LIMIT_KEY = 'lingo_quiz_limit_v1';
 const FLASH_KNOWN_KEY = 'lingo_flash_known_dir_v1';
 const QUIZ_BEST_KEY = 'lingo_quiz_best_v1';
+
+export type QuizLimitOption = 0 | 10 | 20;
 
 export function shuffleArray<T>(arr: T[]): T[] {
   const copy = arr.slice();
@@ -57,19 +59,35 @@ export function saveAutoSpeak(enabled: boolean): void {
   }
 }
 
-export function loadDirection(mode: 'flash' | 'quiz'): StudyDirection {
+export function loadDirection(): StudyDirection {
   try {
-    const key = mode === 'flash' ? FLASH_DIR_KEY : QUIZ_DIR_KEY;
-    return localStorage.getItem(key) === 'tr-to-en' ? 'tr-to-en' : 'en-to-tr';
+    return localStorage.getItem(DIRECTION_KEY) === 'tr-to-en' ? 'tr-to-en' : 'en-to-tr';
   } catch {
     return 'en-to-tr';
   }
 }
 
-export function saveDirection(mode: 'flash' | 'quiz', dir: StudyDirection): void {
+export function saveDirection(dir: StudyDirection): void {
   try {
-    const key = mode === 'flash' ? FLASH_DIR_KEY : QUIZ_DIR_KEY;
-    localStorage.setItem(key, dir);
+    localStorage.setItem(DIRECTION_KEY, dir);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function loadQuizLimit(): QuizLimitOption {
+  try {
+    const num = Number(localStorage.getItem(QUIZ_LIMIT_KEY));
+    if (num === 10 || num === 20) return num;
+    return 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function saveQuizLimit(limit: QuizLimitOption): void {
+  try {
+    localStorage.setItem(QUIZ_LIMIT_KEY, String(limit));
   } catch {
     // ignore storage errors
   }
@@ -116,6 +134,15 @@ export function loadQuizBestMap(): QuizBestMap {
 export function saveQuizBestMap(map: QuizBestMap): void {
   try {
     localStorage.setItem(QUIZ_BEST_KEY, JSON.stringify(map));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function clearAllStudyProgress(): void {
+  try {
+    localStorage.removeItem(FLASH_KNOWN_KEY);
+    localStorage.removeItem(QUIZ_BEST_KEY);
   } catch {
     // ignore storage errors
   }

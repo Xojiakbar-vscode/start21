@@ -4,17 +4,23 @@ import navigateUnitsData from './data/navigateA1.json';
 import type { StudyDirection, VocabLang, VocabUnit } from './types/vocabGame';
 import { getMessages } from './utils/i18n';
 import {
+  clearAllStudyProgress,
   flashKnownKey,
+  loadAutoSpeak,
   loadDirection,
   loadFlashKnownMap,
   loadQuizBestMap,
+  loadQuizLimit,
   loadSavedLang,
+  saveAutoSpeak,
   saveDirection,
   saveFlashKnownMap,
   saveLang,
   saveQuizBestMap,
+  saveQuizLimit,
   type FlashKnownMap,
   type QuizBestMap,
+  type QuizLimitOption,
 } from './utils/vocabGameUtils';
 import { stopSpeech } from './utils/speech';
 import { Header } from './components/layout/Header';
@@ -23,18 +29,23 @@ import { Card } from './components/ui/Card';
 import { ProgressBar } from './components/ui/ProgressBar';
 import { VocabFlashcards } from './components/vocab-games/VocabFlashcards';
 import { VocabQuiz } from './components/vocab-games/VocabQuiz';
+import { SettingsView } from './components/settings/SettingsView';
 
 const UNITS = navigateUnitsData as VocabUnit[];
 
 export function App() {
   const [lang, setLang] = useState<VocabLang>(loadSavedLang);
+  const [direction, setDirection] = useState<StudyDirection>(loadDirection);
+  const [autoSpeak, setAutoSpeak] = useState<boolean>(loadAutoSpeak);
+  const [quizLimit, setQuizLimit] = useState<QuizLimitOption>(loadQuizLimit);
+
   const [activeTab, setActiveTab] = useState<AppTab>('home');
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [resetVersion, setResetVersion] = useState(0);
   const [flashUnitId, setFlashUnitId] = useState<number | null>(null);
   const [quizUnitId, setQuizUnitId] = useState<number | null>(null);
   const [groupFilter, setGroupFilter] = useState<number>(-1);
 
-  const [flashDir, setFlashDir] = useState<StudyDirection>(() => loadDirection('flash'));
-  const [quizDir, setQuizDir] = useState<StudyDirection>(() => loadDirection('quiz'));
   const [flashKnownMap, setFlashKnownMap] = useState<FlashKnownMap>(loadFlashKnownMap);
   const [quizBestMap, setQuizBestMap] = useState<QuizBestMap>(loadQuizBestMap);
 
@@ -64,14 +75,14 @@ export function App() {
 
   const activeKnownSet = useMemo(() => {
     if (!activeUnit) return new Set<number>();
-    const key = flashKnownKey(activeUnit.id, flashDir);
+    const key = flashKnownKey(activeUnit.id, direction);
     return new Set(flashKnownMap[key] || []);
-  }, [activeUnit, flashDir, flashKnownMap]);
+  }, [activeUnit, direction, flashKnownMap]);
 
   const handleMarkKnown = useCallback(
     (wordId: number) => {
       if (!activeUnit) return;
-      const key = flashKnownKey(activeUnit.id, flashDir);
+      const key = flashKnownKey(activeUnit.id, direction);
       setFlashKnownMap(prev => {
         const list = prev[key] || [];
         if (list.includes(wordId)) return prev;
@@ -80,13 +91,13 @@ export function App() {
         return nextMap;
       });
     },
-    [activeUnit, flashDir]
+    [activeUnit, direction]
   );
 
   const handleUnmarkKnown = useCallback(
     (wordId: number) => {
       if (!activeUnit) return;
-      const key = flashKnownKey(activeUnit.id, flashDir);
+      const key = flashKnownKey(activeUnit.id, direction);
       setFlashKnownMap(prev => {
         const list = prev[key] || [];
         if (!list.includes(wordId)) return prev;
@@ -95,13 +106,13 @@ export function App() {
         return nextMap;
       });
     },
-    [activeUnit, flashDir]
+    [activeUnit, direction]
   );
 
   const handleResetKnown = useCallback(
     (wordIds: number[]) => {
       if (!activeUnit) return;
-      const key = flashKnownKey(activeUnit.id, flashDir);
+      const key = flashKnownKey(activeUnit.id, direction);
       const removeSet = new Set(wordIds);
       setFlashKnownMap(prev => {
         const list = prev[key] || [];
@@ -110,7 +121,7 @@ export function App() {
         return nextMap;
       });
     },
-    [activeUnit, flashDir]
+    [activeUnit, direction]
   );
 
   const handleFinishQuiz = useCallback(
@@ -127,25 +138,39 @@ export function App() {
     [activeUnit]
   );
 
-  const handleChangeFlashDir = (dir: StudyDirection) => {
-    stopSpeech();
-    setFlashDir(dir);
-    saveDirection('flash', dir);
-  };
-
-  const handleChangeQuizDir = (dir: StudyDirection) => {
-    stopSpeech();
-    setQuizDir(dir);
-    saveDirection('quiz', dir);
-  };
-
   const handleLangChange = (nextLang: VocabLang) => {
     setLang(nextLang);
     saveLang(nextLang);
   };
 
+  const handleDirectionChange = (dir: StudyDirection) => {
+    stopSpeech();
+    setDirection(dir);
+    saveDirection(dir);
+  };
+
+  const handleAutoSpeakChange = (enabled: boolean) => {
+    if (!enabled) stopSpeech();
+    setAutoSpeak(enabled);
+    saveAutoSpeak(enabled);
+  };
+
+  const handleQuizLimitChange = (nextLimit: QuizLimitOption) => {
+    setQuizLimit(nextLimit);
+    saveQuizLimit(nextLimit);
+  };
+
+  const handleResetAllProgress = () => {
+    stopSpeech();
+    clearAllStudyProgress();
+    setFlashKnownMap({});
+    setQuizBestMap({});
+    setResetVersion(v => v + 1);
+  };
+
   const handleSelectTab = (tab: AppTab) => {
     stopSpeech();
+    setIsSettingsOpen(false);
     if (tab === 'flash' && activeTab === 'flash') {
       setFlashUnitId(null);
     } else if (tab === 'quiz' && activeTab === 'quiz') {
@@ -158,6 +183,7 @@ export function App() {
 
   const handleOpenUnitInTab = (tab: 'flash' | 'quiz', unitId: number) => {
     stopSpeech();
+    setIsSettingsOpen(false);
     setGroupFilter(-1);
     if (tab === 'flash') {
       setFlashUnitId(unitId);
@@ -168,8 +194,12 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleBackInTab = () => {
+  const handleHeaderBack = () => {
     stopSpeech();
+    if (isSettingsOpen) {
+      setIsSettingsOpen(false);
+      return;
+    }
     setGroupFilter(-1);
     if (activeTab === 'flash') {
       setFlashUnitId(null);
@@ -179,20 +209,21 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const headerTitle =
-    activeTab === 'flash'
-      ? activeUnit
-        ? `${msg.unitHeader(activeUnit.id)} · ${msg.flashcardsLabel}`
-        : msg.flashcardsLabel
-      : activeTab === 'quiz'
-      ? activeUnit
-        ? `${msg.unitHeader(activeUnit.id)} · ${msg.quizLabel}`
-        : msg.quizLabel
-      : undefined;
+  const headerTitle = isSettingsOpen
+    ? msg.settingsTitle
+    : activeTab === 'flash'
+    ? activeUnit
+      ? `${msg.unitHeader(activeUnit.id)} · ${msg.flashcardsLabel}`
+      : msg.flashcardsLabel
+    : activeTab === 'quiz'
+    ? activeUnit
+      ? `${msg.unitHeader(activeUnit.id)} · ${msg.quizLabel}`
+      : msg.quizLabel
+    : undefined;
 
   const totalWordsAll = UNITS.reduce((s, u) => s + u.words.length, 0);
   const totalKnownFlash = UNITS.reduce(
-    (s, u) => s + (flashKnownMap[flashKnownKey(u.id, flashDir)]?.length || 0),
+    (s, u) => s + (flashKnownMap[flashKnownKey(u.id, direction)]?.length || 0),
     0
   );
   const overallFlashPercent = Math.round((totalKnownFlash / totalWordsAll) * 100);
@@ -217,7 +248,7 @@ export function App() {
       <div className="space-y-3">
         {UNITS.map(unit => {
           const flashDone =
-            flashKnownMap[flashKnownKey(unit.id, flashDir)]?.length || 0;
+            flashKnownMap[flashKnownKey(unit.id, direction)]?.length || 0;
           const quizBest = quizBestMap[unit.id] || 0;
           const pct =
             tab === 'flash'
@@ -317,125 +348,149 @@ export function App() {
     <div className="min-h-screen flex flex-col bg-[#032b35] text-slate-100 pb-24">
       <Header
         lang={lang}
-        onChangeLang={handleLangChange}
-        onBack={activeUnit ? handleBackInTab : undefined}
+        isSettingsOpen={isSettingsOpen}
+        onOpenSettings={() => {
+          stopSpeech();
+          setIsSettingsOpen(open => !open);
+        }}
+        onBack={isSettingsOpen || activeUnit ? handleHeaderBack : undefined}
         title={headerTitle}
         msg={msg}
       />
 
       <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-5 sm:px-6 sm:py-6">
-        {/* TAB 1: HOME */}
-        {activeTab === 'home' && (
-          <div className="space-y-5 animate-in fade-in duration-200">
-            <Card className="bg-gradient-to-br from-[#074351] via-[#053742] to-[#032b35] border-[#d4ff00]/25 p-5 sm:p-6 space-y-4">
-              <div className="space-y-1">
-                <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                  {msg.homeTitle}
-                </h1>
-                <p className="text-xs sm:text-sm text-slate-300">{msg.homeSubtitle}</p>
-              </div>
+        {isSettingsOpen && (
+          <SettingsView
+            lang={lang}
+            direction={direction}
+            autoSpeak={autoSpeak}
+            quizLimit={quizLimit}
+            msg={msg}
+            onChangeLang={handleLangChange}
+            onChangeDirection={handleDirectionChange}
+            onChangeAutoSpeak={handleAutoSpeakChange}
+            onChangeQuizLimit={handleQuizLimitChange}
+            onResetAllProgress={handleResetAllProgress}
+          />
+        )}
 
-              <div className="space-y-2 pt-1">
-                <div className="flex items-center justify-between text-xs font-extrabold">
-                  <span className="inline-flex items-center gap-1.5 text-[#d4ff00]">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    {msg.totalKnownSummary(totalKnownFlash, totalWordsAll)}
-                  </span>
-                  <span className="text-slate-300">{overallFlashPercent}%</span>
+        <div className={isSettingsOpen ? 'hidden' : ''}>
+          {/* TAB 1: HOME */}
+          {activeTab === 'home' && (
+            <div className="space-y-5 animate-in fade-in duration-200">
+              <Card className="bg-gradient-to-br from-[#074351] via-[#053742] to-[#032b35] border-[#d4ff00]/25 p-5 sm:p-6 space-y-4">
+                <div className="space-y-1">
+                  <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                    {msg.homeTitle}
+                  </h1>
+                  <p className="text-xs sm:text-sm text-slate-300">{msg.homeSubtitle}</p>
                 </div>
-                <ProgressBar
-                  progress={overallFlashPercent}
-                  size="md"
-                  color={overallFlashPercent === 100 ? 'emerald' : 'indigo'}
-                />
-              </div>
-            </Card>
 
-            {/* Two Primary App Mode Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <button
-                type="button"
-                onClick={() => handleSelectTab('flash')}
-                className="p-6 rounded-3xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/25 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-3 shadow-xl"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center text-[#d4ff00]">
-                    <Layers className="w-6 h-6" />
+                <div className="space-y-2 pt-1">
+                  <div className="flex items-center justify-between text-xs font-extrabold">
+                    <span className="inline-flex items-center gap-1.5 text-[#d4ff00]">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                      {msg.totalKnownSummary(totalKnownFlash, totalWordsAll)}
+                    </span>
+                    <span className="text-slate-300">{overallFlashPercent}%</span>
                   </div>
-                  <span className="text-xs font-black text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
-                    {totalKnownFlash}/{totalWordsAll}
-                  </span>
+                  <ProgressBar
+                    progress={overallFlashPercent}
+                    size="md"
+                    color={overallFlashPercent === 100 ? 'emerald' : 'indigo'}
+                  />
                 </div>
-                <div>
-                  <h2 className="text-xl font-black text-white">{msg.flashcardsLabel}</h2>
-                  <p className="text-xs text-slate-300 mt-1">{msg.flashcardsDesc}</p>
-                </div>
-              </button>
+              </Card>
 
-              <button
-                type="button"
-                onClick={() => handleSelectTab('quiz')}
-                className="p-6 rounded-3xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/25 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-3 shadow-xl"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center text-[#d4ff00]">
-                    <HelpCircle className="w-6 h-6" />
+              {/* Two Primary App Mode Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab('flash')}
+                  className="p-6 rounded-3xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/25 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-3 shadow-xl"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center text-[#d4ff00]">
+                      <Layers className="w-6 h-6" />
+                    </div>
+                    <span className="text-xs font-black text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
+                      {totalKnownFlash}/{totalWordsAll}
+                    </span>
                   </div>
-                  <span className="text-xs font-black text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
-                    {msg.quizCompletedUnits(completedQuizUnits, UNITS.length)}
-                  </span>
-                </div>
-                <div>
-                  <h2 className="text-xl font-black text-white">{msg.quizLabel}</h2>
-                  <p className="text-xs text-slate-300 mt-1">{msg.quizDesc}</p>
-                </div>
-              </button>
+                  <div>
+                    <h2 className="text-xl font-black text-white">{msg.flashcardsLabel}</h2>
+                    <p className="text-xs text-slate-300 mt-1">{msg.flashcardsDesc}</p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab('quiz')}
+                  className="p-6 rounded-3xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/25 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-3 shadow-xl"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center text-[#d4ff00]">
+                      <HelpCircle className="w-6 h-6" />
+                    </div>
+                    <span className="text-xs font-black text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
+                      {msg.quizCompletedUnits(completedQuizUnits, UNITS.length)}
+                    </span>
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-black text-white">{msg.quizLabel}</h2>
+                    <p className="text-xs text-slate-300 mt-1">{msg.quizDesc}</p>
+                  </div>
+                </button>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* TAB 2: FLASHCARDS */}
-        {activeTab === 'flash' && !activeUnit && renderUnitList('flash')}
+          {/* TAB 2: FLASHCARDS */}
+          {activeTab === 'flash' && !activeUnit && renderUnitList('flash')}
 
-        {activeTab === 'flash' && activeUnit && (
-          <div className="space-y-4 animate-in fade-in duration-200">
-            {renderTopicFilter(activeUnit)}
-            <VocabFlashcards
-              key={`flash-${activeUnit.id}-${groupFilter}`}
-              words={activeWords}
-              lang={lang}
-              msg={msg}
-              direction={flashDir}
-              onChangeDirection={handleChangeFlashDir}
-              knownIds={activeKnownSet}
-              onMarkKnown={handleMarkKnown}
-              onUnmarkKnown={handleUnmarkKnown}
-              onResetKnown={handleResetKnown}
-              onSwitchToQuiz={() => handleOpenUnitInTab('quiz', activeUnit.id)}
-              onBack={handleBackInTab}
-            />
-          </div>
-        )}
+          {activeTab === 'flash' && activeUnit && (
+            <div className="space-y-4 animate-in fade-in duration-200">
+              {renderTopicFilter(activeUnit)}
+              <VocabFlashcards
+                key={`flash-${activeUnit.id}-${groupFilter}-${resetVersion}`}
+                words={activeWords}
+                lang={lang}
+                msg={msg}
+                direction={direction}
+                autoSpeak={autoSpeak}
+                isPaused={isSettingsOpen}
+                knownIds={activeKnownSet}
+                onMarkKnown={handleMarkKnown}
+                onUnmarkKnown={handleUnmarkKnown}
+                onResetKnown={handleResetKnown}
+                onSwitchToQuiz={() => handleOpenUnitInTab('quiz', activeUnit.id)}
+                onBack={handleHeaderBack}
+              />
+            </div>
+          )}
 
-        {/* TAB 3: QUIZ */}
-        {activeTab === 'quiz' && !activeUnit && renderUnitList('quiz')}
+          {/* TAB 3: QUIZ */}
+          {activeTab === 'quiz' && !activeUnit && renderUnitList('quiz')}
 
-        {activeTab === 'quiz' && activeUnit && (
-          <div className="space-y-4 animate-in fade-in duration-200">
-            {renderTopicFilter(activeUnit)}
-            <VocabQuiz
-              key={`quiz-${activeUnit.id}-${groupFilter}`}
-              words={activeWords}
-              allUnitWords={activeUnit.words}
-              lang={lang}
-              msg={msg}
-              direction={quizDir}
-              onChangeDirection={handleChangeQuizDir}
-              onFinishQuiz={handleFinishQuiz}
-              onBack={handleBackInTab}
-            />
-          </div>
-        )}
+          {activeTab === 'quiz' && activeUnit && (
+            <div className="space-y-4 animate-in fade-in duration-200">
+              {renderTopicFilter(activeUnit)}
+              <VocabQuiz
+                key={`quiz-${activeUnit.id}-${groupFilter}-${resetVersion}`}
+                words={activeWords}
+                allUnitWords={activeUnit.words}
+                lang={lang}
+                msg={msg}
+                direction={direction}
+                autoSpeak={autoSpeak}
+                isPaused={isSettingsOpen}
+                limit={quizLimit}
+                onFinishQuiz={handleFinishQuiz}
+                onBack={handleHeaderBack}
+              />
+            </div>
+          )}
+        </div>
       </main>
 
       <BottomNavigation
