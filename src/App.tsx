@@ -1,22 +1,20 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
-import { BookOpen, CheckCircle2, ChevronRight } from 'lucide-react';
+import { BookOpen, CheckCircle2, ChevronRight, Layers, HelpCircle } from 'lucide-react';
 import navigateUnitsData from './data/navigateA1.json';
-import type {
-  QuizFlashMode,
-  UnitModeProgress,
-  VocabLang,
-  VocabUnit,
-} from './types/vocabGame';
+import type { StudyDirection, VocabLang, VocabUnit } from './types/vocabGame';
 import { getMessages } from './utils/i18n';
 import {
-  createDefaultModeProgress,
-  loadAllStageProgress,
+  flashKnownKey,
+  loadDirection,
+  loadFlashKnownMap,
+  loadQuizBestMap,
   loadSavedLang,
-  progressKey,
-  saveAllStageProgress,
+  saveDirection,
+  saveFlashKnownMap,
   saveLang,
-  TOTAL_STAGES,
-  type AllStageProgress,
+  saveQuizBestMap,
+  type FlashKnownMap,
+  type QuizBestMap,
 } from './utils/vocabGameUtils';
 import { stopSpeech } from './utils/speech';
 import { Header } from './components/layout/Header';
@@ -34,8 +32,11 @@ export function App() {
   const [flashUnitId, setFlashUnitId] = useState<number | null>(null);
   const [quizUnitId, setQuizUnitId] = useState<number | null>(null);
   const [groupFilter, setGroupFilter] = useState<number>(-1);
-  const [stageProgress, setStageProgress] =
-    useState<AllStageProgress>(loadAllStageProgress);
+
+  const [flashDir, setFlashDir] = useState<StudyDirection>(() => loadDirection('flash'));
+  const [quizDir, setQuizDir] = useState<StudyDirection>(() => loadDirection('quiz'));
+  const [flashKnownMap, setFlashKnownMap] = useState<FlashKnownMap>(loadFlashKnownMap);
+  const [quizBestMap, setQuizBestMap] = useState<QuizBestMap>(loadQuizBestMap);
 
   const msg = useMemo(() => getMessages(lang), [lang]);
 
@@ -61,119 +62,82 @@ export function App() {
     return activeUnit.words.filter(w => w.groupIndex === groupFilter);
   }, [activeUnit, groupFilter]);
 
-  const getModeProg = useCallback(
-    (unitId: number, m: QuizFlashMode): UnitModeProgress => {
-      return stageProgress[progressKey(unitId, m)] || createDefaultModeProgress();
-    },
-    [stageProgress]
-  );
+  const activeKnownSet = useMemo(() => {
+    if (!activeUnit) return new Set<number>();
+    const key = flashKnownKey(activeUnit.id, flashDir);
+    return new Set(flashKnownMap[key] || []);
+  }, [activeUnit, flashDir, flashKnownMap]);
 
-  const updateModeProg = useCallback(
-    (
-      unitId: number,
-      m: QuizFlashMode,
-      updater: (prev: UnitModeProgress) => UnitModeProgress
-    ) => {
-      setStageProgress(prev => {
-        const key = progressKey(unitId, m);
-        const current = prev[key] || createDefaultModeProgress();
-        const nextProg = updater(current);
-        const nextAll = { ...prev, [key]: nextProg };
-        saveAllStageProgress(nextAll);
-        return nextAll;
-      });
-    },
-    []
-  );
-
-  const handleSelectStage = useCallback(
-    (m: QuizFlashMode, stage: number) => {
+  const handleMarkKnown = useCallback(
+    (wordId: number) => {
       if (!activeUnit) return;
-      updateModeProg(activeUnit.id, m, prev => ({
-        ...prev,
-        currentStage: Math.min(TOTAL_STAGES, Math.max(1, stage)),
-      }));
-    },
-    [activeUnit, updateModeProg]
-  );
-
-  const handleCompleteStage = useCallback(
-    (m: QuizFlashMode, stage: number) => {
-      if (!activeUnit) return;
-      updateModeProg(activeUnit.id, m, prev => {
-        if (prev.completedStages.includes(stage)) return prev;
-        return {
-          ...prev,
-          completedStages: [...prev.completedStages, stage].sort((a, b) => a - b),
-        };
-      });
-    },
-    [activeUnit, updateModeProg]
-  );
-
-  const handleMarkFlashKnown = useCallback(
-    (stage: number, wordId: number) => {
-      if (!activeUnit) return;
-      updateModeProg(activeUnit.id, 'flash', prev => {
-        const list = prev.stageKnownIds[stage] || [];
+      const key = flashKnownKey(activeUnit.id, flashDir);
+      setFlashKnownMap(prev => {
+        const list = prev[key] || [];
         if (list.includes(wordId)) return prev;
-        return {
-          ...prev,
-          stageKnownIds: {
-            ...prev.stageKnownIds,
-            [stage]: [...list, wordId],
-          },
-        };
+        const nextMap = { ...prev, [key]: [...list, wordId] };
+        saveFlashKnownMap(nextMap);
+        return nextMap;
       });
     },
-    [activeUnit, updateModeProg]
+    [activeUnit, flashDir]
   );
 
-  const handleUnmarkFlashKnown = useCallback(
-    (stage: number, wordId: number) => {
+  const handleUnmarkKnown = useCallback(
+    (wordId: number) => {
       if (!activeUnit) return;
-      updateModeProg(activeUnit.id, 'flash', prev => {
-        const list = prev.stageKnownIds[stage] || [];
+      const key = flashKnownKey(activeUnit.id, flashDir);
+      setFlashKnownMap(prev => {
+        const list = prev[key] || [];
         if (!list.includes(wordId)) return prev;
-        return {
-          ...prev,
-          completedStages: prev.completedStages.filter(s => s !== stage),
-          stageKnownIds: {
-            ...prev.stageKnownIds,
-            [stage]: list.filter(id => id !== wordId),
-          },
-        };
+        const nextMap = { ...prev, [key]: list.filter(id => id !== wordId) };
+        saveFlashKnownMap(nextMap);
+        return nextMap;
       });
     },
-    [activeUnit, updateModeProg]
+    [activeUnit, flashDir]
   );
 
-  const handleResetFlashStage = useCallback(
-    (stage: number, wordIds: number[]) => {
+  const handleResetKnown = useCallback(
+    (wordIds: number[]) => {
       if (!activeUnit) return;
+      const key = flashKnownKey(activeUnit.id, flashDir);
       const removeSet = new Set(wordIds);
-      updateModeProg(activeUnit.id, 'flash', prev => {
-        const list = prev.stageKnownIds[stage] || [];
-        return {
-          ...prev,
-          completedStages: prev.completedStages.filter(s => s !== stage),
-          stageKnownIds: {
-            ...prev.stageKnownIds,
-            [stage]: list.filter(id => !removeSet.has(id)),
-          },
-        };
+      setFlashKnownMap(prev => {
+        const list = prev[key] || [];
+        const nextMap = { ...prev, [key]: list.filter(id => !removeSet.has(id)) };
+        saveFlashKnownMap(nextMap);
+        return nextMap;
       });
     },
-    [activeUnit, updateModeProg]
+    [activeUnit, flashDir]
   );
 
-  const handleResetAllStages = useCallback(
-    (m: QuizFlashMode) => {
+  const handleFinishQuiz = useCallback(
+    (percent: number) => {
       if (!activeUnit) return;
-      updateModeProg(activeUnit.id, m, () => createDefaultModeProgress());
+      const uid = activeUnit.id;
+      setQuizBestMap(prev => {
+        const best = Math.max(prev[uid] || 0, percent);
+        const nextMap = { ...prev, [uid]: best };
+        saveQuizBestMap(nextMap);
+        return nextMap;
+      });
     },
-    [activeUnit, updateModeProg]
+    [activeUnit]
   );
+
+  const handleChangeFlashDir = (dir: StudyDirection) => {
+    stopSpeech();
+    setFlashDir(dir);
+    saveDirection('flash', dir);
+  };
+
+  const handleChangeQuizDir = (dir: StudyDirection) => {
+    stopSpeech();
+    setQuizDir(dir);
+    saveDirection('quiz', dir);
+  };
 
   const handleLangChange = (nextLang: VocabLang) => {
     setLang(nextLang);
@@ -226,35 +190,24 @@ export function App() {
         : msg.quizLabel
       : undefined;
 
-  const totalFlashDone = UNITS.reduce(
-    (sum, u) => sum + getModeProg(u.id, 'flash').completedStages.length,
+  const totalWordsAll = UNITS.reduce((s, u) => s + u.words.length, 0);
+  const totalKnownFlash = UNITS.reduce(
+    (s, u) => s + (flashKnownMap[flashKnownKey(u.id, flashDir)]?.length || 0),
     0
   );
-  const totalQuizDone = UNITS.reduce(
-    (sum, u) => sum + getModeProg(u.id, 'quiz').completedStages.length,
-    0
-  );
-  const totalDone = totalFlashDone + totalQuizDone;
-  const totalPossiblePerMode = UNITS.length * TOTAL_STAGES;
-  const totalPossibleAll = totalPossiblePerMode * 2;
-  const overallPercent = Math.round((totalDone / totalPossibleAll) * 100);
-
-  const flashProg = activeUnit
-    ? getModeProg(activeUnit.id, 'flash')
-    : createDefaultModeProgress();
-  const quizProg = activeUnit
-    ? getModeProg(activeUnit.id, 'quiz')
-    : createDefaultModeProgress();
-  const activeFlashKnownSet = useMemo(
-    () => new Set(flashProg.stageKnownIds[flashProg.currentStage] || []),
-    [flashProg.currentStage, flashProg.stageKnownIds]
-  );
+  const overallFlashPercent = Math.round((totalKnownFlash / totalWordsAll) * 100);
+  const completedQuizUnits = UNITS.filter(u => (quizBestMap[u.id] || 0) > 0).length;
 
   const renderUnitList = (tab: 'flash' | 'quiz') => (
     <div className="space-y-4 animate-in fade-in duration-200">
       <div className="space-y-1">
-        <h1 className="text-xl sm:text-2xl font-black text-white">
-          {tab === 'flash' ? `🃏 ${msg.flashcardsLabel}` : `📝 ${msg.quizLabel}`}
+        <h1 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+          {tab === 'flash' ? (
+            <Layers className="w-6 h-6 text-[#d4ff00]" />
+          ) : (
+            <HelpCircle className="w-6 h-6 text-[#d4ff00]" />
+          )}
+          <span>{tab === 'flash' ? msg.flashcardsLabel : msg.quizLabel}</span>
         </h1>
         <p className="text-xs text-slate-300">
           {tab === 'flash' ? msg.flashTabSubtitle : msg.quizTabSubtitle}
@@ -263,8 +216,20 @@ export function App() {
 
       <div className="space-y-3">
         {UNITS.map(unit => {
-          const doneStages = getModeProg(unit.id, tab).completedStages.length;
-          const pct = Math.round((doneStages / TOTAL_STAGES) * 100);
+          const flashDone =
+            flashKnownMap[flashKnownKey(unit.id, flashDir)]?.length || 0;
+          const quizBest = quizBestMap[unit.id] || 0;
+          const pct =
+            tab === 'flash'
+              ? Math.round((flashDone / unit.words.length) * 100)
+              : quizBest;
+          const badgeText =
+            tab === 'flash'
+              ? `${flashDone}/${unit.words.length}`
+              : quizBest > 0
+              ? `${quizBest}%`
+              : '';
+
           return (
             <button
               key={unit.id}
@@ -292,14 +257,16 @@ export function App() {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-xs font-extrabold text-[#d4ff00] font-mono">
-                    {doneStages}/{TOTAL_STAGES}
-                  </span>
+                  {badgeText && (
+                    <span className="text-xs font-extrabold text-[#d4ff00] font-mono">
+                      {badgeText}
+                    </span>
+                  )}
                   <ChevronRight className="w-4 h-4 text-slate-400" />
                 </div>
               </div>
 
-              {doneStages > 0 && (
+              {pct > 0 && (
                 <ProgressBar
                   progress={pct}
                   size="sm"
@@ -357,7 +324,7 @@ export function App() {
       />
 
       <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-5 sm:px-6 sm:py-6">
-        {/* TAB 1: HOME (Minimal & Clean) */}
+        {/* TAB 1: HOME */}
         {activeTab === 'home' && (
           <div className="space-y-5 animate-in fade-in duration-200">
             <Card className="bg-gradient-to-br from-[#074351] via-[#053742] to-[#032b35] border-[#d4ff00]/25 p-5 sm:p-6 space-y-4">
@@ -372,14 +339,14 @@ export function App() {
                 <div className="flex items-center justify-between text-xs font-extrabold">
                   <span className="inline-flex items-center gap-1.5 text-[#d4ff00]">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    {msg.totalUnitsDone(totalDone, totalPossibleAll)}
+                    {msg.totalKnownSummary(totalKnownFlash, totalWordsAll)}
                   </span>
-                  <span className="text-slate-300">{overallPercent}%</span>
+                  <span className="text-slate-300">{overallFlashPercent}%</span>
                 </div>
                 <ProgressBar
-                  progress={overallPercent}
+                  progress={overallFlashPercent}
                   size="md"
-                  color={overallPercent === 100 ? 'emerald' : 'indigo'}
+                  color={overallFlashPercent === 100 ? 'emerald' : 'indigo'}
                 />
               </div>
             </Card>
@@ -392,9 +359,11 @@ export function App() {
                 className="p-6 rounded-3xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/25 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-3 shadow-xl"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-4xl">🃏</span>
+                  <div className="w-11 h-11 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center text-[#d4ff00]">
+                    <Layers className="w-6 h-6" />
+                  </div>
                   <span className="text-xs font-black text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
-                    {msg.stagesShort(totalFlashDone, totalPossiblePerMode)}
+                    {totalKnownFlash}/{totalWordsAll}
                   </span>
                 </div>
                 <div>
@@ -409,9 +378,11 @@ export function App() {
                 className="p-6 rounded-3xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/25 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-3 shadow-xl"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-4xl">📝</span>
+                  <div className="w-11 h-11 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center text-[#d4ff00]">
+                    <HelpCircle className="w-6 h-6" />
+                  </div>
                   <span className="text-xs font-black text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
-                    {msg.stagesShort(totalQuizDone, totalPossiblePerMode)}
+                    {msg.quizCompletedUnits(completedQuizUnits, UNITS.length)}
                   </span>
                 </div>
                 <div>
@@ -420,20 +391,10 @@ export function App() {
                 </div>
               </button>
             </div>
-
-            {/* Compact 10-Stage Cycle Rule */}
-            <div className="bg-[#053742]/70 border border-slate-700/60 rounded-2xl p-4 space-y-1 text-center">
-              <div className="text-xs font-black text-[#d4ff00]">
-                {msg.stageCycleSummary}
-              </div>
-              <div className="text-xs text-slate-300">
-                {msg.stagesEnToTr} · {msg.stagesTrToEn}
-              </div>
-            </div>
           </div>
         )}
 
-        {/* TAB 2: FLASHCARDS -> First show Units 1..10, then words inside selected Unit */}
+        {/* TAB 2: FLASHCARDS */}
         {activeTab === 'flash' && !activeUnit && renderUnitList('flash')}
 
         {activeTab === 'flash' && activeUnit && (
@@ -442,28 +403,21 @@ export function App() {
             <VocabFlashcards
               key={`flash-${activeUnit.id}-${groupFilter}`}
               words={activeWords}
-              unitTotalCount={activeUnit.words.length}
-              unitKnownCount={activeFlashKnownSet.size}
-              isFiltered={groupFilter >= 0}
               lang={lang}
               msg={msg}
-              currentStage={flashProg.currentStage}
-              completedStages={flashProg.completedStages}
-              knownIds={activeFlashKnownSet}
-              onSelectStage={stage => handleSelectStage('flash', stage)}
-              onMarkKnown={handleMarkFlashKnown}
-              onUnmarkKnown={handleUnmarkFlashKnown}
-              onCompleteStage={stage => handleCompleteStage('flash', stage)}
-              onResetStage={handleResetFlashStage}
-              onResetAllStages={() => handleResetAllStages('flash')}
-              onSwitchToAllWords={() => setGroupFilter(-1)}
+              direction={flashDir}
+              onChangeDirection={handleChangeFlashDir}
+              knownIds={activeKnownSet}
+              onMarkKnown={handleMarkKnown}
+              onUnmarkKnown={handleUnmarkKnown}
+              onResetKnown={handleResetKnown}
               onSwitchToQuiz={() => handleOpenUnitInTab('quiz', activeUnit.id)}
               onBack={handleBackInTab}
             />
           </div>
         )}
 
-        {/* TAB 3: QUIZ -> First show Units 1..10, then quiz inside selected Unit */}
+        {/* TAB 3: QUIZ */}
         {activeTab === 'quiz' && !activeUnit && renderUnitList('quiz')}
 
         {activeTab === 'quiz' && activeUnit && (
@@ -475,11 +429,9 @@ export function App() {
               allUnitWords={activeUnit.words}
               lang={lang}
               msg={msg}
-              currentStage={quizProg.currentStage}
-              completedStages={quizProg.completedStages}
-              onSelectStage={stage => handleSelectStage('quiz', stage)}
-              onCompleteStage={stage => handleCompleteStage('quiz', stage)}
-              onResetAllStages={() => handleResetAllStages('quiz')}
+              direction={quizDir}
+              onChangeDirection={handleChangeQuizDir}
+              onFinishQuiz={handleFinishQuiz}
               onBack={handleBackInTab}
             />
           </div>

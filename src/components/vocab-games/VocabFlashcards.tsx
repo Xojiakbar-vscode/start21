@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   Volume2,
   VolumeX,
@@ -10,22 +10,19 @@ import {
   RefreshCw,
   Undo2,
 } from 'lucide-react';
-import type { VocabLang, VocabWord } from '../../types/vocabGame';
+import type { StudyDirection, VocabLang, VocabWord } from '../../types/vocabGame';
 import type { AppMessages } from '../../utils/i18n';
 import {
-  getStageDirection,
   getTranslation,
   loadAutoSpeak,
   saveAutoSpeak,
   shuffleArray,
   speakVocabWord,
-  TOTAL_STAGES,
 } from '../../utils/vocabGameUtils';
 import { speakEnglish, stopSpeech } from '../../utils/speech';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { ProgressBar } from '../ui/ProgressBar';
-import { StageBar } from './StageBar';
 
 type UndoSnapshot = {
   roundQueue: VocabWord[];
@@ -37,46 +34,31 @@ type UndoSnapshot = {
 
 interface VocabFlashcardsProps {
   words: VocabWord[];
-  unitTotalCount: number;
-  unitKnownCount: number;
-  isFiltered: boolean;
   lang: VocabLang;
   msg: AppMessages;
-  currentStage: number;
-  completedStages: number[];
+  direction: StudyDirection;
+  onChangeDirection: (dir: StudyDirection) => void;
   knownIds: Set<number>;
-  onSelectStage: (stage: number) => void;
-  onMarkKnown: (stage: number, wordId: number) => void;
-  onUnmarkKnown: (stage: number, wordId: number) => void;
-  onCompleteStage: (stage: number) => void;
-  onResetStage: (stage: number, wordIds: number[]) => void;
-  onResetAllStages: () => void;
-  onSwitchToAllWords: () => void;
+  onMarkKnown: (wordId: number) => void;
+  onUnmarkKnown: (wordId: number) => void;
+  onResetKnown: (wordIds: number[]) => void;
   onSwitchToQuiz: () => void;
   onBack: () => void;
 }
 
 export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
   words,
-  unitTotalCount,
-  unitKnownCount,
-  isFiltered,
   lang,
   msg,
-  currentStage,
-  completedStages,
+  direction,
+  onChangeDirection,
   knownIds,
-  onSelectStage,
   onMarkKnown,
   onUnmarkKnown,
-  onCompleteStage,
-  onResetStage,
-  onResetAllStages,
-  onSwitchToAllWords,
+  onResetKnown,
   onSwitchToQuiz,
   onBack,
 }) => {
-  const direction = getStageDirection(currentStage);
   const wordIdsKey = useMemo(() => words.map(w => w.id).join(','), [words]);
 
   const [roundQueue, setRoundQueue] = useState<VocabWord[]>(() =>
@@ -89,7 +71,6 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
   const [autoSpeak, setAutoSpeak] = useState<boolean>(loadAutoSpeak);
   const [roundNotice, setRoundNotice] = useState<string | null>(null);
   const [undoSnapshot, setUndoSnapshot] = useState<UndoSnapshot | null>(null);
-  const completedReportedRef = useRef<number | null>(null);
 
   useEffect(() => {
     const remaining = words.filter(w => !knownIds.has(w.id));
@@ -100,10 +81,9 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     setFlipped(false);
     setRoundNotice(null);
     setUndoSnapshot(null);
-    completedReportedRef.current = null;
     stopSpeech();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentStage, wordIdsKey]);
+  }, [direction, wordIdsKey]);
 
   useEffect(() => {
     return () => {
@@ -117,25 +97,17 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     [words, knownIds]
   );
   const remainingCount = totalCount - knownCount;
-  const isSelectionDone = totalCount > 0 && remainingCount === 0;
-  const isFullUnitStageDone = unitKnownCount >= unitTotalCount;
+  const isCompleted = totalCount > 0 && remainingCount === 0;
   const current = roundQueue[currentIdx];
 
-  // Only mark stage complete in StageBar when all words in the full unit are known
+  // Auto-pronounce ONLY when the English side is visible
   useEffect(() => {
-    if (isFullUnitStageDone && completedReportedRef.current !== currentStage) {
-      completedReportedRef.current = currentStage;
-      onCompleteStage(currentStage);
-    }
-  }, [currentStage, isFullUnitStageDone, onCompleteStage]);
-
-  useEffect(() => {
-    if (!autoSpeak || !current || isSelectionDone) return;
+    if (!autoSpeak || !current || isCompleted) return;
     const isEnglishVisible = direction === 'en-to-tr' ? !flipped : flipped;
     if (isEnglishVisible) {
       speakVocabWord(current.en, speakEnglish);
     }
-  }, [autoSpeak, current, direction, flipped, isSelectionDone]);
+  }, [autoSpeak, current, direction, flipped, isCompleted]);
 
   const toggleAutoSpeak = () => {
     setAutoSpeak(prev => {
@@ -160,7 +132,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
       });
 
       if (markedAsKnown) {
-        onMarkKnown(currentStage, current.id);
+        onMarkKnown(current.id);
       }
 
       const nextRetry = markedAsKnown ? retryQueue : [...retryQueue, current];
@@ -187,7 +159,6 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     [
       current,
       currentIdx,
-      currentStage,
       msg,
       onMarkKnown,
       passNumber,
@@ -200,7 +171,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     if (!undoSnapshot) return;
     stopSpeech();
     if (undoSnapshot.knownWordId !== null) {
-      onUnmarkKnown(currentStage, undoSnapshot.knownWordId);
+      onUnmarkKnown(undoSnapshot.knownWordId);
     }
     setRoundQueue(undoSnapshot.roundQueue);
     setRetryQueue(undoSnapshot.retryQueue);
@@ -209,7 +180,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     setFlipped(false);
     setRoundNotice(null);
     setUndoSnapshot(null);
-  }, [currentStage, onUnmarkKnown, undoSnapshot]);
+  }, [onUnmarkKnown, undoSnapshot]);
 
   useEffect(() => {
     if (!roundNotice) return;
@@ -218,7 +189,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
   }, [roundNotice]);
 
   useEffect(() => {
-    if (!current || isSelectionDone) return;
+    if (!current || isCompleted) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
@@ -233,14 +204,11 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [advanceCard, current, isSelectionDone]);
+  }, [advanceCard, current, isCompleted]);
 
-  const handleResetCurrentStage = () => {
+  const handleResetAll = () => {
     stopSpeech();
-    onResetStage(
-      currentStage,
-      words.map(w => w.id)
-    );
+    onResetKnown(words.map(w => w.id));
     setRoundQueue(shuffleArray(words));
     setRetryQueue([]);
     setCurrentIdx(0);
@@ -248,86 +216,66 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     setFlipped(false);
     setRoundNotice(null);
     setUndoSnapshot(null);
-    completedReportedRef.current = null;
   };
 
-  const allTenDone =
-    completedStages.length >= TOTAL_STAGES &&
-    Array.from({ length: TOTAL_STAGES }, (_, i) => i + 1).every(s =>
-      completedStages.includes(s)
-    );
+  const directionSelector = (
+    <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#053742] border border-[#d4ff00]/20">
+      <button
+        type="button"
+        onClick={() => onChangeDirection('en-to-tr')}
+        className={`py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+          direction === 'en-to-tr'
+            ? 'bg-[#d4ff00] text-[#032b35] shadow-sm'
+            : 'text-slate-300 hover:text-white'
+        }`}
+      >
+        {msg.dirEnToTr}
+      </button>
+      <button
+        type="button"
+        onClick={() => onChangeDirection('tr-to-en')}
+        className={`py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+          direction === 'tr-to-en'
+            ? 'bg-[#d4ff00] text-[#032b35] shadow-sm'
+            : 'text-slate-300 hover:text-white'
+        }`}
+      >
+        {msg.dirTrToEn}
+      </button>
+    </div>
+  );
 
-  if (isSelectionDone) {
-    const partialFilterDone = isFiltered && !isFullUnitStageDone;
-
+  if (isCompleted) {
     return (
-      <div className="max-w-lg mx-auto space-y-5 animate-in fade-in duration-200">
-        <StageBar
-          currentStage={currentStage}
-          completedStages={completedStages}
-          onSelectStage={onSelectStage}
-          msg={msg}
-        />
+      <div className="space-y-4 animate-in fade-in duration-200">
+        {directionSelector}
 
         <Card className="text-center py-8 space-y-6 bg-[#053742]/95 border-[#d4ff00]/30 animate-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center mx-auto text-4xl">
-            {allTenDone ? '🏆' : '🎯'}
+          <div className="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400">
+            <CheckCircle2 className="w-9 h-9" />
           </div>
 
           <div className="space-y-1.5">
-            <h3 className="text-2xl font-black text-white">
-              {partialFilterDone
-                ? msg.topicDoneTitle
-                : allTenDone
-                ? msg.allStagesDoneTitle
-                : msg.stageDoneTitle(currentStage)}
-            </h3>
-            <p className="text-sm text-slate-300">
-              {partialFilterDone
-                ? msg.topicDoneText(totalCount)
-                : allTenDone
-                ? msg.allStagesDoneText(totalCount)
-                : msg.stageDoneText(totalCount)}
-            </p>
+            <h3 className="text-2xl font-black text-white">{msg.flashDoneTitle}</h3>
+            <p className="text-sm text-slate-300">{msg.flashDoneText(totalCount)}</p>
           </div>
 
-          <div className="flex flex-col gap-3 pt-1">
-            {partialFilterDone ? (
-              <Button variant="primary" fullWidth onClick={onSwitchToAllWords}>
-                {msg.backToAllWordsBtn}
-              </Button>
-            ) : currentStage < TOTAL_STAGES ? (
-              <Button
-                variant="primary"
-                fullWidth
-                onClick={() => onSelectStage(currentStage + 1)}
-              >
-                {msg.nextStageBtn(currentStage + 1)}
-              </Button>
-            ) : (
-              <Button
-                variant="primary"
-                fullWidth
-                onClick={onResetAllStages}
-                leftIcon={<RotateCcw className="w-4 h-4" />}
-              >
-                {msg.restartFromOneBtn}
-              </Button>
-            )}
+          <div className="bg-[#032b35] p-5 rounded-2xl border border-emerald-500/30">
+            <p className="text-4xl font-black text-emerald-400">100%</p>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <Button
-                variant="secondary"
-                fullWidth
-                onClick={handleResetCurrentStage}
-                leftIcon={<RotateCcw className="w-4 h-4" />}
-              >
-                {msg.restartStageBtn}
-              </Button>
-              <Button variant="outline" fullWidth onClick={onSwitchToQuiz}>
-                {msg.goToQuizBtn}
-              </Button>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Button
+              variant="secondary"
+              fullWidth
+              onClick={handleResetAll}
+              leftIcon={<RotateCcw className="w-4 h-4" />}
+            >
+              {msg.restartBtn}
+            </Button>
+            <Button variant="primary" fullWidth onClick={onSwitchToQuiz}>
+              {msg.goToQuizBtn}
+            </Button>
           </div>
 
           <button
@@ -335,7 +283,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
             onClick={onBack}
             className="text-xs font-bold text-slate-400 hover:text-white cursor-pointer"
           >
-            {msg.backToUnitBtn}
+            {msg.backToUnitsBtn}
           </button>
         </Card>
       </div>
@@ -349,13 +297,8 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
   const showEnglishNow = frontIsEnglish ? !flipped : flipped;
 
   return (
-    <div className="max-w-lg mx-auto space-y-4 animate-in fade-in duration-200">
-      <StageBar
-        currentStage={currentStage}
-        completedStages={completedStages}
-        onSelectStage={onSelectStage}
-        msg={msg}
-      />
+    <div className="space-y-4 animate-in fade-in duration-200">
+      {directionSelector}
 
       {/* Mastery stats */}
       <div className="space-y-2">
@@ -402,10 +345,10 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
             {knownCount > 0 && (
               <button
                 type="button"
-                onClick={handleResetCurrentStage}
+                onClick={handleResetAll}
                 className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 hover:text-white cursor-pointer"
               >
-                <RefreshCw className="w-3 h-3" /> {msg.resetStage}
+                <RefreshCw className="w-3 h-3" /> {msg.resetWords}
               </button>
             )}
           </div>
@@ -414,14 +357,14 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
 
       {roundNotice && (
         <div className="text-center text-xs font-extrabold text-[#032b35] bg-[#d4ff00] px-4 py-2 rounded-xl shadow-md animate-in fade-in duration-200">
-          🔄 {roundNotice}
+          {roundNotice}
         </div>
       )}
 
-      {/* Main Flashcard */}
+      {/* Main Flashcard (No emojis — pure clean typography) */}
       <div
         onClick={() => setFlipped(f => !f)}
-        className={`w-full min-h-[280px] cursor-pointer select-none rounded-3xl p-6 flex flex-col justify-between shadow-2xl border-2 transition-all duration-300 ${
+        className={`w-full min-h-[260px] cursor-pointer select-none rounded-3xl p-6 flex flex-col justify-between shadow-2xl border-2 transition-all duration-300 ${
           flipped
             ? 'bg-gradient-to-br from-[#074351] via-[#053742] to-[#032b35] border-[#d4ff00]'
             : 'bg-gradient-to-br from-[#053742] via-[#032b35] to-[#021e25] border-[#d4ff00]/30 hover:border-[#d4ff00]/60'
@@ -455,15 +398,14 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
           )}
         </div>
 
-        <div className="text-center space-y-2.5 py-4 my-auto">
+        <div className="text-center space-y-3 py-5 my-auto">
           {showEnglishNow ? (
             <>
-              <div className="text-5xl leading-none">{current.emoji}</div>
-              <h2 className="text-3xl sm:text-4xl font-black text-white tracking-wide pt-1">
+              <h2 className="text-3xl sm:text-4xl font-black text-white tracking-wide">
                 {current.en}
               </h2>
               {flipped && (
-                <p className="text-sm font-bold text-[#d4ff00]">
+                <p className="text-base font-bold text-[#d4ff00]">
                   {getTranslation(current, lang)}
                 </p>
               )}
@@ -473,14 +415,13 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
             </>
           ) : (
             <>
-              <div className="text-4xl leading-none opacity-90">{current.emoji}</div>
               <h2 className="text-3xl sm:text-4xl font-black text-[#d4ff00] tracking-wide animate-in zoom-in-95 duration-150">
                 {getTranslation(current, lang)}
               </h2>
               {flipped && (
                 <>
-                  <p className="text-xs text-slate-300 font-semibold">
-                    {current.en} • <span className="text-slate-400">{current.pos}</span>
+                  <p className="text-sm text-slate-200 font-bold">
+                    {current.en} <span className="text-slate-400 font-normal">({current.pos})</span>
                   </p>
                   <p className="text-xs text-slate-300 italic max-w-sm mx-auto">
                     “{current.ex}”

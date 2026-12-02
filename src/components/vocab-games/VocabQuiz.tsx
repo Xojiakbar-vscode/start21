@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   Volume2,
   VolumeX,
@@ -6,25 +6,21 @@ import {
   ArrowRight,
   CheckCircle2,
   XCircle,
+  Trophy,
 } from 'lucide-react';
-import type { VocabLang, VocabWord } from '../../types/vocabGame';
+import type { StudyDirection, VocabLang, VocabWord } from '../../types/vocabGame';
 import type { AppMessages } from '../../utils/i18n';
 import {
-  getStageDirection,
   getTranslation,
   loadAutoSpeak,
   saveAutoSpeak,
   shuffleArray,
   speakVocabWord,
-  TOTAL_STAGES,
 } from '../../utils/vocabGameUtils';
 import { speakEnglish, stopSpeech } from '../../utils/speech';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { ProgressBar } from '../ui/ProgressBar';
-import { StageBar } from './StageBar';
-
-const PASS_PERCENT = 70;
 
 type MistakeEntry = {
   word: VocabWord;
@@ -36,11 +32,9 @@ interface VocabQuizProps {
   allUnitWords: VocabWord[];
   lang: VocabLang;
   msg: AppMessages;
-  currentStage: number;
-  completedStages: number[];
-  onSelectStage: (stage: number) => void;
-  onCompleteStage: (stage: number) => void;
-  onResetAllStages: () => void;
+  direction: StudyDirection;
+  onChangeDirection: (dir: StudyDirection) => void;
+  onFinishQuiz: (percent: number) => void;
   onBack: () => void;
 }
 
@@ -49,14 +43,11 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
   allUnitWords,
   lang,
   msg,
-  currentStage,
-  completedStages,
-  onSelectStage,
-  onCompleteStage,
-  onResetAllStages,
+  direction,
+  onChangeDirection,
+  onFinishQuiz,
   onBack,
 }) => {
-  const direction = getStageDirection(currentStage);
   const [limit, setLimit] = useState<number>(0); // 0 = all words
   const [deck, setDeck] = useState<VocabWord[]>(() => shuffleArray(words));
   const [idx, setIdx] = useState(0);
@@ -66,7 +57,6 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
   const [done, setDone] = useState(false);
   const [isMistakeRun, setIsMistakeRun] = useState(false);
   const [autoSpeak, setAutoSpeak] = useState<boolean>(loadAutoSpeak);
-  const stageDoneReportedRef = useRef<number | null>(null);
 
   const startSession = useCallback(
     (sourceWords: VocabWord[], nextLimit: number, mistakeMode: boolean) => {
@@ -80,16 +70,13 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
       setMistakes([]);
       setDone(false);
       setIsMistakeRun(mistakeMode);
-      if (!mistakeMode) {
-        stageDoneReportedRef.current = null;
-      }
     },
     []
   );
 
   useEffect(() => {
     startSession(words, limit, false);
-  }, [words, limit, currentStage, startSession]);
+  }, [words, limit, direction, startSession]);
 
   useEffect(() => {
     return () => {
@@ -109,14 +96,12 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
 
   const totalQuestions = deck.length || 1;
   const finalPercent = Math.round((correctCount / totalQuestions) * 100);
-  const passedStage = !isMistakeRun && finalPercent >= PASS_PERCENT;
 
   useEffect(() => {
-    if (done && passedStage && stageDoneReportedRef.current !== currentStage) {
-      stageDoneReportedRef.current = currentStage;
-      onCompleteStage(currentStage);
+    if (done && !isMistakeRun) {
+      onFinishQuiz(finalPercent);
     }
-  }, [currentStage, done, onCompleteStage, passedStage]);
+  }, [done, finalPercent, isMistakeRun, onFinishQuiz]);
 
   const toggleAutoSpeak = () => {
     setAutoSpeak(prev => {
@@ -197,100 +182,78 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [current, done, handleNext, handleSelect, isAnswered, options]);
 
-  const allTenDone =
-    completedStages.length >= TOTAL_STAGES &&
-    Array.from({ length: TOTAL_STAGES }, (_, i) => i + 1).every(s =>
-      completedStages.includes(s)
-    );
+  const directionSelector = (
+    <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#053742] border border-[#d4ff00]/20">
+      <button
+        type="button"
+        onClick={() => onChangeDirection('en-to-tr')}
+        className={`py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+          direction === 'en-to-tr'
+            ? 'bg-[#d4ff00] text-[#032b35] shadow-sm'
+            : 'text-slate-300 hover:text-white'
+        }`}
+      >
+        {msg.dirEnToTr}
+      </button>
+      <button
+        type="button"
+        onClick={() => onChangeDirection('tr-to-en')}
+        className={`py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+          direction === 'tr-to-en'
+            ? 'bg-[#d4ff00] text-[#032b35] shadow-sm'
+            : 'text-slate-300 hover:text-white'
+        }`}
+      >
+        {msg.dirTrToEn}
+      </button>
+    </div>
+  );
 
   if (done) {
     return (
-      <div className="max-w-lg mx-auto space-y-5 animate-in zoom-in-95 duration-200">
-        <StageBar
-          currentStage={currentStage}
-          completedStages={completedStages}
-          onSelectStage={onSelectStage}
-          msg={msg}
-        />
+      <div className="space-y-4 animate-in zoom-in-95 duration-200">
+        {directionSelector}
 
         <Card className="text-center py-8 space-y-5 bg-[#053742]/95 border-[#d4ff00]/30">
-          <div className="text-5xl">
-            {allTenDone
-              ? '🏆'
-              : finalPercent >= PASS_PERCENT
-              ? '🎯'
-              : finalPercent >= 50
-              ? '👍'
-              : '💪'}
+          <div className="w-16 h-16 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center mx-auto text-[#d4ff00]">
+            <Trophy className="w-8 h-8" />
           </div>
-          <div className="space-y-1.5">
-            <h3 className="text-2xl font-black text-white">
-              {allTenDone ? msg.allStagesDoneTitle : msg.quizDoneTitle}
-            </h3>
+          <div className="space-y-1">
+            <h3 className="text-2xl font-black text-white">{msg.quizDoneTitle}</h3>
             <p className="text-sm text-slate-300">
               {msg.quizDoneSummary(correctCount, deck.length)}
             </p>
-            {!isMistakeRun && (
-              <p
-                className={`text-xs font-extrabold pt-1 ${
-                  passedStage ? 'text-emerald-400' : 'text-amber-300'
-                }`}
-              >
-                {passedStage ? msg.quizStagePassed : msg.quizStageNeed70}
-              </p>
-            )}
           </div>
 
           <div className="bg-[#032b35] border border-[#d4ff00]/20 rounded-2xl p-5">
             <span className="text-4xl font-black text-[#d4ff00]">{finalPercent}%</span>
           </div>
 
-          <div className="flex flex-col gap-3">
-            {passedStage && currentStage < TOTAL_STAGES ? (
+          <div className="flex flex-col sm:flex-row gap-3">
+            {mistakes.length > 0 && (
               <Button
                 variant="primary"
                 fullWidth
-                onClick={() => onSelectStage(currentStage + 1)}
-              >
-                {msg.nextStageBtn(currentStage + 1)}
-              </Button>
-            ) : allTenDone ? (
-              <Button
-                variant="primary"
-                fullWidth
-                onClick={onResetAllStages}
+                onClick={() =>
+                  startSession(
+                    mistakes.map(m => m.word),
+                    0,
+                    true
+                  )
+                }
                 leftIcon={<RotateCcw className="w-4 h-4" />}
               >
-                {msg.restartFromOneBtn}
+                {msg.retryMistakesBtn(mistakes.length)}
               </Button>
-            ) : null}
-
-            <div className="flex flex-col sm:flex-row gap-3">
-              {mistakes.length > 0 && (
-                <Button
-                  variant={!passedStage ? 'primary' : 'secondary'}
-                  fullWidth
-                  onClick={() =>
-                    startSession(
-                      mistakes.map(m => m.word),
-                      0,
-                      true
-                    )
-                  }
-                  leftIcon={<RotateCcw className="w-4 h-4" />}
-                >
-                  {msg.retryMistakesBtn(mistakes.length)}
-                </Button>
-              )}
-              <Button
-                variant={passedStage || mistakes.length > 0 ? 'outline' : 'primary'}
-                fullWidth
-                onClick={() => startSession(words, limit, false)}
-                leftIcon={<RotateCcw className="w-4 h-4" />}
-              >
-                {msg.restartStageBtn}
-              </Button>
-            </div>
+            )}
+            <Button
+              variant={mistakes.length > 0 ? 'secondary' : 'primary'}
+              fullWidth
+              onClick={() => startSession(words, limit, false)}
+              leftIcon={<RotateCcw className="w-4 h-4" />}
+            >
+              {msg.restartBtn}
+            </Button>
           </div>
 
           <button
@@ -298,7 +261,7 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
             onClick={onBack}
             className="text-xs font-bold text-slate-400 hover:text-white cursor-pointer"
           >
-            {msg.backToUnitBtn}
+            {msg.backToUnitsBtn}
           </button>
         </Card>
 
@@ -344,13 +307,8 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
   ];
 
   return (
-    <div className="max-w-lg mx-auto space-y-4 animate-in fade-in duration-200">
-      <StageBar
-        currentStage={currentStage}
-        completedStages={completedStages}
-        onSelectStage={onSelectStage}
-        msg={msg}
-      />
+    <div className="space-y-4 animate-in fade-in duration-200">
+      {directionSelector}
 
       {/* Controls bar */}
       <div className="flex flex-wrap items-center justify-between gap-2">

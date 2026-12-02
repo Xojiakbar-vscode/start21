@@ -1,20 +1,11 @@
-import type {
-  QuizFlashMode,
-  StudyDirection,
-  UnitModeProgress,
-  VocabLang,
-  VocabWord,
-} from '../types/vocabGame';
-
-export const TOTAL_STAGES = 10;
+import type { StudyDirection, VocabLang, VocabWord } from '../types/vocabGame';
 
 const LANG_KEY = 'lingo_lang_v1';
 const AUTO_SPEAK_KEY = 'lingo_autospeak_v1';
-const PROGRESS_KEY = 'lingo_unit_stages_v1';
-
-export function getStageDirection(stage: number): StudyDirection {
-  return stage <= 5 ? 'en-to-tr' : 'tr-to-en';
-}
+const FLASH_DIR_KEY = 'lingo_flash_dir_v1';
+const QUIZ_DIR_KEY = 'lingo_quiz_dir_v1';
+const FLASH_KNOWN_KEY = 'lingo_flash_known_dir_v1';
+const QUIZ_BEST_KEY = 'lingo_quiz_best_v1';
 
 export function shuffleArray<T>(arr: T[]): T[] {
   const copy = arr.slice();
@@ -66,34 +57,65 @@ export function saveAutoSpeak(enabled: boolean): void {
   }
 }
 
-export function createDefaultModeProgress(): UnitModeProgress {
-  return {
-    currentStage: 1,
-    completedStages: [],
-    stageKnownIds: {},
-  };
-}
-
-export type AllStageProgress = Record<string, UnitModeProgress>;
-
-export function progressKey(unitId: number, mode: QuizFlashMode): string {
-  return `u${unitId}_${mode}`;
-}
-
-export function loadAllStageProgress(): AllStageProgress {
+export function loadDirection(mode: 'flash' | 'quiz'): StudyDirection {
   try {
-    const raw = localStorage.getItem(PROGRESS_KEY);
+    const key = mode === 'flash' ? FLASH_DIR_KEY : QUIZ_DIR_KEY;
+    return localStorage.getItem(key) === 'tr-to-en' ? 'tr-to-en' : 'en-to-tr';
+  } catch {
+    return 'en-to-tr';
+  }
+}
+
+export function saveDirection(mode: 'flash' | 'quiz', dir: StudyDirection): void {
+  try {
+    const key = mode === 'flash' ? FLASH_DIR_KEY : QUIZ_DIR_KEY;
+    localStorage.setItem(key, dir);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export type FlashKnownMap = Record<string, number[]>;
+
+export function flashKnownKey(unitId: number, dir: StudyDirection): string {
+  return `u${unitId}_${dir}`;
+}
+
+export function loadFlashKnownMap(): FlashKnownMap {
+  try {
+    const raw = localStorage.getItem(FLASH_KNOWN_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? (parsed as AllStageProgress) : {};
+    return parsed && typeof parsed === 'object' ? (parsed as FlashKnownMap) : {};
   } catch {
     return {};
   }
 }
 
-export function saveAllStageProgress(data: AllStageProgress): void {
+export function saveFlashKnownMap(map: FlashKnownMap): void {
   try {
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
+    localStorage.setItem(FLASH_KNOWN_KEY, JSON.stringify(map));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export type QuizBestMap = Record<number, number>;
+
+export function loadQuizBestMap(): QuizBestMap {
+  try {
+    const raw = localStorage.getItem(QUIZ_BEST_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as QuizBestMap) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveQuizBestMap(map: QuizBestMap): void {
+  try {
+    localStorage.setItem(QUIZ_BEST_KEY, JSON.stringify(map));
   } catch {
     // ignore storage errors
   }
