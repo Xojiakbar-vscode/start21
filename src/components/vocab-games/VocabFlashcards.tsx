@@ -294,7 +294,6 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
 
   const masteryPercent = totalCount > 0 ? Math.round((knownCount / totalCount) * 100) : 0;
   const frontIsEnglish = direction === 'en-to-tr';
-  const showEnglishNow = frontIsEnglish ? !flipped : flipped;
 
   return (
     <div className="space-y-4 animate-in fade-in duration-200">
@@ -361,82 +360,142 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
         </div>
       )}
 
-      {/* Main Flashcard (No emojis — pure clean typography) */}
+      {/* Main 3D Flip Flashcard */}
       <div
+        key={`${current.id}-${passNumber}-${currentIdx}`}
         onClick={() => setFlipped(f => !f)}
-        className={`w-full min-h-[260px] cursor-pointer select-none rounded-3xl p-6 flex flex-col justify-between shadow-2xl border-2 transition-all duration-300 ${
-          flipped
-            ? 'bg-gradient-to-br from-[#074351] via-[#053742] to-[#032b35] border-[#d4ff00]'
-            : 'bg-gradient-to-br from-[#053742] via-[#032b35] to-[#021e25] border-[#d4ff00]/30 hover:border-[#d4ff00]/60'
-        }`}
+        className="flashcard-scene animate-card-enter w-full cursor-pointer select-none active:scale-[0.985] transition-transform duration-150"
       >
-        <div className="flex items-center justify-between w-full">
-          {showEnglishNow ? (
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-md border border-[#d4ff00]/20 flex items-center gap-1">
-              <Sparkles className="w-3 h-3" /> {msg.englishSide} · {current.pos}
-            </span>
-          ) : (
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 flex items-center gap-1">
-              <Eye className="w-3 h-3" /> {msg.translationSide} · {current.pos}
-            </span>
-          )}
+        <div className={`flashcard-inner ${flipped ? 'is-flipped' : ''}`}>
+          {/* FRONT FACE */}
+          <div
+            className={`flashcard-face rounded-3xl p-6 flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#063f4c] via-[#04303a] to-[#021e25] border-2 border-[#d4ff00]/35 hover:border-[#d4ff00]/65 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.6)] ${
+              flipped ? 'pointer-events-none' : ''
+            }`}
+          >
+            <div className="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-[#d4ff00]/8 blur-2xl pointer-events-none" />
 
-          {showEnglishNow ? (
-            <button
-              type="button"
-              onClick={e => {
-                e.stopPropagation();
-                speakVocabWord(current.en, speakEnglish);
-              }}
-              className="w-10 h-10 rounded-xl bg-[#d4ff00]/15 hover:bg-[#d4ff00] text-[#d4ff00] hover:text-[#032b35] flex items-center justify-center transition-all cursor-pointer border border-[#d4ff00]/30 shadow-md"
-              title={msg.listenTitle}
-            >
-              <Volume2 className="w-5 h-5" />
-            </button>
-          ) : (
-            <span className="w-10 h-10" />
-          )}
-        </div>
-
-        <div className="text-center space-y-3 py-5 my-auto">
-          {showEnglishNow ? (
-            <>
-              <h2 className="text-3xl sm:text-4xl font-black text-white tracking-wide">
-                {current.en}
-              </h2>
-              {flipped && (
-                <p className="text-base font-bold text-[#d4ff00]">
-                  {getTranslation(current, lang)}
-                </p>
+            <div className="relative z-10 flex items-center justify-between w-full">
+              {frontIsEnglish ? (
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-md border border-[#d4ff00]/20 flex items-center gap-1">
+                  <Sparkles className="w-3 h-3" /> {msg.englishSide} · {current.pos}
+                </span>
+              ) : (
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 flex items-center gap-1">
+                  <Eye className="w-3 h-3" /> {msg.translationSide} · {current.pos}
+                </span>
               )}
-              <p className="text-sm text-slate-300 italic max-w-sm mx-auto">
-                “{current.ex}”
-              </p>
-            </>
-          ) : (
-            <>
-              <h2 className="text-3xl sm:text-4xl font-black text-[#d4ff00] tracking-wide animate-in zoom-in-95 duration-150">
-                {getTranslation(current, lang)}
-              </h2>
-              {flipped && (
+
+              {frontIsEnglish ? (
+                <button
+                  type="button"
+                  onClick={e => {
+                    e.stopPropagation();
+                    speakVocabWord(current.en, speakEnglish);
+                  }}
+                  className="w-10 h-10 rounded-xl bg-[#d4ff00]/15 hover:bg-[#d4ff00] text-[#d4ff00] hover:text-[#032b35] flex items-center justify-center transition-all cursor-pointer border border-[#d4ff00]/30 shadow-md"
+                  title={msg.listenTitle}
+                >
+                  <Volume2 className="w-5 h-5" />
+                </button>
+              ) : (
+                <span className="w-10 h-10" />
+              )}
+            </div>
+
+            <div className="relative z-10 text-center space-y-3 py-4 my-auto">
+              {frontIsEnglish ? (
                 <>
-                  <p className="text-sm text-slate-200 font-bold">
-                    {current.en} <span className="text-slate-400 font-normal">({current.pos})</span>
+                  <h2 className="text-3xl sm:text-4xl font-black text-white tracking-wide">
+                    {current.en}
+                  </h2>
+                  <p className="text-sm text-slate-300 italic max-w-sm mx-auto">
+                    “{current.ex}”
                   </p>
-                  <p className="text-xs text-slate-300 italic max-w-sm mx-auto">
+                </>
+              ) : (
+                <h2 className="text-3xl sm:text-4xl font-black text-[#d4ff00] tracking-wide">
+                  {getTranslation(current, lang)}
+                </h2>
+              )}
+            </div>
+
+            <div className="relative z-10 text-center w-full pt-2.5 border-t border-slate-700/50">
+              <span className="text-xs font-bold text-slate-300 inline-flex items-center gap-1.5 bg-[#032b35]/90 px-3.5 py-1.5 rounded-full border border-[#d4ff00]/25">
+                <RotateCw className="w-3.5 h-3.5 text-[#d4ff00]" />
+                {frontIsEnglish ? msg.tapToSeeTranslation : msg.tapToSeeEnglish}
+              </span>
+            </div>
+          </div>
+
+          {/* BACK FACE (180deg rotated) */}
+          <div
+            className={`flashcard-face flashcard-face-back rounded-3xl p-6 flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0b5563] via-[#063d49] to-[#032b35] border-2 border-[#d4ff00]/80 shadow-[0_20px_50px_-12px_rgba(212,255,0,0.18)] ${
+              !flipped ? 'pointer-events-none' : ''
+            }`}
+          >
+            <div className="absolute -left-12 -bottom-12 w-40 h-40 rounded-full bg-emerald-400/10 blur-2xl pointer-events-none" />
+
+            <div className="relative z-10 flex items-center justify-between w-full">
+              {frontIsEnglish ? (
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-md border border-emerald-400/30 flex items-center gap-1">
+                  <Eye className="w-3 h-3" /> {msg.translationSide} · {current.pos}
+                </span>
+              ) : (
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#d4ff00] bg-[#d4ff00]/15 px-2.5 py-1 rounded-md border border-[#d4ff00]/30 flex items-center gap-1">
+                  <Sparkles className="w-3 h-3" /> {msg.englishSide} · {current.pos}
+                </span>
+              )}
+
+              <button
+                type="button"
+                onClick={e => {
+                  e.stopPropagation();
+                  speakVocabWord(current.en, speakEnglish);
+                }}
+                className="w-10 h-10 rounded-xl bg-[#d4ff00]/20 hover:bg-[#d4ff00] text-[#d4ff00] hover:text-[#032b35] flex items-center justify-center transition-all cursor-pointer border border-[#d4ff00]/40 shadow-md"
+                title={msg.listenTitle}
+              >
+                <Volume2 className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="relative z-10 text-center space-y-2.5 py-4 my-auto">
+              {frontIsEnglish ? (
+                <>
+                  <h2 className="text-3xl sm:text-4xl font-black text-[#d4ff00] tracking-wide">
+                    {getTranslation(current, lang)}
+                  </h2>
+                  <p className="text-sm text-white font-bold">
+                    {current.en}{' '}
+                    <span className="text-slate-300 font-normal">({current.pos})</span>
+                  </p>
+                  <p className="text-xs text-slate-200 italic max-w-sm mx-auto">
+                    “{current.ex}”
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2 className="text-3xl sm:text-4xl font-black text-white tracking-wide">
+                    {current.en}
+                  </h2>
+                  <p className="text-base font-bold text-[#d4ff00]">
+                    {getTranslation(current, lang)}
+                  </p>
+                  <p className="text-sm text-slate-200 italic max-w-sm mx-auto">
                     “{current.ex}”
                   </p>
                 </>
               )}
-            </>
-          )}
-        </div>
+            </div>
 
-        <div className="text-center w-full pt-2 border-t border-slate-700/50">
-          <span className="text-xs font-bold text-slate-300 inline-flex items-center gap-1.5 bg-[#032b35]/90 px-3.5 py-1.5 rounded-full border border-[#d4ff00]/30">
-            <RotateCw className="w-3.5 h-3.5 text-[#d4ff00]" />
-            {showEnglishNow ? msg.tapToSeeTranslation : msg.tapToSeeEnglish}
-          </span>
+            <div className="relative z-10 text-center w-full pt-2.5 border-t border-slate-600/50">
+              <span className="text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 bg-[#032b35]/90 px-3.5 py-1.5 rounded-full border border-[#d4ff00]/35">
+                <RotateCw className="w-3.5 h-3.5 text-[#d4ff00]" />
+                {frontIsEnglish ? msg.tapToSeeEnglish : msg.tapToSeeTranslation}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
