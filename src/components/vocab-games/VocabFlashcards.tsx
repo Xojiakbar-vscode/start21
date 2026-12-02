@@ -298,18 +298,16 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
       <div
         key={`${current.id}-${passNumber}-${currentIdx}`}
         onClick={() => setFlipped(f => !f)}
-        className="flashcard-scene animate-card-enter w-full cursor-pointer select-none active:scale-[0.985] transition-transform duration-150"
+        className="flashcard-scene animate-card-enter w-full cursor-pointer select-none"
       >
         <div className={`flashcard-inner ${flipped ? 'is-flipped' : ''}`}>
           {/* FRONT FACE */}
           <div
-            className={`flashcard-face rounded-3xl p-6 flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#063f4c] via-[#04303a] to-[#021e25] border-2 border-[#d4ff00]/35 hover:border-[#d4ff00]/65 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.6)] ${
+            className={`flashcard-face flashcard-face-front rounded-3xl p-6 flex flex-col justify-between bg-gradient-to-br from-[#063f4c] via-[#04303a] to-[#021e25] border-2 border-[#d4ff00]/35 hover:border-[#d4ff00]/65 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.6)] ${
               flipped ? 'pointer-events-none' : ''
             }`}
           >
-            <div className="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-[#d4ff00]/8 blur-2xl pointer-events-none" />
-
-            <div className="relative z-10 flex items-center justify-between w-full">
+            <div className="flex items-center justify-between w-full">
               {frontIsEnglish ? (
                 <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-md border border-[#d4ff00]/20 flex items-center gap-1">
                   <Sparkles className="w-3 h-3" /> {msg.englishSide} · {current.pos}
@@ -337,7 +335,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
               )}
             </div>
 
-            <div className="relative z-10 text-center space-y-3 py-4 my-auto">
+            <div className="text-center space-y-3 py-4 my-auto">
               {frontIsEnglish ? (
                 <>
                   <h2 className="text-3xl sm:text-4xl font-black text-white tracking-wide">
@@ -354,7 +352,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
               )}
             </div>
 
-            <div className="relative z-10 text-center w-full pt-2.5 border-t border-slate-700/50">
+            <div className="text-center w-full pt-2.5 border-t border-slate-700/50">
               <span className="text-xs font-bold text-slate-300 inline-flex items-center gap-1.5 bg-[#032b35]/90 px-3.5 py-1.5 rounded-full border border-[#d4ff00]/25">
                 <RotateCw className="w-3.5 h-3.5 text-[#d4ff00]" />
                 {frontIsEnglish ? msg.tapToSeeTranslation : msg.tapToSeeEnglish}
@@ -364,13 +362,11 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
 
           {/* BACK FACE */}
           <div
-            className={`flashcard-face flashcard-face-back rounded-3xl p-6 flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0b5563] via-[#063d49] to-[#032b35] border-2 border-[#d4ff00]/80 shadow-[0_20px_50px_-12px_rgba(212,255,0,0.18)] ${
+            className={`flashcard-face flashcard-face-back rounded-3xl p-6 flex flex-col justify-between bg-gradient-to-br from-[#0b5563] via-[#063d49] to-[#032b35] border-2 border-[#d4ff00]/80 shadow-[0_20px_50px_-12px_rgba(212,255,0,0.18)] ${
               !flipped ? 'pointer-events-none' : ''
             }`}
           >
-            <div className="absolute -left-12 -bottom-12 w-40 h-40 rounded-full bg-emerald-400/10 blur-2xl pointer-events-none" />
-
-            <div className="relative z-10 flex items-center justify-between w-full">
+            <div className="flex items-center justify-between w-full">
               {frontIsEnglish ? (
                 <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-md border border-emerald-400/30 flex items-center gap-1">
                   <Eye className="w-3 h-3" /> {msg.translationSide} · {current.pos}
@@ -394,7 +390,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
               </button>
             </div>
 
-            <div className="relative z-10 text-center space-y-2.5 py-4 my-auto">
+            <div className="text-center space-y-2.5 py-4 my-auto">
               {frontIsEnglish ? (
                 <>
                   <h2 className="text-3xl sm:text-4xl font-black text-[#d4ff00] tracking-wide">
@@ -423,7 +419,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
               )}
             </div>
 
-            <div className="relative z-10 text-center w-full pt-2.5 border-t border-slate-600/50">
+            <div className="text-center w-full pt-2.5 border-t border-slate-600/50">
               <span className="text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 bg-[#032b35]/90 px-3.5 py-1.5 rounded-full border border-[#d4ff00]/35">
                 <RotateCw className="w-3.5 h-3.5 text-[#d4ff00]" />
                 {frontIsEnglish ? msg.tapToSeeEnglish : msg.tapToSeeTranslation}

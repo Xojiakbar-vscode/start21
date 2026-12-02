@@ -40,7 +40,6 @@ export function App() {
   const [quizLimit, setQuizLimit] = useState<QuizLimitOption>(loadQuizLimit);
 
   const [activeTab, setActiveTab] = useState<AppTab>('home');
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [resetVersion, setResetVersion] = useState(0);
   const [flashUnitId, setFlashUnitId] = useState<number | null>(null);
   const [quizUnitId, setQuizUnitId] = useState<number | null>(null);
@@ -170,7 +169,6 @@ export function App() {
 
   const handleSelectTab = (tab: AppTab) => {
     stopSpeech();
-    setIsSettingsOpen(false);
     if (tab === 'flash' && activeTab === 'flash') {
       setFlashUnitId(null);
     } else if (tab === 'quiz' && activeTab === 'quiz') {
@@ -183,7 +181,6 @@ export function App() {
 
   const handleOpenUnitInTab = (tab: 'flash' | 'quiz', unitId: number) => {
     stopSpeech();
-    setIsSettingsOpen(false);
     setGroupFilter(-1);
     if (tab === 'flash') {
       setFlashUnitId(unitId);
@@ -194,12 +191,8 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleHeaderBack = () => {
+  const handleBackInTab = () => {
     stopSpeech();
-    if (isSettingsOpen) {
-      setIsSettingsOpen(false);
-      return;
-    }
     setGroupFilter(-1);
     if (activeTab === 'flash') {
       setFlashUnitId(null);
@@ -209,17 +202,18 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const headerTitle = isSettingsOpen
-    ? msg.settingsTitle
-    : activeTab === 'flash'
-    ? activeUnit
-      ? `${msg.unitHeader(activeUnit.id)} · ${msg.flashcardsLabel}`
-      : msg.flashcardsLabel
-    : activeTab === 'quiz'
-    ? activeUnit
-      ? `${msg.unitHeader(activeUnit.id)} · ${msg.quizLabel}`
-      : msg.quizLabel
-    : undefined;
+  const headerTitle =
+    activeTab === 'settings'
+      ? msg.settingsTitle
+      : activeTab === 'flash'
+      ? activeUnit
+        ? `${msg.unitHeader(activeUnit.id)} · ${msg.flashcardsLabel}`
+        : msg.flashcardsLabel
+      : activeTab === 'quiz'
+      ? activeUnit
+        ? `${msg.unitHeader(activeUnit.id)} · ${msg.quizLabel}`
+        : msg.quizLabel
+      : undefined;
 
   const totalWordsAll = UNITS.reduce((s, u) => s + u.words.length, 0);
   const totalKnownFlash = UNITS.reduce(
@@ -312,7 +306,7 @@ export function App() {
   );
 
   const renderTopicFilter = (unit: VocabUnit) => (
-    <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
       <button
         type="button"
         onClick={() => setGroupFilter(-1)}
@@ -347,19 +341,128 @@ export function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[#032b35] text-slate-100 pb-24">
       <Header
-        lang={lang}
-        isSettingsOpen={isSettingsOpen}
-        onOpenSettings={() => {
-          stopSpeech();
-          setIsSettingsOpen(open => !open);
-        }}
-        onBack={isSettingsOpen || activeUnit ? handleHeaderBack : undefined}
+        onBack={activeUnit ? handleBackInTab : undefined}
         title={headerTitle}
         msg={msg}
       />
 
       <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-5 sm:px-6 sm:py-6">
-        {isSettingsOpen && (
+        {/* TAB 1: HOME */}
+        {activeTab === 'home' && (
+          <div className="space-y-5 animate-in fade-in duration-200">
+            <Card className="bg-gradient-to-br from-[#074351] via-[#053742] to-[#032b35] border-[#d4ff00]/25 p-5 sm:p-6 space-y-4">
+              <div className="space-y-1">
+                <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                  {msg.homeTitle}
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-300">{msg.homeSubtitle}</p>
+              </div>
+
+              <div className="space-y-2 pt-1">
+                <div className="flex items-center justify-between text-xs font-extrabold">
+                  <span className="inline-flex items-center gap-1.5 text-[#d4ff00]">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    {msg.totalKnownSummary(totalKnownFlash, totalWordsAll)}
+                  </span>
+                  <span className="text-slate-300">{overallFlashPercent}%</span>
+                </div>
+                <ProgressBar
+                  progress={overallFlashPercent}
+                  size="md"
+                  color={overallFlashPercent === 100 ? 'emerald' : 'indigo'}
+                />
+              </div>
+            </Card>
+
+            {/* Two Primary App Mode Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button
+                type="button"
+                onClick={() => handleSelectTab('flash')}
+                className="p-6 rounded-3xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/25 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-3 shadow-xl"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-11 h-11 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center text-[#d4ff00]">
+                    <Layers className="w-6 h-6" />
+                  </div>
+                  <span className="text-xs font-black text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
+                    {totalKnownFlash}/{totalWordsAll}
+                  </span>
+                </div>
+                <div>
+                  <h2 className="text-xl font-black text-white">{msg.flashcardsLabel}</h2>
+                  <p className="text-xs text-slate-300 mt-1">{msg.flashcardsDesc}</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleSelectTab('quiz')}
+                className="p-6 rounded-3xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/25 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-3 shadow-xl"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-11 h-11 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center text-[#d4ff00]">
+                    <HelpCircle className="w-6 h-6" />
+                  </div>
+                  <span className="text-xs font-black text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
+                    {msg.quizCompletedUnits(completedQuizUnits, UNITS.length)}
+                  </span>
+                </div>
+                <div>
+                  <h2 className="text-xl font-black text-white">{msg.quizLabel}</h2>
+                  <p className="text-xs text-slate-300 mt-1">{msg.quizDesc}</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: FLASHCARDS */}
+        {activeTab === 'flash' && !activeUnit && renderUnitList('flash')}
+
+        {activeTab === 'flash' && activeUnit && (
+          <div className="space-y-4 animate-in fade-in duration-200">
+            {renderTopicFilter(activeUnit)}
+            <VocabFlashcards
+              key={`flash-${activeUnit.id}-${groupFilter}-${resetVersion}`}
+              words={activeWords}
+              lang={lang}
+              msg={msg}
+              direction={direction}
+              autoSpeak={autoSpeak}
+              knownIds={activeKnownSet}
+              onMarkKnown={handleMarkKnown}
+              onUnmarkKnown={handleUnmarkKnown}
+              onResetKnown={handleResetKnown}
+              onSwitchToQuiz={() => handleOpenUnitInTab('quiz', activeUnit.id)}
+              onBack={handleBackInTab}
+            />
+          </div>
+        )}
+
+        {/* TAB 3: QUIZ */}
+        {activeTab === 'quiz' && !activeUnit && renderUnitList('quiz')}
+
+        {activeTab === 'quiz' && activeUnit && (
+          <div className="space-y-4 animate-in fade-in duration-200">
+            {renderTopicFilter(activeUnit)}
+            <VocabQuiz
+              key={`quiz-${activeUnit.id}-${groupFilter}-${resetVersion}`}
+              words={activeWords}
+              allUnitWords={activeUnit.words}
+              lang={lang}
+              msg={msg}
+              direction={direction}
+              autoSpeak={autoSpeak}
+              limit={quizLimit}
+              onFinishQuiz={handleFinishQuiz}
+              onBack={handleBackInTab}
+            />
+          </div>
+        )}
+
+        {/* TAB 4: SETTINGS */}
+        {activeTab === 'settings' && (
           <SettingsView
             lang={lang}
             direction={direction}
@@ -373,124 +476,6 @@ export function App() {
             onResetAllProgress={handleResetAllProgress}
           />
         )}
-
-        <div className={isSettingsOpen ? 'hidden' : ''}>
-          {/* TAB 1: HOME */}
-          {activeTab === 'home' && (
-            <div className="space-y-5 animate-in fade-in duration-200">
-              <Card className="bg-gradient-to-br from-[#074351] via-[#053742] to-[#032b35] border-[#d4ff00]/25 p-5 sm:p-6 space-y-4">
-                <div className="space-y-1">
-                  <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                    {msg.homeTitle}
-                  </h1>
-                  <p className="text-xs sm:text-sm text-slate-300">{msg.homeSubtitle}</p>
-                </div>
-
-                <div className="space-y-2 pt-1">
-                  <div className="flex items-center justify-between text-xs font-extrabold">
-                    <span className="inline-flex items-center gap-1.5 text-[#d4ff00]">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                      {msg.totalKnownSummary(totalKnownFlash, totalWordsAll)}
-                    </span>
-                    <span className="text-slate-300">{overallFlashPercent}%</span>
-                  </div>
-                  <ProgressBar
-                    progress={overallFlashPercent}
-                    size="md"
-                    color={overallFlashPercent === 100 ? 'emerald' : 'indigo'}
-                  />
-                </div>
-              </Card>
-
-              {/* Two Primary App Mode Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <button
-                  type="button"
-                  onClick={() => handleSelectTab('flash')}
-                  className="p-6 rounded-3xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/25 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-3 shadow-xl"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center text-[#d4ff00]">
-                      <Layers className="w-6 h-6" />
-                    </div>
-                    <span className="text-xs font-black text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
-                      {totalKnownFlash}/{totalWordsAll}
-                    </span>
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-black text-white">{msg.flashcardsLabel}</h2>
-                    <p className="text-xs text-slate-300 mt-1">{msg.flashcardsDesc}</p>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleSelectTab('quiz')}
-                  className="p-6 rounded-3xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/25 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-3 shadow-xl"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center text-[#d4ff00]">
-                      <HelpCircle className="w-6 h-6" />
-                    </div>
-                    <span className="text-xs font-black text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
-                      {msg.quizCompletedUnits(completedQuizUnits, UNITS.length)}
-                    </span>
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-black text-white">{msg.quizLabel}</h2>
-                    <p className="text-xs text-slate-300 mt-1">{msg.quizDesc}</p>
-                  </div>
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 2: FLASHCARDS */}
-          {activeTab === 'flash' && !activeUnit && renderUnitList('flash')}
-
-          {activeTab === 'flash' && activeUnit && (
-            <div className="space-y-4 animate-in fade-in duration-200">
-              {renderTopicFilter(activeUnit)}
-              <VocabFlashcards
-                key={`flash-${activeUnit.id}-${groupFilter}-${resetVersion}`}
-                words={activeWords}
-                lang={lang}
-                msg={msg}
-                direction={direction}
-                autoSpeak={autoSpeak}
-                isPaused={isSettingsOpen}
-                knownIds={activeKnownSet}
-                onMarkKnown={handleMarkKnown}
-                onUnmarkKnown={handleUnmarkKnown}
-                onResetKnown={handleResetKnown}
-                onSwitchToQuiz={() => handleOpenUnitInTab('quiz', activeUnit.id)}
-                onBack={handleHeaderBack}
-              />
-            </div>
-          )}
-
-          {/* TAB 3: QUIZ */}
-          {activeTab === 'quiz' && !activeUnit && renderUnitList('quiz')}
-
-          {activeTab === 'quiz' && activeUnit && (
-            <div className="space-y-4 animate-in fade-in duration-200">
-              {renderTopicFilter(activeUnit)}
-              <VocabQuiz
-                key={`quiz-${activeUnit.id}-${groupFilter}-${resetVersion}`}
-                words={activeWords}
-                allUnitWords={activeUnit.words}
-                lang={lang}
-                msg={msg}
-                direction={direction}
-                autoSpeak={autoSpeak}
-                isPaused={isSettingsOpen}
-                limit={quizLimit}
-                onFinishQuiz={handleFinishQuiz}
-                onBack={handleHeaderBack}
-              />
-            </div>
-          )}
-        </div>
       </main>
 
       <BottomNavigation
