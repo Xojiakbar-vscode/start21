@@ -18,32 +18,4 @@ export type VocabUnit = {
 
 export type VocabLang = 'uz' | 'ru';
 
-export type VocabActivity =
-  | 'menu'
-  | 'flash'
-  | 'match'
-  | 'spell'
-  | 'quiz'
-  | 'say'
-  | 'list'
-  | 'board'
-  | 'result';
-
-export type VocabGameMeta = {
-  act: string;
-  ok: number;
-  total: number;
-};
-
-export type VocabGameResult = {
-  title: string;
-  text: string;
-  meta: VocabGameMeta;
-  replayActivity: Exclude<VocabActivity, 'menu' | 'board' | 'result' | 'list'>;
-};
-
-export type VocabProfile = {
-  name: string;
-  lang: VocabLang;
-  englishOnly: boolean;
-};
+export type QuizFlashMode = 'flash' | 'quiz';

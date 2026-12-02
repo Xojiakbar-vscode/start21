@@ -1,163 +1,227 @@
-import { useState } from 'react';
-import { useProgress } from './hooks/useProgress';
-import { useLesson } from './hooks/useLesson';
-import { AppLayout } from './components/layout/AppLayout';
-import type { NavigationTab } from './components/layout/BottomNavigation';
-import { Home } from './pages/Home';
-import { Lessons } from './pages/Lessons';
-import { LessonDetail } from './pages/LessonDetail';
-import { PracticePage } from './pages/PracticePage';
-import { ProgressPage } from './pages/ProgressPage';
-import { VocabGamesPage } from './pages/VocabGamesPage';
-import { ExamScreen } from './components/exam/ExamScreen';
+import { useState, useMemo } from 'react';
+import { Layers, HelpCircle, BookOpen } from 'lucide-react';
+import navigateUnitsData from './data/navigateA1.json';
+import type { QuizFlashMode, VocabLang, VocabUnit } from './types/vocabGame';
+import { loadSavedLang, saveLang } from './utils/vocabGameUtils';
+import { Header } from './components/layout/Header';
 import { Card } from './components/ui/Card';
-import { Button } from './components/ui/Button';
-import type { SentenceQuestion } from './types/lesson';
+import { VocabFlashcards } from './components/vocab-games/VocabFlashcards';
+import { VocabQuiz } from './components/vocab-games/VocabQuiz';
+
+const UNITS = navigateUnitsData as VocabUnit[];
 
 export function App() {
-  const [currentTab, setCurrentTab] = useState<NavigationTab>('home');
-  const [activeLessonId, setActiveLessonId] = useState<number | null>(null);
-  const [activeVocabUnitId, setActiveVocabUnitId] = useState<number | undefined>(undefined);
-  const [inGlobalExam, setInGlobalExam] = useState<boolean>(false);
+  const [lang, setLang] = useState<VocabLang>(loadSavedLang);
+  const [selectedUnitId, setSelectedUnitId] = useState<number | null>(null);
+  const [groupFilter, setGroupFilter] = useState<number>(-1);
+  const [mode, setMode] = useState<QuizFlashMode | null>(null);
 
-  const {
-    progress,
-    getLessonProgress,
-    updateLessonSectionScore,
-    saveExamResult,
-    addToRetryQueue,
-    removeFromRetryQueue,
-    clearAllProgress,
-  } = useProgress();
+  const activeUnit = useMemo(
+    () => UNITS.find(u => u.id === selectedUnitId) || null,
+    [selectedUnitId]
+  );
 
-  const { lesson, loading, error, allLessonsMeta } = useLesson(activeLessonId || undefined);
+  const activeWords = useMemo(() => {
+    if (!activeUnit) return [];
+    if (groupFilter < 0) return activeUnit.words;
+    return activeUnit.words.filter(w => w.groupIndex === groupFilter);
+  }, [activeUnit, groupFilter]);
 
-  const handleOpenLesson = (lessonId: number) => {
-    setActiveLessonId(lessonId);
-    setInGlobalExam(false);
+  const handleLangChange = (nextLang: VocabLang) => {
+    setLang(nextLang);
+    saveLang(nextLang);
+  };
+
+  const handleOpenUnit = (unitId: number, directMode: QuizFlashMode | null = null) => {
+    setSelectedUnitId(unitId);
+    setGroupFilter(-1);
+    setMode(directMode);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSelectTab = (tab: NavigationTab) => {
-    setCurrentTab(tab);
-    setActiveLessonId(null);
-    setActiveVocabUnitId(undefined);
-    setInGlobalExam(false);
+  const handleBack = () => {
+    if (mode) {
+      setMode(null);
+    } else if (selectedUnitId !== null) {
+      setSelectedUnitId(null);
+      setGroupFilter(-1);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenVocabUnit = (unitId?: number) => {
-    setActiveVocabUnitId(unitId);
-    setActiveLessonId(null);
-    setInGlobalExam(false);
-    setCurrentTab('vocab_games');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  // Compile full global exam questions from loaded metadata/seeds
-  const getGlobalExamQuestions = (): SentenceQuestion[] => {
-    return [
-      { id: 201, uzbek: "Mening ismim Ali.", answers: ["My name is Ali.", "My name is Ali"] },
-      { id: 202, uzbek: "Uning onasi o‘qituvchi.", answers: ["Her mother is a teacher.", "His mother is a teacher."] },
-      { id: 203, uzbek: "Bu mening kitobim.", answers: ["This is my book.", "This is my book"] },
-      { id: 204, uzbek: "Ana u uning (o'g'il bola) mashinasi.", answers: ["That is his car.", "That's his car."] },
-      { id: 205, uzbek: "Bular bizning kalitlarimiz.", answers: ["These are our keys."] },
-      { id: 206, uzbek: "Bugun havo juda yaxshi.", answers: ["The weather is very good today.", "The weather is very nice today."] },
-      { id: 207, uzbek: "Stol ustida kitob bor.", answers: ["There is a book on the table.", "There's a book on the table."] },
-      { id: 208, uzbek: "U har kuni ingliz tilini o'rganadi.", answers: ["He learns English every day.", "He studies English every day."] },
-      { id: 209, uzbek: "Biz hozir dars tayyorlayapmiz.", answers: ["We are studying right now.", "We are doing homework now."] },
-      { id: 210, uzbek: "U kecha kutubxonada edi.", answers: ["He was in the library yesterday.", "She was at the library yesterday."] },
-    ];
-  };
+  const headerTitle = activeUnit
+    ? mode === 'flash'
+      ? `Unit ${activeUnit.id} · Flashcards`
+      : mode === 'quiz'
+      ? `Unit ${activeUnit.id} · Quiz`
+      : `Unit ${activeUnit.id} · ${activeUnit.title}`
+    : undefined;
 
   return (
-    <AppLayout
-      currentTab={currentTab}
-      onSelectTab={handleSelectTab}
-      streakDays={progress.streakDays}
-      onBack={activeLessonId || inGlobalExam ? () => { setActiveLessonId(null); setInGlobalExam(false); } : undefined}
-      title={activeLessonId && lesson ? lesson.title : inGlobalExam ? "Imtihon Simulyatsiyasi" : undefined}
-      hideNav={inGlobalExam}
-    >
-      {/* Global Exam Mode */}
-      {inGlobalExam ? (
-        <ExamScreen
-          questions={getGlobalExamQuestions()}
-          examTitle="Boshlang'ich va O'rta Daraja Yozma Imtihoni"
-          onFinishExam={record => {
-            saveExamResult(record);
-          }}
-          onBack={() => setInGlobalExam(false)}
-        />
-      ) : activeLessonId ? (
-        /* Single Lesson View */
-        loading ? (
-          <div className="flex flex-col items-center justify-center py-20 gap-4">
-            <div className="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
-            <p className="text-sm font-semibold text-indigo-300">Dars ma'lumotlari yuklanmoqda...</p>
+    <div className="min-h-screen flex flex-col bg-[#032b35] text-slate-100">
+      <Header
+        lang={lang}
+        onChangeLang={handleLangChange}
+        onBack={selectedUnitId !== null ? handleBack : undefined}
+        title={headerTitle}
+      />
+
+      <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:px-6 sm:py-8">
+        {/* 1. Home: Units 1-10 */}
+        {!activeUnit && (
+          <div className="space-y-6 animate-in fade-in duration-200">
+            <div className="space-y-1">
+              <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                Navigate A1 · Bo‘limlar
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-300">
+                Bo‘limni tanlang va so‘zlarni Flashcards yoki Quiz orqali mustahkamlang.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {UNITS.map(unit => (
+                <Card
+                  key={unit.id}
+                  className="bg-[#053742]/90 border-[#d4ff00]/20 hover:border-[#d4ff00]/45 transition-all flex flex-col justify-between gap-4"
+                >
+                  <div
+                    onClick={() => handleOpenUnit(unit.id, null)}
+                    className="cursor-pointer space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-black text-[#d4ff00] font-mono bg-[#d4ff00]/10 px-2.5 py-0.5 rounded-md border border-[#d4ff00]/20">
+                        UNIT {unit.id}
+                      </span>
+                      <span className="text-xs font-semibold text-slate-300 flex items-center gap-1">
+                        <BookOpen className="w-3.5 h-3.5 text-[#d4ff00]" />
+                        {unit.words.length} so‘z
+                      </span>
+                    </div>
+                    <h2 className="text-lg font-extrabold text-white pt-1">{unit.title}</h2>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-700/50">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenUnit(unit.id, 'flash')}
+                      className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#032b35] hover:bg-[#074351] border border-[#d4ff00]/25 text-xs font-extrabold text-white transition-all cursor-pointer"
+                    >
+                      <Layers className="w-4 h-4 text-[#d4ff00]" />
+                      Flashcards
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleOpenUnit(unit.id, 'quiz')}
+                      className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#d4ff00] hover:bg-[#c2eb00] text-xs font-black text-[#032b35] transition-all cursor-pointer"
+                    >
+                      <HelpCircle className="w-4 h-4" />
+                      Quiz
+                    </button>
+                  </div>
+                </Card>
+              ))}
+            </div>
           </div>
-        ) : error ? (
-          <Card className="text-center py-10 max-w-md mx-auto space-y-4">
-            <p className="text-rose-400 font-semibold">{error}</p>
-            <Button variant="primary" onClick={() => setActiveLessonId(null)}>
-              Orqaga qaytish
-            </Button>
-          </Card>
-        ) : lesson ? (
-          <LessonDetail
-            lesson={lesson}
-            progress={getLessonProgress(lesson.id)}
-            onUpdateScore={(section, score) => updateLessonSectionScore(lesson.id, section, score)}
-            onSaveExam={saveExamResult}
-            onAddToRetry={addToRetryQueue}
-            onBack={() => setActiveLessonId(null)}
+        )}
+
+        {/* 2. Unit Overview: Group filter + Flashcards / Quiz */}
+        {activeUnit && !mode && (
+          <div className="max-w-xl mx-auto space-y-6 animate-in fade-in duration-200">
+            <div className="space-y-1">
+              <span className="text-xs font-black text-[#d4ff00] font-mono">
+                UNIT {activeUnit.id}
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-black text-white">{activeUnit.title}</h1>
+              <p className="text-xs sm:text-sm text-slate-300">
+                Tanlangan so‘zlar: {activeWords.length} ta
+              </p>
+            </div>
+
+            {/* Topic filter */}
+            <div className="space-y-2">
+              <p className="text-xs font-bold text-slate-300">Mavzu bo‘yicha tanlash:</p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setGroupFilter(-1)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
+                    groupFilter === -1
+                      ? 'bg-[#d4ff00] text-[#032b35] border-[#d4ff00]'
+                      : 'bg-[#053742] text-slate-200 border-slate-700 hover:border-[#d4ff00]/50'
+                  }`}
+                >
+                  Barchasi ({activeUnit.words.length})
+                </button>
+                {activeUnit.groups.map((grp, i) => {
+                  const count = activeUnit.words.filter(w => w.groupIndex === i).length;
+                  return (
+                    <button
+                      key={grp}
+                      type="button"
+                      onClick={() => setGroupFilter(i)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
+                        groupFilter === i
+                          ? 'bg-[#d4ff00] text-[#032b35] border-[#d4ff00]'
+                          : 'bg-[#053742] text-slate-200 border-slate-700 hover:border-[#d4ff00]/50'
+                      }`}
+                    >
+                      {grp} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 2 Simple Modes */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <button
+                type="button"
+                onClick={() => setMode('flash')}
+                className="p-6 rounded-2xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/30 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-2"
+              >
+                <div className="text-4xl">🃏</div>
+                <div className="text-xl font-black text-white">Flashcards</div>
+                <p className="text-xs text-slate-300">
+                  So‘zlar, talaffuz va tarjimani kartochkada o‘rganing.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setMode('quiz')}
+                className="p-6 rounded-2xl bg-[#053742] hover:bg-[#074351] border-2 border-[#d4ff00]/30 hover:border-[#d4ff00] text-left transition-all cursor-pointer space-y-2"
+              >
+                <div className="text-4xl">📝</div>
+                <div className="text-xl font-black text-white">Quiz</div>
+                <p className="text-xs text-slate-300">
+                  4 ta variantli oddiy test orqali bilimingizni sinang.
+                </p>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* 3. Active Mode: Flashcards or Quiz */}
+        {activeUnit && mode === 'flash' && (
+          <VocabFlashcards
+            words={activeWords}
+            lang={lang}
+            onSwitchToQuiz={() => setMode('quiz')}
+            onBack={() => setMode(null)}
           />
-        ) : null
-      ) : (
-        /* Main Tab Views */
-        <>
-          {currentTab === 'home' && (
-            <Home
-              lessonsMeta={allLessonsMeta}
-              progress={progress}
-              onOpenLesson={handleOpenLesson}
-              onOpenVocabUnit={handleOpenVocabUnit}
-              onNavigateTab={handleSelectTab}
-              onStartGlobalExam={() => setInGlobalExam(true)}
-            />
-          )}
+        )}
 
-          {currentTab === 'vocab_games' && (
-            <VocabGamesPage key={activeVocabUnitId ?? 'all'} initialUnitId={activeVocabUnitId} />
-          )}
-
-          {currentTab === 'lessons' && (
-            <Lessons
-              lessonsMeta={allLessonsMeta}
-              progress={progress}
-              onOpenLesson={handleOpenLesson}
-            />
-          )}
-
-          {currentTab === 'practice' && (
-            <PracticePage
-              onCompletePractice={_score => {
-                // handle practice completion
-              }}
-              onNavigateHome={() => setCurrentTab('home')}
-            />
-          )}
-
-          {currentTab === 'progress' && (
-            <ProgressPage
-              progress={progress}
-              onClearProgress={clearAllProgress}
-              onRemoveFromRetry={removeFromRetryQueue}
-            />
-          )}
-        </>
-      )}
-    </AppLayout>
+        {activeUnit && mode === 'quiz' && (
+          <VocabQuiz
+            words={activeWords}
+            allUnitWords={activeUnit.words}
+            lang={lang}
+            onBack={() => setMode(null)}
+          />
+        )}
+      </main>
+    </div>
   );
 }
 

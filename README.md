@@ -32,4 +32,4 @@ If you are developing a production application, we recommend enabling type-aware
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
 # Lingo
 
-Ingliz tili lug'at o'yinlari (Navigate A1, 1–10-bo'limlar) hamda 26 ta grammatika va gap yozish darslari platformasi.
+Navigate Beginner A1 (Units 1–10, 531 so‘z) uchun sodda va qulay **Flashcards** hamda **Quiz** ilovasi.
