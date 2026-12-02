@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
   Volume2,
   VolumeX,
@@ -10,24 +10,34 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import type { VocabLang, VocabWord } from '../../types/vocabGame';
+import type { AppMessages } from '../../utils/i18n';
 import {
+  getStageDirection,
   getTranslation,
   loadAutoSpeak,
   saveAutoSpeak,
   shuffleArray,
   speakVocabWord,
+  TOTAL_STAGES,
 } from '../../utils/vocabGameUtils';
-import { speakEnglish } from '../../utils/speech';
+import { speakEnglish, stopSpeech } from '../../utils/speech';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { ProgressBar } from '../ui/ProgressBar';
+import { StageBar } from './StageBar';
 
 interface VocabFlashcardsProps {
   words: VocabWord[];
   lang: VocabLang;
+  msg: AppMessages;
+  currentStage: number;
+  completedStages: number[];
   knownIds: Set<number>;
-  onMarkKnown: (wordId: number) => void;
-  onResetKnown: (wordIds: number[]) => void;
+  onSelectStage: (stage: number) => void;
+  onMarkKnown: (stage: number, wordId: number) => void;
+  onCompleteStage: (stage: number) => void;
+  onResetStage: (stage: number, wordIds: number[]) => void;
+  onResetAllStages: () => void;
   onSwitchToQuiz: () => void;
   onBack: () => void;
 }
@@ -35,12 +45,19 @@ interface VocabFlashcardsProps {
 export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
   words,
   lang,
+  msg,
+  currentStage,
+  completedStages,
   knownIds,
+  onSelectStage,
   onMarkKnown,
-  onResetKnown,
+  onCompleteStage,
+  onResetStage,
+  onResetAllStages,
   onSwitchToQuiz,
   onBack,
 }) => {
+  const direction = getStageDirection(currentStage);
   const wordIdsKey = useMemo(() => words.map(w => w.id).join(','), [words]);
 
   const [roundQueue, setRoundQueue] = useState<VocabWord[]>(() =>
@@ -48,22 +65,32 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
   );
   const [retryQueue, setRetryQueue] = useState<VocabWord[]>([]);
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [roundNumber, setRoundNumber] = useState(1);
+  const [passNumber, setPassNumber] = useState(1);
   const [flipped, setFlipped] = useState(false);
   const [autoSpeak, setAutoSpeak] = useState<boolean>(loadAutoSpeak);
   const [roundNotice, setRoundNotice] = useState<string | null>(null);
+  const completedReportedRef = useRef<number | null>(null);
 
-  // Re-initialize only when the selected word list changes (e.g. unit/group filter changed)
+  // Reset queue when stage or selected words change
   useEffect(() => {
     const remaining = words.filter(w => !knownIds.has(w.id));
     setRoundQueue(shuffleArray(remaining));
     setRetryQueue([]);
     setCurrentIdx(0);
-    setRoundNumber(1);
+    setPassNumber(1);
     setFlipped(false);
     setRoundNotice(null);
+    completedReportedRef.current = null;
+    stopSpeech();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [wordIdsKey]);
+  }, [currentStage, wordIdsKey]);
+
+  // Stop audio on unmount
+  useEffect(() => {
+    return () => {
+      stopSpeech();
+    };
+  }, []);
 
   const totalCount = words.length;
   const knownCount = useMemo(
@@ -74,17 +101,28 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
   const isCompleted = totalCount > 0 && remainingCount === 0;
   const current = roundQueue[currentIdx];
 
-  // Auto-pronounce current English word when card changes
+  // Mark stage completed once all words in it are known
   useEffect(() => {
-    if (autoSpeak && current && !isCompleted) {
+    if (isCompleted && completedReportedRef.current !== currentStage) {
+      completedReportedRef.current = currentStage;
+      onCompleteStage(currentStage);
+    }
+  }, [currentStage, isCompleted, onCompleteStage]);
+
+  // Auto-pronounce ONLY when the English side is visible
+  useEffect(() => {
+    if (!autoSpeak || !current || isCompleted) return;
+    const isEnglishVisible = direction === 'en-to-tr' ? !flipped : flipped;
+    if (isEnglishVisible) {
       speakVocabWord(current.en, speakEnglish);
     }
-  }, [autoSpeak, current, isCompleted]);
+  }, [autoSpeak, current, direction, flipped, isCompleted]);
 
   const toggleAutoSpeak = () => {
     setAutoSpeak(prev => {
       const next = !prev;
       saveAutoSpeak(next);
+      if (!next) stopSpeech();
       return next;
     });
   };
@@ -92,9 +130,10 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
   const advanceCard = useCallback(
     (markedAsKnown: boolean) => {
       if (!current) return;
+      stopSpeech();
 
       if (markedAsKnown) {
-        onMarkKnown(current.id);
+        onMarkKnown(currentStage, current.id);
       }
 
       const nextRetry = markedAsKnown ? retryQueue : [...retryQueue, current];
@@ -104,15 +143,13 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
         setCurrentIdx(i => i + 1);
         setFlipped(false);
       } else if (nextRetry.length > 0) {
-        const nextRoundNum = roundNumber + 1;
+        const nextPass = passNumber + 1;
         setRoundQueue(shuffleArray(nextRetry));
         setRetryQueue([]);
         setCurrentIdx(0);
-        setRoundNumber(nextRoundNum);
+        setPassNumber(nextPass);
         setFlipped(false);
-        setRoundNotice(
-          `${nextRoundNum}-bosqich: Qolgan ${nextRetry.length} ta so‘zni takrorlash`
-        );
+        setRoundNotice(msg.roundNotice(nextPass, nextRetry.length));
       } else {
         setRoundQueue([]);
         setRetryQueue([]);
@@ -120,7 +157,16 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
         setFlipped(false);
       }
     },
-    [current, currentIdx, onMarkKnown, retryQueue, roundNumber, roundQueue.length]
+    [
+      current,
+      currentIdx,
+      currentStage,
+      msg,
+      onMarkKnown,
+      passNumber,
+      retryQueue,
+      roundQueue.length,
+    ]
   );
 
   useEffect(() => {
@@ -129,7 +175,6 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     return () => window.clearTimeout(t);
   }, [roundNotice]);
 
-  // Keyboard shortcuts: Space/Enter = flip, ArrowLeft = Takrorlash, ArrowRight = Bilaman
   useEffect(() => {
     if (!current || isCompleted) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -148,80 +193,127 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [advanceCard, current, isCompleted]);
 
-  const handleResetAll = () => {
-    onResetKnown(words.map(w => w.id));
+  const handleResetCurrentStage = () => {
+    stopSpeech();
+    onResetStage(
+      currentStage,
+      words.map(w => w.id)
+    );
     setRoundQueue(shuffleArray(words));
     setRetryQueue([]);
     setCurrentIdx(0);
-    setRoundNumber(1);
+    setPassNumber(1);
     setFlipped(false);
     setRoundNotice(null);
+    completedReportedRef.current = null;
   };
+
+  const allTenDone =
+    completedStages.length >= TOTAL_STAGES &&
+    Array.from({ length: TOTAL_STAGES }, (_, i) => i + 1).every(s =>
+      completedStages.includes(s)
+    );
 
   if (isCompleted) {
     return (
-      <Card className="max-w-md mx-auto text-center py-8 space-y-6 bg-[#053742]/95 border-[#d4ff00]/30 animate-in zoom-in-95 duration-200">
-        <div className="w-16 h-16 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center mx-auto text-4xl">
-          🎯
-        </div>
+      <div className="max-w-lg mx-auto space-y-5 animate-in fade-in duration-200">
+        <StageBar
+          currentStage={currentStage}
+          completedStages={completedStages}
+          onSelectStage={onSelectStage}
+          msg={msg}
+        />
 
-        <div className="space-y-1">
-          <h3 className="text-2xl font-black text-white">Barcha so‘zlar yodlandi!</h3>
-          <p className="text-sm text-slate-300">
-            Siz ushbu bo‘limdagi barcha <strong className="text-[#d4ff00]">{totalCount} ta</strong> so‘zni muvaffaqiyatli o‘zlashtirdingiz.
-          </p>
-        </div>
+        <Card className="text-center py-8 space-y-6 bg-[#053742]/95 border-[#d4ff00]/30 animate-in zoom-in-95 duration-200">
+          <div className="w-16 h-16 rounded-2xl bg-[#d4ff00]/15 border border-[#d4ff00]/30 flex items-center justify-center mx-auto text-4xl">
+            {allTenDone ? '🏆' : '🎯'}
+          </div>
 
-        <div className="bg-[#032b35] p-5 rounded-2xl border border-emerald-500/30 space-y-1">
-          <span className="text-xs font-bold text-slate-300 uppercase tracking-wider">
-            O‘zlashtirish
-          </span>
-          <p className="text-4xl font-black text-emerald-400">100%</p>
-        </div>
+          <div className="space-y-1.5">
+            <h3 className="text-2xl font-black text-white">
+              {allTenDone ? msg.allStagesDoneTitle : msg.stageDoneTitle(currentStage)}
+            </h3>
+            <p className="text-sm text-slate-300">
+              {allTenDone
+                ? msg.allStagesDoneText(totalCount)
+                : msg.stageDoneText(totalCount)}
+            </p>
+          </div>
 
-        <div className="flex flex-col sm:flex-row gap-3">
-          <Button
-            variant="secondary"
-            fullWidth
-            onClick={handleResetAll}
-            leftIcon={<RotateCcw className="w-4 h-4" />}
+          <div className="flex flex-col gap-3 pt-1">
+            {currentStage < TOTAL_STAGES ? (
+              <Button
+                variant="primary"
+                fullWidth
+                onClick={() => onSelectStage(currentStage + 1)}
+              >
+                {msg.nextStageBtn(currentStage + 1)}
+              </Button>
+            ) : (
+              <Button
+                variant="primary"
+                fullWidth
+                onClick={onResetAllStages}
+                leftIcon={<RotateCcw className="w-4 h-4" />}
+              >
+                {msg.restartFromOneBtn}
+              </Button>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <Button
+                variant="secondary"
+                fullWidth
+                onClick={handleResetCurrentStage}
+                leftIcon={<RotateCcw className="w-4 h-4" />}
+              >
+                {msg.restartStageBtn}
+              </Button>
+              <Button variant="outline" fullWidth onClick={onSwitchToQuiz}>
+                {msg.goToQuizBtn}
+              </Button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onBack}
+            className="text-xs font-bold text-slate-400 hover:text-white cursor-pointer"
           >
-            Qayta boshlash
-          </Button>
-          <Button variant="primary" fullWidth onClick={onSwitchToQuiz}>
-            Endi Quiz ishlash →
-          </Button>
-        </div>
-
-        <button
-          type="button"
-          onClick={onBack}
-          className="text-xs font-bold text-slate-400 hover:text-white cursor-pointer"
-        >
-          Bo‘limga qaytish
-        </button>
-      </Card>
+            {msg.backToUnitBtn}
+          </button>
+        </Card>
+      </div>
     );
   }
 
   if (!current) return null;
 
   const masteryPercent = totalCount > 0 ? Math.round((knownCount / totalCount) * 100) : 0;
+  const frontIsEnglish = direction === 'en-to-tr';
+  const showEnglishNow = frontIsEnglish ? !flipped : flipped;
 
   return (
-    <div className="max-w-md mx-auto space-y-4 animate-in fade-in duration-200">
-      {/* Mastery stats bar */}
+    <div className="max-w-lg mx-auto space-y-4 animate-in fade-in duration-200">
+      <StageBar
+        currentStage={currentStage}
+        completedStages={completedStages}
+        onSelectStage={onSelectStage}
+        msg={msg}
+      />
+
+      {/* Mastery stats */}
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-extrabold text-[#d4ff00] font-mono bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
-              {roundNumber}-bosqich · {currentIdx + 1}/{roundQueue.length}
-            </span>
-          </div>
+          <span className="text-xs font-extrabold text-[#d4ff00] font-mono bg-[#d4ff00]/10 px-2.5 py-1 rounded-full border border-[#d4ff00]/20">
+            {msg.passLabel(passNumber, currentIdx + 1, roundQueue.length)}
+          </span>
 
           <div className="flex items-center gap-3 text-xs font-extrabold">
-            <span className="text-emerald-400">✓ {knownCount}/{totalCount}</span>
-            <span className="text-amber-400">↺ Qoldi: {remainingCount}</span>
+            <span className="text-emerald-400">
+              {msg.knownProgress(knownCount, totalCount)}
+            </span>
+            <span className="text-amber-400">{msg.remainingLabel(remainingCount)}</span>
           </div>
         </div>
 
@@ -238,16 +330,16 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
             }`}
           >
             {autoSpeak ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-            Avto-ovoz: {autoSpeak ? 'Yoqilgan' : 'O‘chiq'}
+            {autoSpeak ? msg.autoVoiceOn : msg.autoVoiceOff}
           </button>
 
           {knownCount > 0 && (
             <button
               type="button"
-              onClick={handleResetAll}
+              onClick={handleResetCurrentStage}
               className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 hover:text-white cursor-pointer"
             >
-              <RefreshCw className="w-3 h-3" /> 0 dan boshlash
+              <RefreshCw className="w-3 h-3" /> {msg.resetStage}
             </button>
           )}
         </div>
@@ -269,36 +361,45 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
         }`}
       >
         <div className="flex items-center justify-between w-full">
-          {!flipped ? (
+          {showEnglishNow ? (
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#d4ff00] bg-[#d4ff00]/10 px-2.5 py-1 rounded-md border border-[#d4ff00]/20 flex items-center gap-1">
-              <Sparkles className="w-3 h-3" /> INGLIZCHA · {current.pos}
+              <Sparkles className="w-3 h-3" /> {msg.englishSide} · {current.pos}
             </span>
           ) : (
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 flex items-center gap-1">
-              <Eye className="w-3 h-3" /> {lang === 'ru' ? 'РУССКИЙ ПЕРЕВОД' : 'O‘ZBEKCHA TARJIMASI'}
+              <Eye className="w-3 h-3" /> {msg.translationSide} · {current.pos}
             </span>
           )}
 
-          <button
-            type="button"
-            onClick={e => {
-              e.stopPropagation();
-              speakVocabWord(current.en, speakEnglish);
-            }}
-            className="w-10 h-10 rounded-xl bg-[#d4ff00]/15 hover:bg-[#d4ff00] text-[#d4ff00] hover:text-[#032b35] flex items-center justify-center transition-all cursor-pointer border border-[#d4ff00]/30 shadow-md"
-            title="Talaffuzni eshitish"
-          >
-            <Volume2 className="w-5 h-5" />
-          </button>
+          {showEnglishNow ? (
+            <button
+              type="button"
+              onClick={e => {
+                e.stopPropagation();
+                speakVocabWord(current.en, speakEnglish);
+              }}
+              className="w-10 h-10 rounded-xl bg-[#d4ff00]/15 hover:bg-[#d4ff00] text-[#d4ff00] hover:text-[#032b35] flex items-center justify-center transition-all cursor-pointer border border-[#d4ff00]/30 shadow-md"
+              title={msg.listenTitle}
+            >
+              <Volume2 className="w-5 h-5" />
+            </button>
+          ) : (
+            <span className="w-10 h-10" />
+          )}
         </div>
 
         <div className="text-center space-y-2.5 py-4 my-auto">
-          {!flipped ? (
+          {showEnglishNow ? (
             <>
               <div className="text-5xl leading-none">{current.emoji}</div>
               <h2 className="text-3xl sm:text-4xl font-black text-white tracking-wide pt-1">
                 {current.en}
               </h2>
+              {flipped && (
+                <p className="text-sm font-bold text-[#d4ff00]">
+                  {getTranslation(current, lang)}
+                </p>
+              )}
               <p className="text-sm text-slate-300 italic max-w-sm mx-auto">
                 “{current.ex}”
               </p>
@@ -309,12 +410,16 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
               <h2 className="text-3xl sm:text-4xl font-black text-[#d4ff00] tracking-wide animate-in zoom-in-95 duration-150">
                 {getTranslation(current, lang)}
               </h2>
-              <p className="text-xs text-slate-300 font-semibold">
-                {current.en} • <span className="text-slate-400">{current.pos}</span>
-              </p>
-              <p className="text-xs text-slate-300 italic max-w-sm mx-auto">
-                “{current.ex}”
-              </p>
+              {flipped && (
+                <>
+                  <p className="text-xs text-slate-300 font-semibold">
+                    {current.en} • <span className="text-slate-400">{current.pos}</span>
+                  </p>
+                  <p className="text-xs text-slate-300 italic max-w-sm mx-auto">
+                    “{current.ex}”
+                  </p>
+                </>
+              )}
             </>
           )}
         </div>
@@ -322,7 +427,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
         <div className="text-center w-full pt-2 border-t border-slate-700/50">
           <span className="text-xs font-bold text-slate-300 inline-flex items-center gap-1.5 bg-[#032b35]/90 px-3.5 py-1.5 rounded-full border border-[#d4ff00]/30">
             <RotateCw className="w-3.5 h-3.5 text-[#d4ff00]" />
-            {flipped ? 'Inglizchasiga qaytish uchun bosing' : 'Tarjimasini ko‘rish uchun bosing'}
+            {showEnglishNow ? msg.tapToSeeTranslation : msg.tapToSeeEnglish}
           </span>
         </div>
       </div>
@@ -336,7 +441,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
           leftIcon={<RotateCcw className="w-4 h-4 text-amber-400" />}
           className="border-amber-500/30 text-amber-300 hover:bg-amber-500/10 font-bold"
         >
-          Takrorlash ↺
+          {msg.repeatBtn}
         </Button>
 
         <Button
@@ -346,7 +451,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
           leftIcon={<CheckCircle2 className="w-4 h-4" />}
           className="bg-emerald-500 hover:bg-emerald-400 text-[#032b35] border-emerald-400 font-extrabold"
         >
-          Bilaman ✓
+          {msg.knowBtn}
         </Button>
       </div>
     </div>

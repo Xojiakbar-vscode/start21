@@ -1,8 +1,20 @@
-import type { VocabLang, VocabWord } from '../types/vocabGame';
+import type {
+  QuizFlashMode,
+  StudyDirection,
+  UnitModeProgress,
+  VocabLang,
+  VocabWord,
+} from '../types/vocabGame';
+
+export const TOTAL_STAGES = 10;
 
 const LANG_KEY = 'lingo_lang_v1';
 const AUTO_SPEAK_KEY = 'lingo_autospeak_v1';
-const FLASH_KNOWN_PREFIX = 'lingo_flash_known_v1_u';
+const PROGRESS_KEY = 'lingo_unit_stages_v1';
+
+export function getStageDirection(stage: number): StudyDirection {
+  return stage <= 5 ? 'en-to-tr' : 'tr-to-en';
+}
 
 export function shuffleArray<T>(arr: T[]): T[] {
   const copy = arr.slice();
@@ -54,20 +66,34 @@ export function saveAutoSpeak(enabled: boolean): void {
   }
 }
 
-export function loadKnownWordIds(unitId: number): number[] {
+export function createDefaultModeProgress(): UnitModeProgress {
+  return {
+    currentStage: 1,
+    completedStages: [],
+    stageKnownIds: {},
+  };
+}
+
+export type AllStageProgress = Record<string, UnitModeProgress>;
+
+export function progressKey(unitId: number, mode: QuizFlashMode): string {
+  return `u${unitId}_${mode}`;
+}
+
+export function loadAllStageProgress(): AllStageProgress {
   try {
-    const raw = localStorage.getItem(`${FLASH_KNOWN_PREFIX}${unitId}`);
-    if (!raw) return [];
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    if (!raw) return {};
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((x): x is number => typeof x === 'number') : [];
+    return parsed && typeof parsed === 'object' ? (parsed as AllStageProgress) : {};
   } catch {
-    return [];
+    return {};
   }
 }
 
-export function saveKnownWordIds(unitId: number, ids: number[]): void {
+export function saveAllStageProgress(data: AllStageProgress): void {
   try {
-    localStorage.setItem(`${FLASH_KNOWN_PREFIX}${unitId}`, JSON.stringify(ids));
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
   } catch {
     // ignore storage errors
   }

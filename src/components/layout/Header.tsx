@@ -1,12 +1,14 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type { VocabLang } from '../../types/vocabGame';
+import type { AppMessages } from '../../utils/i18n';
 
 interface HeaderProps {
   lang: VocabLang;
   onChangeLang: (lang: VocabLang) => void;
   onBack?: () => void;
   title?: string;
+  msg: AppMessages;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -14,6 +16,7 @@ export const Header: React.FC<HeaderProps> = ({
   onChangeLang,
   onBack,
   title,
+  msg,
 }) => {
   return (
     <header className="sticky top-0 z-30 w-full bg-[#032b35]/95 backdrop-blur-md border-b border-[#d4ff00]/15 px-4 py-3 sm:px-6">
@@ -24,7 +27,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={onBack}
               className="p-2 rounded-xl bg-[#053742] text-slate-200 hover:text-white hover:bg-[#074351] border border-[#d4ff00]/15 transition-colors cursor-pointer"
-              aria-label="Orqaga"
+              aria-label={msg.backAria}
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
@@ -40,7 +43,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Simple Language Switch */}
+        {/* Language Switch */}
         <div className="inline-flex p-1 rounded-xl bg-[#053742] border border-[#d4ff00]/20 shrink-0">
           <button
             type="button"
