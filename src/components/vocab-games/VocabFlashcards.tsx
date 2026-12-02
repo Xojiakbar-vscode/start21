@@ -8,6 +8,7 @@ import {
   Sparkles,
   Eye,
   RefreshCw,
+  Undo2,
 } from 'lucide-react';
 import type { VocabLang, VocabWord } from '../../types/vocabGame';
 import type { AppMessages } from '../../utils/i18n';
@@ -26,8 +27,19 @@ import { Card } from '../ui/Card';
 import { ProgressBar } from '../ui/ProgressBar';
 import { StageBar } from './StageBar';
 
+type UndoSnapshot = {
+  roundQueue: VocabWord[];
+  retryQueue: VocabWord[];
+  currentIdx: number;
+  passNumber: number;
+  knownWordId: number | null;
+};
+
 interface VocabFlashcardsProps {
   words: VocabWord[];
+  unitTotalCount: number;
+  unitKnownCount: number;
+  isFiltered: boolean;
   lang: VocabLang;
   msg: AppMessages;
   currentStage: number;
@@ -35,15 +47,20 @@ interface VocabFlashcardsProps {
   knownIds: Set<number>;
   onSelectStage: (stage: number) => void;
   onMarkKnown: (stage: number, wordId: number) => void;
+  onUnmarkKnown: (stage: number, wordId: number) => void;
   onCompleteStage: (stage: number) => void;
   onResetStage: (stage: number, wordIds: number[]) => void;
   onResetAllStages: () => void;
+  onSwitchToAllWords: () => void;
   onSwitchToQuiz: () => void;
   onBack: () => void;
 }
 
 export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
   words,
+  unitTotalCount,
+  unitKnownCount,
+  isFiltered,
   lang,
   msg,
   currentStage,
@@ -51,9 +68,11 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
   knownIds,
   onSelectStage,
   onMarkKnown,
+  onUnmarkKnown,
   onCompleteStage,
   onResetStage,
   onResetAllStages,
+  onSwitchToAllWords,
   onSwitchToQuiz,
   onBack,
 }) => {
@@ -69,9 +88,9 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
   const [flipped, setFlipped] = useState(false);
   const [autoSpeak, setAutoSpeak] = useState<boolean>(loadAutoSpeak);
   const [roundNotice, setRoundNotice] = useState<string | null>(null);
+  const [undoSnapshot, setUndoSnapshot] = useState<UndoSnapshot | null>(null);
   const completedReportedRef = useRef<number | null>(null);
 
-  // Reset queue when stage or selected words change
   useEffect(() => {
     const remaining = words.filter(w => !knownIds.has(w.id));
     setRoundQueue(shuffleArray(remaining));
@@ -80,12 +99,12 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     setPassNumber(1);
     setFlipped(false);
     setRoundNotice(null);
+    setUndoSnapshot(null);
     completedReportedRef.current = null;
     stopSpeech();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentStage, wordIdsKey]);
 
-  // Stop audio on unmount
   useEffect(() => {
     return () => {
       stopSpeech();
@@ -98,25 +117,25 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     [words, knownIds]
   );
   const remainingCount = totalCount - knownCount;
-  const isCompleted = totalCount > 0 && remainingCount === 0;
+  const isSelectionDone = totalCount > 0 && remainingCount === 0;
+  const isFullUnitStageDone = unitKnownCount >= unitTotalCount;
   const current = roundQueue[currentIdx];
 
-  // Mark stage completed once all words in it are known
+  // Only mark stage complete in StageBar when all words in the full unit are known
   useEffect(() => {
-    if (isCompleted && completedReportedRef.current !== currentStage) {
+    if (isFullUnitStageDone && completedReportedRef.current !== currentStage) {
       completedReportedRef.current = currentStage;
       onCompleteStage(currentStage);
     }
-  }, [currentStage, isCompleted, onCompleteStage]);
+  }, [currentStage, isFullUnitStageDone, onCompleteStage]);
 
-  // Auto-pronounce ONLY when the English side is visible
   useEffect(() => {
-    if (!autoSpeak || !current || isCompleted) return;
+    if (!autoSpeak || !current || isSelectionDone) return;
     const isEnglishVisible = direction === 'en-to-tr' ? !flipped : flipped;
     if (isEnglishVisible) {
       speakVocabWord(current.en, speakEnglish);
     }
-  }, [autoSpeak, current, direction, flipped, isCompleted]);
+  }, [autoSpeak, current, direction, flipped, isSelectionDone]);
 
   const toggleAutoSpeak = () => {
     setAutoSpeak(prev => {
@@ -131,6 +150,14 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     (markedAsKnown: boolean) => {
       if (!current) return;
       stopSpeech();
+
+      setUndoSnapshot({
+        roundQueue,
+        retryQueue,
+        currentIdx,
+        passNumber,
+        knownWordId: markedAsKnown ? current.id : null,
+      });
 
       if (markedAsKnown) {
         onMarkKnown(currentStage, current.id);
@@ -165,9 +192,24 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
       onMarkKnown,
       passNumber,
       retryQueue,
-      roundQueue.length,
+      roundQueue,
     ]
   );
+
+  const handleUndo = useCallback(() => {
+    if (!undoSnapshot) return;
+    stopSpeech();
+    if (undoSnapshot.knownWordId !== null) {
+      onUnmarkKnown(currentStage, undoSnapshot.knownWordId);
+    }
+    setRoundQueue(undoSnapshot.roundQueue);
+    setRetryQueue(undoSnapshot.retryQueue);
+    setCurrentIdx(undoSnapshot.currentIdx);
+    setPassNumber(undoSnapshot.passNumber);
+    setFlipped(false);
+    setRoundNotice(null);
+    setUndoSnapshot(null);
+  }, [currentStage, onUnmarkKnown, undoSnapshot]);
 
   useEffect(() => {
     if (!roundNotice) return;
@@ -176,7 +218,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
   }, [roundNotice]);
 
   useEffect(() => {
-    if (!current || isCompleted) return;
+    if (!current || isSelectionDone) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
@@ -191,7 +233,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [advanceCard, current, isCompleted]);
+  }, [advanceCard, current, isSelectionDone]);
 
   const handleResetCurrentStage = () => {
     stopSpeech();
@@ -205,6 +247,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
     setPassNumber(1);
     setFlipped(false);
     setRoundNotice(null);
+    setUndoSnapshot(null);
     completedReportedRef.current = null;
   };
 
@@ -214,7 +257,9 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
       completedStages.includes(s)
     );
 
-  if (isCompleted) {
+  if (isSelectionDone) {
+    const partialFilterDone = isFiltered && !isFullUnitStageDone;
+
     return (
       <div className="max-w-lg mx-auto space-y-5 animate-in fade-in duration-200">
         <StageBar
@@ -231,17 +276,27 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
 
           <div className="space-y-1.5">
             <h3 className="text-2xl font-black text-white">
-              {allTenDone ? msg.allStagesDoneTitle : msg.stageDoneTitle(currentStage)}
+              {partialFilterDone
+                ? msg.topicDoneTitle
+                : allTenDone
+                ? msg.allStagesDoneTitle
+                : msg.stageDoneTitle(currentStage)}
             </h3>
             <p className="text-sm text-slate-300">
-              {allTenDone
+              {partialFilterDone
+                ? msg.topicDoneText(totalCount)
+                : allTenDone
                 ? msg.allStagesDoneText(totalCount)
                 : msg.stageDoneText(totalCount)}
             </p>
           </div>
 
           <div className="flex flex-col gap-3 pt-1">
-            {currentStage < TOTAL_STAGES ? (
+            {partialFilterDone ? (
+              <Button variant="primary" fullWidth onClick={onSwitchToAllWords}>
+                {msg.backToAllWordsBtn}
+              </Button>
+            ) : currentStage < TOTAL_STAGES ? (
               <Button
                 variant="primary"
                 fullWidth
@@ -319,7 +374,7 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
 
         <ProgressBar progress={masteryPercent} size="sm" color="emerald" />
 
-        <div className="flex items-center justify-between pt-0.5">
+        <div className="flex items-center justify-between pt-0.5 gap-2 flex-wrap">
           <button
             type="button"
             onClick={toggleAutoSpeak}
@@ -333,15 +388,27 @@ export const VocabFlashcards: React.FC<VocabFlashcardsProps> = ({
             {autoSpeak ? msg.autoVoiceOn : msg.autoVoiceOff}
           </button>
 
-          {knownCount > 0 && (
-            <button
-              type="button"
-              onClick={handleResetCurrentStage}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 hover:text-white cursor-pointer"
-            >
-              <RefreshCw className="w-3 h-3" /> {msg.resetStage}
-            </button>
-          )}
+          <div className="flex items-center gap-3">
+            {undoSnapshot && (
+              <button
+                type="button"
+                onClick={handleUndo}
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-300 hover:text-white cursor-pointer"
+              >
+                <Undo2 className="w-3 h-3" /> {msg.undoBtn}
+              </button>
+            )}
+
+            {knownCount > 0 && (
+              <button
+                type="button"
+                onClick={handleResetCurrentStage}
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 hover:text-white cursor-pointer"
+              >
+                <RefreshCw className="w-3 h-3" /> {msg.resetStage}
+              </button>
+            )}
+          </div>
         </div>
       </div>
 

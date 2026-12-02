@@ -121,6 +121,25 @@ export function App() {
     [activeUnit, updateModeProg]
   );
 
+  const handleUnmarkFlashKnown = useCallback(
+    (stage: number, wordId: number) => {
+      if (!activeUnit) return;
+      updateModeProg(activeUnit.id, 'flash', prev => {
+        const list = prev.stageKnownIds[stage] || [];
+        if (!list.includes(wordId)) return prev;
+        return {
+          ...prev,
+          completedStages: prev.completedStages.filter(s => s !== stage),
+          stageKnownIds: {
+            ...prev.stageKnownIds,
+            [stage]: list.filter(id => id !== wordId),
+          },
+        };
+      });
+    },
+    [activeUnit, updateModeProg]
+  );
+
   const handleResetFlashStage = useCallback(
     (stage: number, wordIds: number[]) => {
       if (!activeUnit) return;
@@ -174,10 +193,10 @@ export function App() {
 
   const headerTitle = activeUnit
     ? mode === 'flash'
-      ? `Unit ${activeUnit.id} · ${msg.flashcardsLabel}`
+      ? `${msg.unitHeader(activeUnit.id)} · ${msg.flashcardsLabel}`
       : mode === 'quiz'
-      ? `Unit ${activeUnit.id} · ${msg.quizLabel}`
-      : `Unit ${activeUnit.id} · ${activeUnit.title}`
+      ? `${msg.unitHeader(activeUnit.id)} · ${msg.quizLabel}`
+      : `${msg.unitHeader(activeUnit.id)} · ${activeUnit.title}`
     : undefined;
 
   const totalCompletedStagesAll = UNITS.reduce(
@@ -411,6 +430,9 @@ export function App() {
           <VocabFlashcards
             key={`flash-${activeUnit.id}-${groupFilter}`}
             words={activeWords}
+            unitTotalCount={activeUnit.words.length}
+            unitKnownCount={activeFlashKnownSet.size}
+            isFiltered={groupFilter >= 0}
             lang={lang}
             msg={msg}
             currentStage={flashProg.currentStage}
@@ -418,9 +440,11 @@ export function App() {
             knownIds={activeFlashKnownSet}
             onSelectStage={stage => handleSelectStage('flash', stage)}
             onMarkKnown={handleMarkFlashKnown}
+            onUnmarkKnown={handleUnmarkFlashKnown}
             onCompleteStage={stage => handleCompleteStage('flash', stage)}
             onResetStage={handleResetFlashStage}
             onResetAllStages={() => handleResetAllStages('flash')}
+            onSwitchToAllWords={() => setGroupFilter(-1)}
             onSwitchToQuiz={() => setMode('quiz')}
             onBack={() => setMode(null)}
           />

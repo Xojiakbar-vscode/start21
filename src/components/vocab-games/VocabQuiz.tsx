@@ -24,6 +24,8 @@ import { Card } from '../ui/Card';
 import { ProgressBar } from '../ui/ProgressBar';
 import { StageBar } from './StageBar';
 
+const PASS_PERCENT = 70;
+
 type MistakeEntry = {
   word: VocabWord;
   chosenEn: string;
@@ -98,7 +100,6 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
   const current = deck[idx];
   const isAnswered = selectedEn !== null;
 
-  // In stages 1-5 (EN -> TR), auto-speak prompt when question opens
   useEffect(() => {
     if (!autoSpeak || !current || done || isAnswered) return;
     if (direction === 'en-to-tr') {
@@ -106,13 +107,16 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
     }
   }, [autoSpeak, current, direction, done, isAnswered]);
 
-  // Mark stage completed when main quiz finishes
+  const totalQuestions = deck.length || 1;
+  const finalPercent = Math.round((correctCount / totalQuestions) * 100);
+  const passedStage = !isMistakeRun && finalPercent >= PASS_PERCENT;
+
   useEffect(() => {
-    if (done && !isMistakeRun && stageDoneReportedRef.current !== currentStage) {
+    if (done && passedStage && stageDoneReportedRef.current !== currentStage) {
       stageDoneReportedRef.current = currentStage;
       onCompleteStage(currentStage);
     }
-  }, [currentStage, done, isMistakeRun, onCompleteStage]);
+  }, [currentStage, done, onCompleteStage, passedStage]);
 
   const toggleAutoSpeak = () => {
     setAutoSpeak(prev => {
@@ -123,24 +127,31 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
     });
   };
 
+  // Memoize option word objects WITHOUT `lang` so switching UZ/RU never re-shuffles buttons
   const options = useMemo(() => {
     if (!current) return [];
     const pool = words.length >= 4 ? words : allUnitWords;
-    const seenLabels = new Set<string>([
-      direction === 'tr-to-en' ? current.en : getTranslation(current, lang),
-    ]);
+    const seenEn = new Set<string>([current.en]);
+    const seenUz = new Set<string>([current.uz]);
+    const seenRu = new Set<string>([current.ru]);
     const wrong: VocabWord[] = [];
+
     for (const candidate of shuffleArray(pool)) {
-      if (candidate.en === current.en) continue;
-      const label =
-        direction === 'tr-to-en' ? candidate.en : getTranslation(candidate, lang);
-      if (seenLabels.has(label)) continue;
-      seenLabels.add(label);
+      if (
+        seenEn.has(candidate.en) ||
+        seenUz.has(candidate.uz) ||
+        seenRu.has(candidate.ru)
+      ) {
+        continue;
+      }
+      seenEn.add(candidate.en);
+      seenUz.add(candidate.uz);
+      seenRu.add(candidate.ru);
       wrong.push(candidate);
       if (wrong.length === 3) break;
     }
     return shuffleArray([current, ...wrong]);
-  }, [allUnitWords, current, direction, lang, words]);
+  }, [allUnitWords, current, words]);
 
   const handleSelect = useCallback(
     (opt: VocabWord) => {
@@ -151,7 +162,6 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
       } else {
         setMistakes(prev => [...prev, { word: current, chosenEn: opt.en }]);
       }
-      // In stages 6-10 (TR -> EN), speak English answer once upon reveal
       if (direction === 'tr-to-en') {
         speakVocabWord(current.en, speakEnglish);
       }
@@ -194,8 +204,6 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
     );
 
   if (done) {
-    const total = deck.length || 1;
-    const percent = Math.round((correctCount / total) * 100);
     return (
       <div className="max-w-lg mx-auto space-y-5 animate-in zoom-in-95 duration-200">
         <StageBar
@@ -207,23 +215,38 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
 
         <Card className="text-center py-8 space-y-5 bg-[#053742]/95 border-[#d4ff00]/30">
           <div className="text-5xl">
-            {allTenDone ? '🏆' : percent >= 80 ? '🎯' : percent >= 50 ? '👍' : '💪'}
+            {allTenDone
+              ? '🏆'
+              : finalPercent >= PASS_PERCENT
+              ? '🎯'
+              : finalPercent >= 50
+              ? '👍'
+              : '💪'}
           </div>
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <h3 className="text-2xl font-black text-white">
               {allTenDone ? msg.allStagesDoneTitle : msg.quizDoneTitle}
             </h3>
             <p className="text-sm text-slate-300">
               {msg.quizDoneSummary(correctCount, deck.length)}
             </p>
+            {!isMistakeRun && (
+              <p
+                className={`text-xs font-extrabold pt-1 ${
+                  passedStage ? 'text-emerald-400' : 'text-amber-300'
+                }`}
+              >
+                {passedStage ? msg.quizStagePassed : msg.quizStageNeed70}
+              </p>
+            )}
           </div>
 
           <div className="bg-[#032b35] border border-[#d4ff00]/20 rounded-2xl p-5">
-            <span className="text-4xl font-black text-[#d4ff00]">{percent}%</span>
+            <span className="text-4xl font-black text-[#d4ff00]">{finalPercent}%</span>
           </div>
 
           <div className="flex flex-col gap-3">
-            {currentStage < TOTAL_STAGES ? (
+            {passedStage && currentStage < TOTAL_STAGES ? (
               <Button
                 variant="primary"
                 fullWidth
@@ -231,7 +254,7 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
               >
                 {msg.nextStageBtn(currentStage + 1)}
               </Button>
-            ) : (
+            ) : allTenDone ? (
               <Button
                 variant="primary"
                 fullWidth
@@ -240,12 +263,12 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
               >
                 {msg.restartFromOneBtn}
               </Button>
-            )}
+            ) : null}
 
             <div className="flex flex-col sm:flex-row gap-3">
               {mistakes.length > 0 && (
                 <Button
-                  variant="secondary"
+                  variant={!passedStage ? 'primary' : 'secondary'}
                   fullWidth
                   onClick={() =>
                     startSession(
@@ -260,7 +283,7 @@ export const VocabQuiz: React.FC<VocabQuizProps> = ({
                 </Button>
               )}
               <Button
-                variant="outline"
+                variant={passedStage || mistakes.length > 0 ? 'outline' : 'primary'}
                 fullWidth
                 onClick={() => startSession(words, limit, false)}
                 leftIcon={<RotateCcw className="w-4 h-4" />}

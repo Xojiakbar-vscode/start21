@@ -7,6 +7,7 @@ export type AppMessages = {
   homeSubtitle: string;
   totalUnitsDone: (doneStages: number, totalStages: number) => string;
   unitLabel: (id: number) => string;
+  unitHeader: (id: number) => string;
   wordsCount: (count: number) => string;
   flashcardsLabel: string;
   quizLabel: string;
@@ -25,7 +26,7 @@ export type AppMessages = {
   autoVoiceOn: string;
   autoVoiceOff: string;
   resetStage: string;
-  resetAllStages: string;
+  undoBtn: string;
   roundNotice: (pass: number, remaining: number) => string;
   englishSide: string;
   translationSide: string;
@@ -36,6 +37,9 @@ export type AppMessages = {
   knowBtn: string;
   stageDoneTitle: (stage: number) => string;
   stageDoneText: (count: number) => string;
+  topicDoneTitle: string;
+  topicDoneText: (count: number) => string;
+  backToAllWordsBtn: string;
   allStagesDoneTitle: string;
   allStagesDoneText: (count: number) => string;
   nextStageBtn: (nextStage: number) => string;
@@ -52,6 +56,8 @@ export type AppMessages = {
   nextQuestionBtn: string;
   quizDoneTitle: string;
   quizDoneSummary: (correct: number, total: number) => string;
+  quizStagePassed: string;
+  quizStageNeed70: string;
   retryMistakesBtn: (count: number) => string;
   mistakesHeading: (count: number) => string;
   allCountLabel: (count: number) => string;
@@ -68,6 +74,7 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
       'Har bir bo‘lim 10 marta takrorlanadi: 5 marta Inglizcha → O‘zbekcha, 5 marta O‘zbekcha → Inglizcha.',
     totalUnitsDone: (done, total) => `Bosqichlar: ${done} / ${total}`,
     unitLabel: id => `BO‘LIM ${id}`,
+    unitHeader: id => `Bo‘lim ${id}`,
     wordsCount: count => `${count} ta so‘z`,
     flashcardsLabel: 'Flashcards',
     quizLabel: 'Quiz',
@@ -87,7 +94,7 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     autoVoiceOn: 'Avto-ovoz: Yoqilgan',
     autoVoiceOff: 'Avto-ovoz: O‘chiq',
     resetStage: 'Bosqichni 0 dan boshlash',
-    resetAllStages: 'Hammasini 1-bosqichdan boshlash',
+    undoBtn: 'Oldingini bekor qilish',
     roundNotice: (pass, remaining) =>
       `${pass}-urinish: Qolgan ${remaining} ta so‘zni takrorlash`,
     englishSide: 'INGLIZCHA',
@@ -99,6 +106,10 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     knowBtn: 'Bilaman ✓',
     stageDoneTitle: stage => `${stage}-bosqich yakunlandi!`,
     stageDoneText: count => `Ushbu bosqichdagi barcha ${count} ta so‘zni yodladingiz.`,
+    topicDoneTitle: 'Mavzu so‘zlari yodlandi!',
+    topicDoneText: count =>
+      `Tanlangan mavzudagi ${count} ta so‘zni yodladingiz. Bosqich to‘liq yopilishi uchun bo‘limning barcha so‘zlarini o‘qing.`,
+    backToAllWordsBtn: 'Bo‘limning barcha so‘zlariga o‘tish',
     allStagesDoneTitle: 'Tabriklaymiz! Barcha 10 bosqich tugadi!',
     allStagesDoneText: count =>
       `Siz ${count} ta so‘zni 5 marta Inglizcha → O‘zbekcha va 5 marta O‘zbekcha → Inglizcha takrorlab chiqdingiz.`,
@@ -117,6 +128,8 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     quizDoneTitle: 'Quiz yakunlandi!',
     quizDoneSummary: (correct, total) =>
       `${total} ta savoldan ${correct} tasiga to‘g‘ri javob berdingiz`,
+    quizStagePassed: '✓ Bosqich muvaffaqiyatli topshirildi!',
+    quizStageNeed70: 'Bosqich yopilishi uchun kamida 70% to‘plang.',
     retryMistakesBtn: count => `Xatolarni ishlash (${count})`,
     mistakesHeading: count => `Xato qilingan so‘zlar (${count} ta)`,
     allCountLabel: count => `Hammasi (${count})`,
@@ -142,6 +155,7 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
       'Каждый раздел повторяется 10 раз: 5 раз Английский → Русский и 5 раз Русский → Английский.',
     totalUnitsDone: (done, total) => `Этапы: ${done} / ${total}`,
     unitLabel: id => `РАЗДЕЛ ${id}`,
+    unitHeader: id => `Раздел ${id}`,
     wordsCount: count => `${count} слов`,
     flashcardsLabel: 'Карточки',
     quizLabel: 'Тест',
@@ -161,7 +175,7 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     autoVoiceOn: 'Автоозвучка: Вкл',
     autoVoiceOff: 'Автоозвучка: Выкл',
     resetStage: 'Начать этап заново',
-    resetAllStages: 'Начать с 1-го этапа',
+    undoBtn: 'Отменить шаг',
     roundNotice: (pass, remaining) =>
       `Круг ${pass}: повторяем оставшиеся ${remaining} слов`,
     englishSide: 'АНГЛИЙСКИЙ',
@@ -173,6 +187,10 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     knowBtn: 'Знаю ✓',
     stageDoneTitle: stage => `Этап ${stage} завершён!`,
     stageDoneText: count => `Вы выучили все ${count} слов на этом этапе.`,
+    topicDoneTitle: 'Слова темы выучены!',
+    topicDoneText: count =>
+      `Вы выучили ${count} слов выбранной темы. Чтобы закрыть этап целиком, изучите все слова раздела.`,
+    backToAllWordsBtn: 'Ко всем словам раздела',
     allStagesDoneTitle: 'Поздравляем! Все 10 этапов пройдены!',
     allStagesDoneText: count =>
       `Вы повторили ${count} слов 5 раз (Англ → Рус) и 5 раз (Рус → Англ).`,
@@ -191,6 +209,8 @@ const MESSAGES: Record<VocabLang, AppMessages> = {
     quizDoneTitle: 'Тест завершён!',
     quizDoneSummary: (correct, total) =>
       `Вы правильно ответили на ${correct} из ${total} вопросов`,
+    quizStagePassed: '✓ Этап успешно пройден!',
+    quizStageNeed70: 'Для прохождения этапа наберите минимум 70%.',
     retryMistakesBtn: count => `Повторить ошибки (${count})`,
     mistakesHeading: count => `Ошибки (${count})`,
     allCountLabel: count => `Все (${count})`,

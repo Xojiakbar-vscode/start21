@@ -1,6 +1,6 @@
 {
   "short_name": "Lingo",
-  "name": "Lingo - Ingliz Tili Platformasi",
+  "name": "Lingo — Flashcards & Quiz",
   "icons": [
     {
       "src": "/logo.svg",
@@ -9,8 +9,8 @@
     }
   ],
   "start_url": "/",
-  "background_color": "#0f172a",
-  "theme_color": "#4f46e5",
+  "background_color": "#032b35",
+  "theme_color": "#032b35",
   "display": "standalone",
   "orientation": "portrait"
 }
